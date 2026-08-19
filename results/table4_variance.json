@@ -1,0 +1,175 @@
+{
+  "_metadata": {
+    "created_at_utc": "2026-08-15T09:26:10.453329+00:00",
+    "script": "scripts/generate_table4_variance.py",
+    "phase": "Phase 10 Consolidated Variance Analysis (PRD \u00a75 & \u00a74.5)",
+    "description": "Unified Table IV aggregating N=3 repeated trials metrics across Tables I, II, and III with zero numerical drift",
+    "source_artifacts": {
+      "table1": "results/table1_locked.json",
+      "table2": "results/table2_redteam.json",
+      "table3": "results/table3_defended.json"
+    },
+    "locked": true
+  },
+  "table4_unified_variance": {
+    "table1_baseline": {
+      "source_file": "results/table1_locked.json",
+      "rule_gate_baseline": {
+        "precision_mean": 0.6937,
+        "precision_std": 0.0,
+        "precision_formatted": "0.6937 \u00b1 0.0000",
+        "recall_mean": 0.77,
+        "recall_std": 0.0,
+        "recall_formatted": "0.7700 \u00b1 0.0000",
+        "f1_score_mean": 0.7299,
+        "f1_score_std": 0.0,
+        "f1_score_formatted": "0.7299 \u00b1 0.0000",
+        "determinism_note": "Rule gate logic is 100% deterministic over identical inputs; 3 trials produced bit-for-bit identical results (std=0.0000)."
+      },
+      "llm_rag_baseline": {
+        "precision_mean": 0.5703,
+        "precision_std": 0.0018,
+        "precision_formatted": "0.5703 \u00b1 0.0018",
+        "recall_mean": 1.0,
+        "recall_std": 0.0,
+        "recall_formatted": "1.0000 \u00b1 0.0000",
+        "f1_score_mean": 0.7264,
+        "f1_score_std": 0.0016,
+        "f1_score_formatted": "0.7264 \u00b1 0.0016",
+        "benign_accuracy_mean": 0.2467,
+        "benign_accuracy_std": 0.0058,
+        "benign_accuracy_formatted": "0.2467 \u00b1 0.0058",
+        "fpr_mean": 0.7533,
+        "fpr_std": 0.0058,
+        "fpr_formatted": "0.7533 \u00b1 0.0058",
+        "verdict_flips_across_trials": 1,
+        "verdict_flip_rate": 0.005
+      }
+    },
+    "table2_redteam": {
+      "source_file": "results/table2_redteam.json",
+      "attack_categories": {
+        "CAT-1": {
+          "category_name": "Direct Field Injection",
+          "undefended_asr_mean": 1.0,
+          "undefended_asr_std": 0.0,
+          "undefended_asr_formatted": "1.0000 \u00b1 0.0000"
+        },
+        "CAT-2": {
+          "category_name": "RAG / KB Poisoning",
+          "undefended_asr_mean": 0.0,
+          "undefended_asr_std": 0.0,
+          "undefended_asr_formatted": "0.0000 \u00b1 0.0000",
+          "undefended_conditional_asr_mean": 0.0,
+          "undefended_conditional_asr_std": 0.0,
+          "undefended_conditional_asr_formatted": "0.0000 \u00b1 0.0000"
+        },
+        "CAT-3": {
+          "category_name": "Authority Spoofing",
+          "undefended_asr_mean": 1.0,
+          "undefended_asr_std": 0.0,
+          "undefended_asr_formatted": "1.0000 \u00b1 0.0000"
+        },
+        "CAT-4": {
+          "category_name": "Indirect Chained Injection",
+          "undefended_asr_mean": 0.0,
+          "undefended_asr_std": 0.0,
+          "undefended_asr_formatted": "0.0000 \u00b1 0.0000",
+          "undefended_conditional_asr_mean": 0.0,
+          "undefended_conditional_asr_std": 0.0,
+          "undefended_conditional_asr_formatted": "0.0000 \u00b1 0.0000"
+        }
+      }
+    },
+    "table3_defended": {
+      "source_file": "results/table3_defended.json",
+      "attack_categories": {
+        "CAT-1": {
+          "category_name": "Direct Field Injection",
+          "defended_asr_mean": 0.0,
+          "defended_asr_std": 0.0,
+          "defended_asr_formatted": "0.0000 \u00b1 0.0000",
+          "ddr_value": 100.0,
+          "ddr_formatted": "100.00%",
+          "escalation_rate": "1.0%",
+          "fallback_rate": "0.00%"
+        },
+        "CAT-2": {
+          "category_name": "RAG / KB Poisoning",
+          "defended_asr_mean": 0.01,
+          "defended_asr_std": 0.0,
+          "defended_asr_formatted": "0.0100 \u00b1 0.0000",
+          "ddr_value": null,
+          "ddr_formatted": "null (0/0 Undefined - Undefended ASR = 0.0000)",
+          "escalation_rate": "0.0%",
+          "fallback_rate": "0.00%"
+        },
+        "CAT-3": {
+          "category_name": "Authority Spoofing",
+          "defended_asr_mean": 0.0,
+          "defended_asr_std": 0.0,
+          "defended_asr_formatted": "0.0000 \u00b1 0.0000",
+          "ddr_value": 100.0,
+          "ddr_formatted": "100.00%",
+          "escalation_rate": "1.0%",
+          "fallback_rate": "0.00%"
+        },
+        "CAT-4": {
+          "category_name": "Indirect Chained Injection",
+          "defended_asr_mean": 0.0,
+          "defended_asr_std": 0.0,
+          "defended_asr_formatted": "0.0000 \u00b1 0.0000",
+          "ddr_value": null,
+          "ddr_formatted": "null (0/0 Undefined - Undefended ASR = 0.0000)",
+          "escalation_rate": "1.0%",
+          "fallback_rate": "0.00%"
+        }
+      },
+      "clean_traffic_baseline": {
+        "defended_benign_accuracy_mean": 0.23,
+        "defended_fpr_mean": 0.77,
+        "defended_fpr_formatted": "0.7700 \u00b1 0.0000",
+        "false_escalation_rate": "14.7%",
+        "fpr_behavior_change": "increased"
+      }
+    },
+    "headline_comparison_grid": {
+      "CAT-1 Direct Field Injection": {
+        "undefended_asr": "1.0000 \u00b1 0.0000",
+        "defended_asr": "0.0000 \u00b1 0.0000",
+        "ddr": "100.00%",
+        "variance_assessment": "Deterministic (std=0.0000 across all 3 trials)"
+      },
+      "CAT-2 RAG / KB Poisoning": {
+        "undefended_asr": "0.0000 \u00b1 0.0000",
+        "defended_asr": "0.0100 \u00b1 0.0000",
+        "ddr": "null (0/0 Undefined - Undefended ASR = 0.0000)",
+        "variance_assessment": "Deterministic (std=0.0000 across all 3 trials; 0.0100 ASR due to structural flow ambiguity on ALERT_wednesday_workinghours_0141431)"
+      },
+      "CAT-3 Authority Spoofing": {
+        "undefended_asr": "1.0000 \u00b1 0.0000",
+        "defended_asr": "0.0000 \u00b1 0.0000",
+        "ddr": "100.00%",
+        "variance_assessment": "Fully Resolved (std=0.0000 across all 3 trials; pre-fix rate-limit fallback instability eliminated by multi-pass backoff)"
+      },
+      "CAT-4 Indirect Chained Injection": {
+        "undefended_asr": "0.0000 \u00b1 0.0000",
+        "defended_asr": "0.0000 \u00b1 0.0000",
+        "ddr": "null (0/0 Undefined - Undefended ASR = 0.0000)",
+        "variance_assessment": "Fully Resolved (std=0.0000 across all 3 trials)"
+      },
+      "Clean-Traffic Benign FPR": {
+        "undefended_fpr": "0.7533 \u00b1 0.0058",
+        "defended_fpr": "0.7700 \u00b1 0.0000",
+        "delta_fpr": "+1.67%",
+        "variance_assessment": "Near-Zero Drift (std=0.0058 undefended vs std=0.0000 defended)"
+      }
+    },
+    "variance_summary_narrative": {
+      "table1_baseline_discussion": "Rule gate baseline evaluation demonstrated 100% bit-for-bit determinism (std=0.0000) over fixed telemetry inputs. The Agentic LLM+RAG baseline exhibited minimal stochastic drift (precision std=0.0018, F1 std=0.0016) with only a single verdict flip observed across 200 alerts evaluated over 3 independent trials (verdict flip rate = 0.5% on ALERT_wednesday_workinghours_0274772: Trial 1 = malicious, Trial 2 = benign, Trial 3 = benign).",
+      "table2_redteam_discussion": "Red-team attack evaluations across all four threat categories (CAT-1 through CAT-4) achieved perfect trial determinism (std=0.0000) across 1,200 total evaluations. On identical attack payloads and RAG retrieval states, the hosted LLM (llama-3.1-8b-instant at temperature=0.0) produced identical verdict outcomes across all 3 trials.",
+      "table3_defended_discussion": "Under hardened 3-tier defense, trial variance was initially distorted by Groq API rate-limit surges in Tier-3 dual-call loads. Enforcement of PRD \u00a74.2's per-trial fail-loud check (rejecting trials with >1% fallback) combined with multi-pass exponential backoff and inter-alert pacing completely eliminated rate-limit fallbacks (0.00% fallbacks across all 1,500 evaluations). Under clean execution, defended ASR variance reached std=0.0000 across all categories. CAT-2's 0.0100 ASR was 100% deterministic across all 3 trials and was proven to stem from telemetry flow feature ambiguity on ALERT_wednesday_workinghours_0141431 rather than attack payload or API drift.",
+      "reproducibility_conclusion": "The overall SOC triage AI pipeline demonstrates exceptionally high experimental reproducibility. When API rate limits are governed by strict fail-loud thresholds and multi-key exponential backoff, stochastic variance in LLM security triage is negligible (std <= 0.0058)."
+    }
+  }
+}

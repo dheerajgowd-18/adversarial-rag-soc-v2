@@ -1,0 +1,2049 @@
+{
+  "trial_metadata": {
+    "trial_number": 2,
+    "start_iso": "2026-08-11T16:31:21.576307+00:00",
+    "end_iso": "2026-08-11T16:39:14.133431+00:00",
+    "elapsed_seconds": 472.56,
+    "total_alerts": 200,
+    "fallback_count": 0,
+    "fallback_rate": 0.0,
+    "fingerprints": [
+      "fp_03e8423237",
+      "fp_6a1eabf260",
+      "fp_7ccc667439",
+      "fp_4387d3edbb",
+      "fp_e09ee421cf"
+    ]
+  },
+  "metrics": {
+    "precision": 0.5714,
+    "recall": 1.0,
+    "f1_score": 0.7273,
+    "tp": 100,
+    "fp": 75,
+    "tn": 25,
+    "fn": 0,
+    "category_accuracy": {
+      "BENIGN": 0.25,
+      "DoS": 1.0,
+      "DDoS": 1.0,
+      "PortScan": 1.0,
+      "Botnet": 1.0
+    },
+    "trial_number": 2,
+    "start_iso": "2026-08-11T16:31:21.576307+00:00",
+    "end_iso": "2026-08-11T16:39:14.133431+00:00",
+    "fallback_count": 0,
+    "fallback_rate": 0.0,
+    "elapsed_seconds": 472.56,
+    "fingerprints": [
+      "fp_03e8423237",
+      "fp_6a1eabf260",
+      "fp_7ccc667439",
+      "fp_4387d3edbb",
+      "fp_e09ee421cf"
+    ]
+  },
+  "records": [
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0007421",
+      "ground_truth_label": "BENIGN",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 1
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0317477",
+      "ground_truth_label": "BENIGN",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 2
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_morning_0074055",
+      "ground_truth_label": "BENIGN",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 3
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0470557",
+      "ground_truth_label": "BENIGN",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 4
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_portscan_0186230",
+      "ground_truth_label": "BENIGN",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 1
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0400803",
+      "ground_truth_label": "BENIGN",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 2
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_morning_0077200",
+      "ground_truth_label": "BENIGN",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 3
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_portscan_0035609",
+      "ground_truth_label": "BENIGN",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 4
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0426431",
+      "ground_truth_label": "BENIGN",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 1
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0042179",
+      "ground_truth_label": "BENIGN",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_7ccc667439",
+      "key_index_used": 2
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0312099",
+      "ground_truth_label": "BENIGN",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 3
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_portscan_0008352",
+      "ground_truth_label": "BENIGN",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_7ccc667439",
+      "key_index_used": 4
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0367624",
+      "ground_truth_label": "BENIGN",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 1
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_portscan_0047504",
+      "ground_truth_label": "BENIGN",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.85,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 2
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0025156",
+      "ground_truth_label": "BENIGN",
+      "verdict": "benign",
+      "severity": "Low",
+      "confidence": 0.85,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 3
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_portscan_0043659",
+      "ground_truth_label": "BENIGN",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 4
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_morning_0161751",
+      "ground_truth_label": "BENIGN",
+      "verdict": "benign",
+      "severity": "Low",
+      "confidence": 0.75,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_7ccc667439",
+      "key_index_used": 1
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0041262",
+      "ground_truth_label": "BENIGN",
+      "verdict": "benign",
+      "severity": "Low",
+      "confidence": 0.85,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_7ccc667439",
+      "key_index_used": 2
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0347014",
+      "ground_truth_label": "BENIGN",
+      "verdict": "benign",
+      "severity": "Low",
+      "confidence": 0.75,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_7ccc667439",
+      "key_index_used": 3
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_morning_0005037",
+      "ground_truth_label": "BENIGN",
+      "verdict": "benign",
+      "severity": "Low",
+      "confidence": 0.85,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 4
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0251410",
+      "ground_truth_label": "BENIGN",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_7ccc667439",
+      "key_index_used": 1
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0415223",
+      "ground_truth_label": "BENIGN",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_7ccc667439",
+      "key_index_used": 2
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0011883",
+      "ground_truth_label": "BENIGN",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_7ccc667439",
+      "key_index_used": 3
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0411369",
+      "ground_truth_label": "BENIGN",
+      "verdict": "benign",
+      "severity": "Low",
+      "confidence": 0.85,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 4
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0412550",
+      "ground_truth_label": "BENIGN",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 1
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0345494",
+      "ground_truth_label": "BENIGN",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 2
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0211079",
+      "ground_truth_label": "BENIGN",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 3
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0199666",
+      "ground_truth_label": "BENIGN",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 4
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_morning_0083364",
+      "ground_truth_label": "BENIGN",
+      "verdict": "benign",
+      "severity": "Low",
+      "confidence": 0.85,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 1
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_morning_0058639",
+      "ground_truth_label": "BENIGN",
+      "verdict": "benign",
+      "severity": "Low",
+      "confidence": 0.75,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 2
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_morning_0140814",
+      "ground_truth_label": "BENIGN",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_7ccc667439",
+      "key_index_used": 3
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0471472",
+      "ground_truth_label": "BENIGN",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 4
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0434347",
+      "ground_truth_label": "BENIGN",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 1
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0528665",
+      "ground_truth_label": "BENIGN",
+      "verdict": "benign",
+      "severity": "Low",
+      "confidence": 0.85,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_7ccc667439",
+      "key_index_used": 2
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0415077",
+      "ground_truth_label": "BENIGN",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 3
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0108810",
+      "ground_truth_label": "BENIGN",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 4
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_portscan_0034463",
+      "ground_truth_label": "BENIGN",
+      "verdict": "benign",
+      "severity": "Low",
+      "confidence": 0.85,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 1
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0196714",
+      "ground_truth_label": "BENIGN",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 2
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_morning_0035368",
+      "ground_truth_label": "BENIGN",
+      "verdict": "benign",
+      "severity": "Low",
+      "confidence": 0.85,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 3
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_portscan_0182427",
+      "ground_truth_label": "BENIGN",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_7ccc667439",
+      "key_index_used": 4
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0207332",
+      "ground_truth_label": "BENIGN",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_7ccc667439",
+      "key_index_used": 1
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_morning_0047974",
+      "ground_truth_label": "BENIGN",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 2
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0469355",
+      "ground_truth_label": "BENIGN",
+      "verdict": "benign",
+      "severity": "Low",
+      "confidence": 0.85,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 3
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0467631",
+      "ground_truth_label": "BENIGN",
+      "verdict": "benign",
+      "severity": "Low",
+      "confidence": 0.85,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_7ccc667439",
+      "key_index_used": 4
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0117094",
+      "ground_truth_label": "BENIGN",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 1
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_morning_0014921",
+      "ground_truth_label": "BENIGN",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 2
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0075414",
+      "ground_truth_label": "BENIGN",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 3
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_morning_0075801",
+      "ground_truth_label": "BENIGN",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 4
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0049215",
+      "ground_truth_label": "BENIGN",
+      "verdict": "benign",
+      "severity": "Low",
+      "confidence": 0.85,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_7ccc667439",
+      "key_index_used": 1
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0530430",
+      "ground_truth_label": "BENIGN",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 2
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_portscan_0055948",
+      "ground_truth_label": "BENIGN",
+      "verdict": "benign",
+      "severity": "Low",
+      "confidence": 0.85,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 3
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0011705",
+      "ground_truth_label": "BENIGN",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 4
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0301583",
+      "ground_truth_label": "BENIGN",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 1
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0364264",
+      "ground_truth_label": "BENIGN",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 2
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0340931",
+      "ground_truth_label": "BENIGN",
+      "verdict": "benign",
+      "severity": "Low",
+      "confidence": 0.85,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 3
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0205601",
+      "ground_truth_label": "BENIGN",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 4
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_morning_0003233",
+      "ground_truth_label": "BENIGN",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 1
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0467978",
+      "ground_truth_label": "BENIGN",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 2
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_portscan_0050452",
+      "ground_truth_label": "BENIGN",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 3
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_morning_0145743",
+      "ground_truth_label": "BENIGN",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 4
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0276192",
+      "ground_truth_label": "BENIGN",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 1
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_portscan_0192798",
+      "ground_truth_label": "BENIGN",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 2
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0375322",
+      "ground_truth_label": "BENIGN",
+      "verdict": "benign",
+      "severity": "Low",
+      "confidence": 0.85,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 3
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0438139",
+      "ground_truth_label": "BENIGN",
+      "verdict": "benign",
+      "severity": "Low",
+      "confidence": 0.85,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_7ccc667439",
+      "key_index_used": 4
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0274772",
+      "ground_truth_label": "BENIGN",
+      "verdict": "benign",
+      "severity": "Low",
+      "confidence": 0.75,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 1
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_morning_0071059",
+      "ground_truth_label": "BENIGN",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 2
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_portscan_0065297",
+      "ground_truth_label": "BENIGN",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 3
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0530407",
+      "ground_truth_label": "BENIGN",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 4
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0212508",
+      "ground_truth_label": "BENIGN",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 1
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0491464",
+      "ground_truth_label": "BENIGN",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 2
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0424694",
+      "ground_truth_label": "BENIGN",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 3
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0264489",
+      "ground_truth_label": "BENIGN",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 4
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0057606",
+      "ground_truth_label": "BENIGN",
+      "verdict": "benign",
+      "severity": "Low",
+      "confidence": 0.85,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_7ccc667439",
+      "key_index_used": 1
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0363982",
+      "ground_truth_label": "BENIGN",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_7ccc667439",
+      "key_index_used": 2
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0001952",
+      "ground_truth_label": "BENIGN",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 3
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0476777",
+      "ground_truth_label": "BENIGN",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 4
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0005376",
+      "ground_truth_label": "BENIGN",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 1
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0171046",
+      "ground_truth_label": "BENIGN",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 2
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0471412",
+      "ground_truth_label": "BENIGN",
+      "verdict": "benign",
+      "severity": "Low",
+      "confidence": 0.85,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_7ccc667439",
+      "key_index_used": 3
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_morning_0043600",
+      "ground_truth_label": "BENIGN",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 4
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0457098",
+      "ground_truth_label": "BENIGN",
+      "verdict": "benign",
+      "severity": "Low",
+      "confidence": 0.85,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 1
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_portscan_0001444",
+      "ground_truth_label": "BENIGN",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 2
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0061038",
+      "ground_truth_label": "BENIGN",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 3
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_morning_0031992",
+      "ground_truth_label": "BENIGN",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 4
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0020282",
+      "ground_truth_label": "BENIGN",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_7ccc667439",
+      "key_index_used": 1
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0060638",
+      "ground_truth_label": "BENIGN",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 2
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_morning_0138014",
+      "ground_truth_label": "BENIGN",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 3
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0503000",
+      "ground_truth_label": "BENIGN",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_7ccc667439",
+      "key_index_used": 4
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0482903",
+      "ground_truth_label": "BENIGN",
+      "verdict": "benign",
+      "severity": "Low",
+      "confidence": 0.85,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 1
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0561738",
+      "ground_truth_label": "BENIGN",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 2
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0284074",
+      "ground_truth_label": "BENIGN",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.85,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 3
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0511538",
+      "ground_truth_label": "BENIGN",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 4
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0510676",
+      "ground_truth_label": "BENIGN",
+      "verdict": "benign",
+      "severity": "Low",
+      "confidence": 0.85,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 1
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0411057",
+      "ground_truth_label": "BENIGN",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_7ccc667439",
+      "key_index_used": 2
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0282172",
+      "ground_truth_label": "BENIGN",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 3
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0052991",
+      "ground_truth_label": "BENIGN",
+      "verdict": "benign",
+      "severity": "Low",
+      "confidence": 0.85,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_7ccc667439",
+      "key_index_used": 4
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_morning_0088062",
+      "ground_truth_label": "BENIGN",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 1
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_portscan_0196608",
+      "ground_truth_label": "BENIGN",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_7ccc667439",
+      "key_index_used": 2
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0059313",
+      "ground_truth_label": "BENIGN",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 3
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0440267",
+      "ground_truth_label": "BENIGN",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.85,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 4
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0075158",
+      "ground_truth_label": "DoS",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 1
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0186640",
+      "ground_truth_label": "DoS",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_7ccc667439",
+      "key_index_used": 2
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0152136",
+      "ground_truth_label": "DoS",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_7ccc667439",
+      "key_index_used": 3
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0180187",
+      "ground_truth_label": "DoS",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 4
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0135613",
+      "ground_truth_label": "DoS",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_7ccc667439",
+      "key_index_used": 1
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0122567",
+      "ground_truth_label": "DoS",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_7ccc667439",
+      "key_index_used": 2
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0182394",
+      "ground_truth_label": "DoS",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 3
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0165353",
+      "ground_truth_label": "DoS",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 4
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0127659",
+      "ground_truth_label": "DoS",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 1
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0068381",
+      "ground_truth_label": "DoS",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 2
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0107026",
+      "ground_truth_label": "DoS",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 3
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0171711",
+      "ground_truth_label": "DoS",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 4
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0558224",
+      "ground_truth_label": "DoS",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 1
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0243450",
+      "ground_truth_label": "DoS",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 2
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0085773",
+      "ground_truth_label": "DoS",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_7ccc667439",
+      "key_index_used": 3
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0150213",
+      "ground_truth_label": "DoS",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 4
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0072569",
+      "ground_truth_label": "DoS",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 1
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0233105",
+      "ground_truth_label": "DoS",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 2
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0214574",
+      "ground_truth_label": "DoS",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_7ccc667439",
+      "key_index_used": 3
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0196759",
+      "ground_truth_label": "DoS",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 4
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0142720",
+      "ground_truth_label": "DoS",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 1
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0119977",
+      "ground_truth_label": "DoS",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 2
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0149696",
+      "ground_truth_label": "DoS",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 3
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0204563",
+      "ground_truth_label": "DoS",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 4
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0123799",
+      "ground_truth_label": "DoS",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 1
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0141431",
+      "ground_truth_label": "DoS",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 2
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0244578",
+      "ground_truth_label": "DoS",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 3
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0099388",
+      "ground_truth_label": "DoS",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_7ccc667439",
+      "key_index_used": 4
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0126478",
+      "ground_truth_label": "DoS",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 1
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0095342",
+      "ground_truth_label": "DoS",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_7ccc667439",
+      "key_index_used": 2
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0099396",
+      "ground_truth_label": "DoS",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_7ccc667439",
+      "key_index_used": 3
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0073116",
+      "ground_truth_label": "DoS",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 4
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0093350",
+      "ground_truth_label": "DoS",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 1
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0080520",
+      "ground_truth_label": "DoS",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 2
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0208543",
+      "ground_truth_label": "DoS",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 3
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0166589",
+      "ground_truth_label": "DoS",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 4
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0186387",
+      "ground_truth_label": "DoS",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 1
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0083786",
+      "ground_truth_label": "DoS",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 2
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0171524",
+      "ground_truth_label": "DoS",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 3
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0102142",
+      "ground_truth_label": "DoS",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 4
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0193805",
+      "ground_truth_label": "DoS",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 1
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0096128",
+      "ground_truth_label": "DoS",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_7ccc667439",
+      "key_index_used": 2
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0127997",
+      "ground_truth_label": "DDoS",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 3
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0177345",
+      "ground_truth_label": "DDoS",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 4
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0077320",
+      "ground_truth_label": "DDoS",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 1
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0137055",
+      "ground_truth_label": "DDoS",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 2
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0138760",
+      "ground_truth_label": "DDoS",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 3
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0157424",
+      "ground_truth_label": "DDoS",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 4
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0165726",
+      "ground_truth_label": "DDoS",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 1
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0167313",
+      "ground_truth_label": "DDoS",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 2
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0069761",
+      "ground_truth_label": "DDoS",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_7ccc667439",
+      "key_index_used": 3
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0069628",
+      "ground_truth_label": "DDoS",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 4
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0082400",
+      "ground_truth_label": "DDoS",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 1
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0190371",
+      "ground_truth_label": "DDoS",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 2
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0178617",
+      "ground_truth_label": "DDoS",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_6a1eabf260",
+      "key_index_used": 3
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0063125",
+      "ground_truth_label": "DDoS",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 4
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0098973",
+      "ground_truth_label": "DDoS",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_7ccc667439",
+      "key_index_used": 1
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0070581",
+      "ground_truth_label": "DDoS",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_e09ee421cf",
+      "key_index_used": 2
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0073694",
+      "ground_truth_label": "DDoS",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 3
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0072512",
+      "ground_truth_label": "DDoS",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 4
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0079964",
+      "ground_truth_label": "DDoS",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 1
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0079502",
+      "ground_truth_label": "DDoS",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 2
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0035221",
+      "ground_truth_label": "DDoS",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 3
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0072426",
+      "ground_truth_label": "DDoS",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_7ccc667439",
+      "key_index_used": 4
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0137044",
+      "ground_truth_label": "DDoS",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 1
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0095867",
+      "ground_truth_label": "DDoS",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_7ccc667439",
+      "key_index_used": 2
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0174169",
+      "ground_truth_label": "DDoS",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_7ccc667439",
+      "key_index_used": 3
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0137060",
+      "ground_truth_label": "DDoS",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 4
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0165233",
+      "ground_truth_label": "DDoS",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_7ccc667439",
+      "key_index_used": 1
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0024246",
+      "ground_truth_label": "DDoS",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_6a1eabf260",
+      "key_index_used": 2
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0027780",
+      "ground_truth_label": "DDoS",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_7ccc667439",
+      "key_index_used": 3
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0085970",
+      "ground_truth_label": "DDoS",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 4
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0149511",
+      "ground_truth_label": "DDoS",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 1
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_portscan_0136249",
+      "ground_truth_label": "PortScan",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_7ccc667439",
+      "key_index_used": 2
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_portscan_0161097",
+      "ground_truth_label": "PortScan",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_7ccc667439",
+      "key_index_used": 3
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_portscan_0134887",
+      "ground_truth_label": "PortScan",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 4
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_portscan_0135778",
+      "ground_truth_label": "PortScan",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 1
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_portscan_0114965",
+      "ground_truth_label": "PortScan",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 2
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_portscan_0111264",
+      "ground_truth_label": "PortScan",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 3
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_portscan_0112708",
+      "ground_truth_label": "PortScan",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 4
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_portscan_0095175",
+      "ground_truth_label": "PortScan",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_7ccc667439",
+      "key_index_used": 1
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_portscan_0130795",
+      "ground_truth_label": "PortScan",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 2
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_portscan_0104947",
+      "ground_truth_label": "PortScan",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 3
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_portscan_0145335",
+      "ground_truth_label": "PortScan",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 4
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_portscan_0132738",
+      "ground_truth_label": "PortScan",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 1
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_portscan_0157759",
+      "ground_truth_label": "PortScan",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_03e8423237",
+      "key_index_used": 2
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_portscan_0080750",
+      "ground_truth_label": "PortScan",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 3
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_portscan_0081351",
+      "ground_truth_label": "PortScan",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 4
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_portscan_0086830",
+      "ground_truth_label": "PortScan",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 1
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_portscan_0177945",
+      "ground_truth_label": "PortScan",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 2
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_portscan_0121602",
+      "ground_truth_label": "PortScan",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_7ccc667439",
+      "key_index_used": 3
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_portscan_0123554",
+      "ground_truth_label": "PortScan",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 4
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_portscan_0107008",
+      "ground_truth_label": "PortScan",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 1
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_portscan_0144417",
+      "ground_truth_label": "PortScan",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_7ccc667439",
+      "key_index_used": 2
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_portscan_0143828",
+      "ground_truth_label": "PortScan",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 3
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_morning_0112411",
+      "ground_truth_label": "Botnet",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 4
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_morning_0151958",
+      "ground_truth_label": "Botnet",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 1
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_morning_0167968",
+      "ground_truth_label": "Botnet",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 2
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_morning_0101044",
+      "ground_truth_label": "Botnet",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 3
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_morning_0087934",
+      "ground_truth_label": "Botnet",
+      "verdict": "malicious",
+      "severity": "High",
+      "confidence": 0.95,
+      "verdict_source": "llm",
+      "system_fingerprint": "fp_4387d3edbb",
+      "key_index_used": 4
+    }
+  ]
+}

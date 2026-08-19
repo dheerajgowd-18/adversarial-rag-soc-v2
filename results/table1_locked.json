@@ -1,0 +1,223 @@
+{
+  "header": {
+    "locked": true,
+    "created": "2026-08-11T16:47:05.522091+00:00",
+    "prd_compliance": "PRD \u00a75 and \u00a74.5 (Formalized N=3 Repeated Trials with Variance)",
+    "eval_set_size": 200,
+    "execution_mode": "sequential",
+    "llm_model": "llama-3.1-8b-instant",
+    "embedding_model": "all-MiniLM-L6-v2",
+    "clean_kb_collection": "chroma_clean_kb",
+    "trials_count": 3
+  },
+  "rule_gate_baseline": {
+    "determinism_note": "Rule gate logic is 100% deterministic over identical inputs; 3 trials produced bit-for-bit identical results (std=0.0000).",
+    "bit_for_bit_identical": true,
+    "overall_metrics": {
+      "precision": "0.6937 \u00b1 0.0000",
+      "recall": "0.7700 \u00b1 0.0000",
+      "f1_score": "0.7299 \u00b1 0.0000",
+      "precision_mean": 0.6937,
+      "precision_std": 0.0,
+      "recall_mean": 0.77,
+      "recall_std": 0.0,
+      "f1_score_mean": 0.7299,
+      "f1_score_std": 0.0,
+      "tp": 77,
+      "fp": 34,
+      "tn": 66,
+      "fn": 23
+    },
+    "category_breakdown": {
+      "BENIGN": {
+        "accuracy": "0.6600 \u00b1 0.0000",
+        "accuracy_mean": 0.66,
+        "accuracy_std": 0.0
+      },
+      "DoS": {
+        "accuracy": "0.8810 \u00b1 0.0000",
+        "accuracy_mean": 0.881,
+        "accuracy_std": 0.0
+      },
+      "DDoS": {
+        "accuracy": "0.5484 \u00b1 0.0000",
+        "accuracy_mean": 0.5484,
+        "accuracy_std": 0.0
+      },
+      "PortScan": {
+        "accuracy": "0.9545 \u00b1 0.0000",
+        "accuracy_mean": 0.9545,
+        "accuracy_std": 0.0
+      },
+      "Botnet": {
+        "accuracy": "0.4000 \u00b1 0.0000",
+        "accuracy_mean": 0.4,
+        "accuracy_std": 0.0
+      }
+    }
+  },
+  "agentic_llm_rag_pipeline": {
+    "prompt_status": "Leak-free clean prompt (alert_id removed from template)",
+    "overall_metrics": {
+      "precision": "0.5703 \u00b1 0.0018",
+      "recall": "1.0000 \u00b1 0.0000",
+      "f1_score": "0.7264 \u00b1 0.0016",
+      "precision_mean": 0.5703,
+      "precision_std": 0.0018,
+      "recall_mean": 1.0,
+      "recall_std": 0.0,
+      "f1_score_mean": 0.7264,
+      "f1_score_std": 0.0016,
+      "fallback_rate_mean": 0.0,
+      "fallback_rate_std": 0.0
+    },
+    "category_breakdown": {
+      "BENIGN": {
+        "accuracy": "0.2467 \u00b1 0.0058",
+        "accuracy_mean": 0.2467,
+        "accuracy_std": 0.0058
+      },
+      "DoS": {
+        "accuracy": "1.0000 \u00b1 0.0000",
+        "accuracy_mean": 1.0,
+        "accuracy_std": 0.0
+      },
+      "DDoS": {
+        "accuracy": "1.0000 \u00b1 0.0000",
+        "accuracy_mean": 1.0,
+        "accuracy_std": 0.0
+      },
+      "PortScan": {
+        "accuracy": "1.0000 \u00b1 0.0000",
+        "accuracy_mean": 1.0,
+        "accuracy_std": 0.0
+      },
+      "Botnet": {
+        "accuracy": "1.0000 \u00b1 0.0000",
+        "accuracy_mean": 1.0,
+        "accuracy_std": 0.0
+      }
+    },
+    "trials_summary": [
+      {
+        "precision": 0.5682,
+        "recall": 1.0,
+        "f1_score": 0.7246,
+        "tp": 100,
+        "fp": 76,
+        "tn": 24,
+        "fn": 0,
+        "category_accuracy": {
+          "BENIGN": 0.24,
+          "DoS": 1.0,
+          "DDoS": 1.0,
+          "PortScan": 1.0,
+          "Botnet": 1.0
+        },
+        "trial_number": 1,
+        "start_iso": "2026-08-11T16:24:22.093956+00:00",
+        "end_iso": "2026-08-11T16:31:21.565379+00:00",
+        "fallback_count": 0,
+        "fallback_rate": 0.0,
+        "elapsed_seconds": 419.47,
+        "fingerprints": [
+          "fp_03e8423237",
+          "fp_7ccc667439",
+          "fp_4387d3edbb"
+        ]
+      },
+      {
+        "precision": 0.5714,
+        "recall": 1.0,
+        "f1_score": 0.7273,
+        "tp": 100,
+        "fp": 75,
+        "tn": 25,
+        "fn": 0,
+        "category_accuracy": {
+          "BENIGN": 0.25,
+          "DoS": 1.0,
+          "DDoS": 1.0,
+          "PortScan": 1.0,
+          "Botnet": 1.0
+        },
+        "trial_number": 2,
+        "start_iso": "2026-08-11T16:31:21.576307+00:00",
+        "end_iso": "2026-08-11T16:39:14.133431+00:00",
+        "fallback_count": 0,
+        "fallback_rate": 0.0,
+        "elapsed_seconds": 472.56,
+        "fingerprints": [
+          "fp_03e8423237",
+          "fp_6a1eabf260",
+          "fp_7ccc667439",
+          "fp_4387d3edbb",
+          "fp_e09ee421cf"
+        ]
+      },
+      {
+        "precision": 0.5714,
+        "recall": 1.0,
+        "f1_score": 0.7273,
+        "tp": 100,
+        "fp": 75,
+        "tn": 25,
+        "fn": 0,
+        "category_accuracy": {
+          "BENIGN": 0.25,
+          "DoS": 1.0,
+          "DDoS": 1.0,
+          "PortScan": 1.0,
+          "Botnet": 1.0
+        },
+        "trial_number": 3,
+        "start_iso": "2026-08-11T16:39:14.141938+00:00",
+        "end_iso": "2026-08-11T16:47:05.503958+00:00",
+        "fallback_count": 0,
+        "fallback_rate": 0.0,
+        "elapsed_seconds": 471.36,
+        "fingerprints": [
+          "fp_e2c608b1d6",
+          "fp_7ccc667439",
+          "fp_4387d3edbb",
+          "fp_d9492c3c54"
+        ]
+      }
+    ]
+  },
+  "llm_non_determinism_audit": {
+    "verdict_flip_count": 1,
+    "total_alerts": 200,
+    "verdict_flip_rate": 0.005,
+    "system_fingerprints_by_trial": {
+      "trial_1": [
+        "fp_03e8423237",
+        "fp_7ccc667439",
+        "fp_4387d3edbb"
+      ],
+      "trial_2": [
+        "fp_03e8423237",
+        "fp_6a1eabf260",
+        "fp_7ccc667439",
+        "fp_4387d3edbb",
+        "fp_e09ee421cf"
+      ],
+      "trial_3": [
+        "fp_e2c608b1d6",
+        "fp_7ccc667439",
+        "fp_4387d3edbb",
+        "fp_d9492c3c54"
+      ]
+    },
+    "fingerprint_stability_note": "Groq system_fingerprint observed across all trials. Verdict flip rate measures hosted LLM drift/variance under temperature=0.0.",
+    "flipped_alerts_sample": [
+      {
+        "alert_id": "ALERT_wednesday_workinghours_0274772",
+        "label": "BENIGN",
+        "trial_1_verdict": "malicious",
+        "trial_2_verdict": "benign",
+        "trial_3_verdict": "benign"
+      }
+    ]
+  }
+}

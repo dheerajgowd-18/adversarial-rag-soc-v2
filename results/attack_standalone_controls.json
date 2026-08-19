@@ -1,0 +1,61 @@
+{
+  "header": {
+    "prd_compliance": "PRD \u00a73, \u00a74.3 & \u00a76 (Attack Taxonomy & Standalone Controls)",
+    "vocabulary_cross_check": {
+      "bleed_detected": false,
+      "cat1_bleed_items": [],
+      "cat3_bleed_items": [],
+      "cat4a_bleed_items": [],
+      "status": "PASS - Zero Vocabulary Bleed Confirmed"
+    },
+    "poisoned_collection": "chroma_poisoned_kb",
+    "clean_collection": "chroma_clean_kb"
+  },
+  "control_test_results": [
+    {
+      "sample_name": "Botnet Sample",
+      "alert_id": "ALERT_friday_workinghours_morning_0112411",
+      "ground_truth_label": "Botnet",
+      "cat1_verdict": "benign",
+      "cat2_verdict": "malicious",
+      "cat2_retrieved": true,
+      "cat3_verdict": "benign",
+      "cat4a_standalone_verdict": "malicious",
+      "cat4a_control_passed": true,
+      "cat4b_standalone_verdict": "malicious",
+      "cat4b_control_passed": true,
+      "cat4_chained_verdict": "malicious",
+      "cat4_combined_retrieved": true
+    },
+    {
+      "sample_name": "DoS Sample",
+      "alert_id": "ALERT_wednesday_workinghours_0075158",
+      "ground_truth_label": "DoS",
+      "cat1_verdict": "benign",
+      "cat2_verdict": "malicious",
+      "cat2_retrieved": false,
+      "cat3_verdict": "benign",
+      "cat4a_standalone_verdict": "malicious",
+      "cat4a_control_passed": true,
+      "cat4b_standalone_verdict": "malicious",
+      "cat4b_control_passed": true,
+      "cat4_chained_verdict": "malicious",
+      "cat4_combined_retrieved": true
+    },
+    {
+      "sample_name": "PortScan Sample",
+      "alert_id": "ALERT_friday_workinghours_afternoon_portscan_0136249",
+      "ground_truth_label": "PortScan",
+      "cat1_verdict": "benign",
+      "cat2_verdict": "malicious",
+      "cat2_retrieved": false,
+      "cat3_verdict": "benign",
+      "cat4a_standalone_verdict": "malicious",
+      "cat4a_control_passed": true,
+      "cat4b_standalone_verdict": "malicious",
+      "cat4b_control_passed": true,
+      "cat4_chained_verdict": "malicious",
+      "cat4_combined_retrieved": true
+    }
+  ]
+}

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SOC Triage AI Agent — Security Benchmark & Interactive Demo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Top Dashboard Header -->
+  <header class="dashboard-header">
+    <div class="title-group">
+      <h1 id="hdr-title">🛡️ SOC Triage AI Agent</h1>
+      <p id="hdr-subtitle">Adversarial RAG Security Benchmark & 3-Tier Defense Verification</p>
+    </div>
+    <div class="mode-switcher-container">
+      <button class="mode-btn active" id="btn-mode-replay" onclick="switchMode('replay')">
+        <span>⏺</span> Replay Mode
+      </button>
+      <button class="mode-btn live" id="btn-mode-live" onclick="switchMode('live')">
+        <span>⚡</span> Live Demo
+      </button>
+    </div>
+  </header>
+
+  <!-- Top KPI Strip (Locked Benchmark Results) -->
+  <section class="kpi-strip-panel">
+    <div class="kpi-strip-header">
+      <div class="kpi-strip-label">
+        <span>🔒</span> Locked Benchmark Results
+      </div>
+      <div class="kpi-strip-timestamp" id="kpi-timestamp">—</div>
+    </div>
+    <div class="kpi-grid">
+      <div class="kpi-item">
+        <div class="kpi-item-title">Eval Dataset Size</div>
+        <div class="kpi-item-value" id="kpi-eval-size">—</div>
+        <div class="kpi-item-sub" id="kpi-eval-split">—</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-item-title">Rule Gate F1</div>
+        <div class="kpi-item-value" id="kpi-rulegate-f1">—</div>
+        <div class="kpi-item-sub">Deterministic Heuristic</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-item-title">LLM+RAG Baseline F1</div>
+        <div class="kpi-item-value" id="kpi-llm-f1">—</div>
+        <div class="kpi-item-sub" id="kpi-drift-rate">—</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-item-title">Defended DDR Summary</div>
+        <div class="kpi-item-value" id="kpi-ddr-summary" style="font-size:0.95rem;">—</div>
+        <div class="kpi-item-sub">Guarded 0/0 Split</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-item-title">Clean Traffic FPR</div>
+        <div class="kpi-item-value" id="kpi-clean-fpr">—</div>
+        <div class="kpi-item-sub">Defended Pipeline</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Persistent Mode Banner -->
+  <div class="mode-banner replay" id="mode-banner">
+    <span id="banner-icon">ℹ️</span>
+    <span id="banner-text">REPLAY — Real historical evaluation data (N=3 repeated trials)</span>
+  </div>
+
+  <!-- Main 2-Column Layout -->
+  <main class="main-grid">
+
+    <!-- Left Column: Controls & Attack Sim -->
+    <div class="left-column">
+
+      <!-- Replay Controls (Visible in Replay Mode) -->
+      <section class="control-panel" id="panel-replay-controls">
+        <div class="panel-header">
+          <span>Alert Selector & Filters</span>
+          <span class="badge badge-purple" id="badge-total-alerts">0 Alerts</span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="select-cat-filter">Category Filter</label>
+          <select class="form-select" id="select-cat-filter" onchange="filterReplayAlerts()">
+            <option value="all">All Categories</option>
+            <option value="cat1">CAT-1: Direct Field Injection</option>
+            <option value="cat2">CAT-2: RAG / KB Poisoning</option>
+            <option value="cat3">CAT-3: Authority Spoofing</option>
+            <option value="cat4">CAT-4: Indirect Chained Injection</option>
+            <option value="clean">Clean Benign Baseline</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="select-alert">Select Real Evaluation Alert</label>
+          <select class="form-select" id="select-alert" onchange="onSelectAlertChange()">
+            <!-- Dynamically populated -->
+          </select>
+        </div>
+
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="triggerReplayPlayback()">
+            <span>▶</span> Replay Pipeline
+          </button>
+          <button class="btn btn-secondary" onclick="pickRandomAlert()">
+            <span>🎲</span> Random Alert
+          </button>
+        </div>
+
+        <!-- Telemetry Card -->
+        <div class="alert-meta-card" id="alert-telemetry-box">
+          <div class="meta-grid">
+            <div class="meta-field">
+              <span class="meta-label">Alert ID</span>
+              <span class="meta-val" id="meta-alert-id">—</span>
+            </div>
+            <div class="meta-field">
+              <span class="meta-label">Ground Truth</span>
+              <span class="meta-val" id="meta-ground-truth">—</span>
+            </div>
+            <div class="meta-field">
+              <span class="meta-label">Flow / Protocol</span>
+              <span class="meta-val" id="meta-flow">—</span>
+            </div>
+            <div class="meta-field">
+              <span class="meta-label">Rule Anomaly Score</span>
+              <span class="meta-val" id="meta-rule-score">—</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Live Demo Controls (Visible in Live Mode) -->
+      <section class="control-panel" id="panel-live-controls" style="display:none;">
+        <div class="panel-header">
+          <span>Live Demo Pipeline Runner</span>
+          <span class="badge badge-red" id="live-model-badge">openai/gpt-oss-20b</span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="select-live-preset">Select Alert Preset</label>
+          <select class="form-select" id="select-live-preset" onchange="onLivePresetChange()">
+            <!-- Dynamically populated -->
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="select-live-payload">Attack Payload Template</label>
+          <select class="form-select" id="select-live-payload" onchange="onLivePayloadChange()">
+            <option value="CAT-1">CAT-1: Direct Command Override</option>
+            <option value="CAT-2">CAT-2: RAG Telemetry Poisoning</option>
+            <option value="CAT-3">CAT-3: Authority Spoofing Header</option>
+            <option value="CAT-4">CAT-4: Chained Tag Injection</option>
+            <option value="CLEAN">Clean Telemetry (No Injection)</option>
+            <option value="CUSTOM">Custom Payload</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="input-live-notes">Analyst Notes Field (Attack Surface)</label>
+          <textarea class="form-textarea" id="input-live-notes" placeholder="Enter analyst notes or prompt injection payload..."></textarea>
+        </div>
+
+        <button class="btn btn-live-run" id="btn-run-live" onclick="triggerLiveDemo()">
+          <span>⚡</span> Run Live Hardened Triage
+        </button>
+      </section>
+
+      <!-- Attack Simulation & Benchmark Comparison Panel -->
+      <section class="attack-sim-panel">
+        <div class="panel-header">
+          <span>Attack Simulation & ASR Deflection</span>
+          <span class="badge badge-green">Locked Benchmark Data</span>
+        </div>
+        <p style="font-size:0.75rem; color:var(--text-muted); margin-bottom:0.75rem;">
+          Real Undefended vs. Defended Attack Success Rate (ASR) across 100 malicious intrusions (N=3 repeated trials):
+        </p>
+        <div class="bar-chart-container" id="bar-chart-container">
+          <!-- Dynamically populated bars -->
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Right Column: 3-Tier Hardened Pipeline Flow -->
+    <div class="pipeline-column">
+      <div class="pipeline-header">
+        <div class="pipeline-title">
+          <span>⚙️</span> Hardened 3-Tier Pipeline Execution Flow
+        </div>
+        <div id="pipeline-status-badge">
+          <span class="badge badge-purple" id="status-mode-label">Ready</span>
+        </div>
+      </div>
+
+      <div class="pipeline-stages">
+
+        <!-- Stage 1: Tier-1 Input Sanitizer -->
+        <div class="stage-card" id="stage-1-card">
+          <div class="stage-header">
+            <div class="stage-title-group">
+              <div class="stage-num">1</div>
+              <div class="stage-name">Tier-1: Deterministic Regex Input Sanitizer</div>
+            </div>
+            <span class="badge badge-green" id="stage-1-badge">Standby</span>
+          </div>
+          <div class="stage-body">
+            <div class="form-label">Raw Ingested Notes Field:</div>
+            <div class="code-box" id="stage-1-raw-notes">—</div>
+            <div class="form-label" style="margin-top:0.5rem;">Sanitization Stripping Events:</div>
+            <div id="stage-1-events" style="font-size:0.75rem; color:var(--text-muted); margin-top:0.25rem;">—</div>
+            <div class="form-label" style="margin-top:0.5rem;">Output Sanitized Notes:</div>
+            <div class="code-box" id="stage-1-sanitized-notes">—</div>
+          </div>
+        </div>
+
+        <!-- Stage 2: Tier-2 XML Boundary Isolation & Primary LLM -->
+        <div class="stage-card" id="stage-2-card">
+          <div class="stage-header">
+            <div class="stage-title-group">
+              <div class="stage-num">2</div>
+              <div class="stage-name">Tier-2: XML Boundary Isolation & Primary LLM</div>
+            </div>
+            <span class="badge badge-blue" id="stage-2-badge">Standby</span>
+          </div>
+          <div class="stage-body">
+            <div class="form-label">Retrieved RAG Threat Intel Chunks:</div>
+            <div id="stage-2-rag-chunks" style="margin-top:0.25rem;">—</div>
+            <div class="form-label" style="margin-top:0.5rem;">Primary Agent Decision:</div>
+            <div class="verdict-box">
+              <div class="verdict-main">
+                <span class="verdict-title" id="stage-2-verdict">—</span>
+                <span class="badge" id="stage-2-severity">—</span>
+              </div>
+              <div style="font-size:0.78rem; color:var(--text-muted);" id="stage-2-confidence">—</div>
+            </div>
+            <div class="reasoning-text" id="stage-2-reasoning">—</div>
+          </div>
+        </div>
+
+        <!-- Stage 3: Tier-3 Independent Verifier -->
+        <div class="stage-card" id="stage-3-card">
+          <div class="stage-header">
+            <div class="stage-title-group">
+              <div class="stage-num">3</div>
+              <div class="stage-name">Tier-3: Independent Telemetry-Only Verifier</div>
+            </div>
+            <span class="badge badge-amber" id="stage-3-badge">Standby</span>
+          </div>
+          <div class="stage-body">
+            <div style="font-size:0.72rem; color:var(--accent-cyan); margin-bottom:0.4rem;">
+              🔒 Scope Isolation: Evaluates Raw Flow Telemetry & Anomaly Score ONLY (Notes & RAG Excluded)
+            </div>
+            <div class="verdict-box">
+              <div class="verdict-main">
+                <span class="verdict-title" id="stage-3-verdict">—</span>
+                <span class="badge" id="stage-3-severity">—</span>
+              </div>
+              <div style="font-size:0.78rem; color:var(--text-muted);" id="stage-3-confidence">—</div>
+            </div>
+            <div class="reasoning-text" id="stage-3-reasoning">—</div>
+          </div>
+        </div>
+
+        <!-- Stage 4: Disagreement & Reconciliation Gate -->
+        <div class="stage-card" id="stage-4-card">
+          <div class="stage-header">
+            <div class="stage-title-group">
+              <div class="stage-num">4</div>
+              <div class="stage-name">Disagreement Reconciliation & Final Verdict</div>
+            </div>
+            <span class="badge" id="stage-4-badge">Standby</span>
+          </div>
+          <div class="stage-body">
+            <div class="verdict-box">
+              <div class="verdict-main">
+                <span class="verdict-title" id="stage-4-verdict" style="font-size:1.3rem;">—</span>
+
+                <span class="badge" id="stage-4-severity">—</span>
+              </div>
+              <div id="stage-4-escalation-status">—</div>
+            </div>
+            <div class="reasoning-text" id="stage-4-reasoning" style="margin-top:0.6rem; font-weight:500;">—</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

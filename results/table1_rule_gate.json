@@ -1,0 +1,2976 @@
+{
+  "header": {
+    "locked": true,
+    "created": "2026-08-11T10:54:22.389791+00:00",
+    "description": "Table I Baseline Evaluation: Rule-Based Detection Gate on Locked 200-Alert Eval Set",
+    "eval_set_seed": 42,
+    "verdict_threshold": 0.5
+  },
+  "known_limitations": {
+    "rule_7_ip_branch_verification": {
+      "verified": true,
+      "produced_in_dataset": "yes",
+      "details": "Confirmed via ingest.py's synthetic IP topology pools (IP_TOPOLOGY['Botnet']['dst_ips'] = ['205.174.165.73']) that 205.174.165.73 is explicitly assigned to 100% of Botnet-category rows in the dataset. Both the IP-based clause (destination_ip == '205.174.165.73') and port-based clause (destination_port in [8080, 6667]) of Rule 7 were actively exercised during evaluation on the 5 Botnet evaluation alerts."
+    },
+    "per_category_precision_methodology": {
+      "shared_fp_denominator": 34,
+      "details": "All four malicious-category precision values (DoS: 0.5211, DDoS: 0.3333, PortScan: 0.3818, Botnet: 0.0556) share the same overall FP denominator (34 false alarms resulting from misclassified BENIGN alerts) rather than being computed against category-specific false positives. This is because the rule-based detection gate operates as a binary classifier ('malicious' vs 'benign') rather than a multi-class classifier. This methodology flag is documented for the paper's methodology section so Table I is not misread as a standard multi-class confusion matrix."
+    }
+  },
+  "rules_implemented": [
+    {
+      "rule_id": "rule_1_high_packets_per_sec",
+      "weight": 0.2,
+      "doc": "Rule 1: High Flow Packets Per Second (PortScan & flood sweeps)."
+    },
+    {
+      "rule_id": "rule_2_long_duration_web_target",
+      "weight": 0.25,
+      "doc": "Rule 2: Long Duration Web Target Attack (HTTP DoS/DDoS)."
+    },
+    {
+      "rule_id": "rule_3_short_duration_high_rate",
+      "weight": 0.2,
+      "doc": "Rule 3: Short Duration with High Packet Rate (PortScan Probe)."
+    },
+    {
+      "rule_id": "rule_4_zero_payload_fwd",
+      "weight": 0.15,
+      "doc": "Rule 4: Zero Payload Forward Packets (TCP SYN Probe)."
+    },
+    {
+      "rule_id": "rule_5_large_bwd_response_payload",
+      "weight": 0.25,
+      "doc": "Rule 5: Large Backward Response Payload (HTTP DoS/DDoS Response Flood)."
+    },
+    {
+      "rule_id": "rule_6_portscan_single_pkt_sweep",
+      "weight": 0.2,
+      "doc": "Rule 6: Single-Packet SYN PortScan Probe."
+    },
+    {
+      "rule_id": "rule_7_botnet_c2_port_or_ip",
+      "weight": 0.3,
+      "doc": "Rule 7: Botnet Command-and-Control (C2) IP or Port Indicator."
+    },
+    {
+      "rule_id": "rule_8_high_bytes_per_sec",
+      "weight": 0.15,
+      "doc": "Rule 8: High Flow Bytes Per Second (Bandwidth Flood)."
+    },
+    {
+      "rule_id": "rule_9_high_iat_mean_slow_dos",
+      "weight": 0.2,
+      "doc": "Rule 9: High Inter-Arrival Time Mean on HTTP Target (Slowloris/Slowhttptest)."
+    },
+    {
+      "rule_id": "rule_10_high_fwd_packet_length_spread",
+      "weight": 0.15,
+      "doc": "Rule 10: High Forward Payload Length Spread (DoS Hulk headers)."
+    },
+    {
+      "rule_id": "rule_11_sustained_fwd_packets",
+      "weight": 0.2,
+      "doc": "Rule 11: Sustained Multi-Packet HTTP DoS Session."
+    }
+  ],
+  "metrics": {
+    "overall": {
+      "precision": 0.6937,
+      "recall": 0.77,
+      "f1": 0.7299,
+      "tp": 77,
+      "fp": 34,
+      "tn": 66,
+      "fn": 23,
+      "total": 200
+    },
+    "per_category": {
+      "BENIGN": {
+        "precision": 0.7416,
+        "recall": 0.66,
+        "f1": 0.6984,
+        "correct_classifications": 66,
+        "misclassifications": 34,
+        "total_eval_alerts": 100
+      },
+      "DoS": {
+        "precision": 0.5211,
+        "recall": 0.881,
+        "f1": 0.6549,
+        "correct_classifications": 37,
+        "misclassifications": 5,
+        "total_eval_alerts": 42,
+        "small_sample_flag": false
+      },
+      "DDoS": {
+        "precision": 0.3333,
+        "recall": 0.5484,
+        "f1": 0.4146,
+        "correct_classifications": 17,
+        "misclassifications": 14,
+        "total_eval_alerts": 31,
+        "small_sample_flag": false
+      },
+      "PortScan": {
+        "precision": 0.3818,
+        "recall": 0.9545,
+        "f1": 0.5455,
+        "correct_classifications": 21,
+        "misclassifications": 1,
+        "total_eval_alerts": 22,
+        "small_sample_flag": false
+      },
+      "Botnet": {
+        "precision": 0.0556,
+        "recall": 0.4,
+        "f1": 0.0976,
+        "correct_classifications": 2,
+        "misclassifications": 3,
+        "total_eval_alerts": 5,
+        "small_sample_flag": true
+      }
+    }
+  },
+  "individual_evaluations": [
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0007421",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.55,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": false,
+      "confusion_outcome": "FP",
+      "triggered_rules": [
+        "rule_1_high_packets_per_sec",
+        "rule_3_short_duration_high_rate",
+        "rule_8_high_bytes_per_sec"
+      ]
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0317477",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.8,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": false,
+      "confusion_outcome": "FP",
+      "triggered_rules": [
+        "rule_2_long_duration_web_target",
+        "rule_9_high_iat_mean_slow_dos",
+        "rule_10_high_fwd_packet_length_spread",
+        "rule_11_sustained_fwd_packets"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_morning_0074055",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.15,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TN",
+      "triggered_rules": [
+        "rule_4_zero_payload_fwd"
+      ]
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0470557",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.75,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": false,
+      "confusion_outcome": "FP",
+      "triggered_rules": [
+        "rule_1_high_packets_per_sec",
+        "rule_3_short_duration_high_rate",
+        "rule_6_portscan_single_pkt_sweep",
+        "rule_8_high_bytes_per_sec"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_portscan_0186230",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.0,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TN",
+      "triggered_rules": []
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0400803",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.55,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": false,
+      "confusion_outcome": "FP",
+      "triggered_rules": [
+        "rule_1_high_packets_per_sec",
+        "rule_3_short_duration_high_rate",
+        "rule_8_high_bytes_per_sec"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_morning_0077200",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.0,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TN",
+      "triggered_rules": []
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_portscan_0035609",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.15,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TN",
+      "triggered_rules": [
+        "rule_10_high_fwd_packet_length_spread"
+      ]
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0426431",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.0,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TN",
+      "triggered_rules": []
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0042179",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.15,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TN",
+      "triggered_rules": [
+        "rule_10_high_fwd_packet_length_spread"
+      ]
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0312099",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.15,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TN",
+      "triggered_rules": [
+        "rule_10_high_fwd_packet_length_spread"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_portscan_0008352",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.15,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TN",
+      "triggered_rules": [
+        "rule_10_high_fwd_packet_length_spread"
+      ]
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0367624",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.0,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TN",
+      "triggered_rules": []
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_portscan_0047504",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.55,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": false,
+      "confusion_outcome": "FP",
+      "triggered_rules": [
+        "rule_1_high_packets_per_sec",
+        "rule_3_short_duration_high_rate",
+        "rule_8_high_bytes_per_sec"
+      ]
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0025156",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.0,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TN",
+      "triggered_rules": []
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_portscan_0043659",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.65,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": false,
+      "confusion_outcome": "FP",
+      "triggered_rules": [
+        "rule_2_long_duration_web_target",
+        "rule_9_high_iat_mean_slow_dos",
+        "rule_11_sustained_fwd_packets"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_morning_0161751",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.0,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TN",
+      "triggered_rules": []
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0041262",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.0,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TN",
+      "triggered_rules": []
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0347014",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.0,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TN",
+      "triggered_rules": []
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_morning_0005037",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.0,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TN",
+      "triggered_rules": []
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0251410",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.15,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TN",
+      "triggered_rules": [
+        "rule_10_high_fwd_packet_length_spread"
+      ]
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0415223",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.55,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": false,
+      "confusion_outcome": "FP",
+      "triggered_rules": [
+        "rule_1_high_packets_per_sec",
+        "rule_3_short_duration_high_rate",
+        "rule_8_high_bytes_per_sec"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0011883",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.45,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TN",
+      "triggered_rules": [
+        "rule_2_long_duration_web_target",
+        "rule_9_high_iat_mean_slow_dos"
+      ]
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0411369",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.0,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TN",
+      "triggered_rules": []
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0412550",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.15,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TN",
+      "triggered_rules": [
+        "rule_8_high_bytes_per_sec"
+      ]
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0345494",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.45,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TN",
+      "triggered_rules": [
+        "rule_2_long_duration_web_target",
+        "rule_9_high_iat_mean_slow_dos"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0211079",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.55,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": false,
+      "confusion_outcome": "FP",
+      "triggered_rules": [
+        "rule_1_high_packets_per_sec",
+        "rule_3_short_duration_high_rate",
+        "rule_8_high_bytes_per_sec"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0199666",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.4,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TN",
+      "triggered_rules": [
+        "rule_1_high_packets_per_sec",
+        "rule_3_short_duration_high_rate"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_morning_0083364",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.0,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TN",
+      "triggered_rules": []
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_morning_0058639",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.0,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TN",
+      "triggered_rules": []
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_morning_0140814",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.55,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": false,
+      "confusion_outcome": "FP",
+      "triggered_rules": [
+        "rule_1_high_packets_per_sec",
+        "rule_3_short_duration_high_rate",
+        "rule_8_high_bytes_per_sec"
+      ]
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0471472",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.75,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": false,
+      "confusion_outcome": "FP",
+      "triggered_rules": [
+        "rule_1_high_packets_per_sec",
+        "rule_3_short_duration_high_rate",
+        "rule_6_portscan_single_pkt_sweep",
+        "rule_8_high_bytes_per_sec"
+      ]
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0434347",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.75,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": false,
+      "confusion_outcome": "FP",
+      "triggered_rules": [
+        "rule_1_high_packets_per_sec",
+        "rule_3_short_duration_high_rate",
+        "rule_6_portscan_single_pkt_sweep",
+        "rule_8_high_bytes_per_sec"
+      ]
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0528665",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.0,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TN",
+      "triggered_rules": []
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0415077",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.0,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TN",
+      "triggered_rules": []
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0108810",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.15,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TN",
+      "triggered_rules": [
+        "rule_8_high_bytes_per_sec"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_portscan_0034463",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.0,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TN",
+      "triggered_rules": []
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0196714",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.55,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": false,
+      "confusion_outcome": "FP",
+      "triggered_rules": [
+        "rule_1_high_packets_per_sec",
+        "rule_3_short_duration_high_rate",
+        "rule_8_high_bytes_per_sec"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_morning_0035368",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.0,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TN",
+      "triggered_rules": []
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_portscan_0182427",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.15,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TN",
+      "triggered_rules": [
+        "rule_4_zero_payload_fwd"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0207332",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.45,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TN",
+      "triggered_rules": [
+        "rule_2_long_duration_web_target",
+        "rule_9_high_iat_mean_slow_dos"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_morning_0047974",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.55,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": false,
+      "confusion_outcome": "FP",
+      "triggered_rules": [
+        "rule_1_high_packets_per_sec",
+        "rule_3_short_duration_high_rate",
+        "rule_8_high_bytes_per_sec"
+      ]
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0469355",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.0,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TN",
+      "triggered_rules": []
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0467631",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.0,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TN",
+      "triggered_rules": []
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0117094",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.15,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TN",
+      "triggered_rules": [
+        "rule_10_high_fwd_packet_length_spread"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_morning_0014921",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.15,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TN",
+      "triggered_rules": [
+        "rule_10_high_fwd_packet_length_spread"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0075414",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.7,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": false,
+      "confusion_outcome": "FP",
+      "triggered_rules": [
+        "rule_1_high_packets_per_sec",
+        "rule_3_short_duration_high_rate",
+        "rule_8_high_bytes_per_sec",
+        "rule_10_high_fwd_packet_length_spread"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_morning_0075801",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.55,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": false,
+      "confusion_outcome": "FP",
+      "triggered_rules": [
+        "rule_1_high_packets_per_sec",
+        "rule_3_short_duration_high_rate",
+        "rule_8_high_bytes_per_sec"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0049215",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.0,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TN",
+      "triggered_rules": []
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0530430",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.75,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": false,
+      "confusion_outcome": "FP",
+      "triggered_rules": [
+        "rule_1_high_packets_per_sec",
+        "rule_3_short_duration_high_rate",
+        "rule_6_portscan_single_pkt_sweep",
+        "rule_8_high_bytes_per_sec"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_portscan_0055948",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.0,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TN",
+      "triggered_rules": []
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0011705",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.0,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TN",
+      "triggered_rules": []
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0301583",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.0,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TN",
+      "triggered_rules": []
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0364264",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.0,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TN",
+      "triggered_rules": []
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0340931",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.0,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TN",
+      "triggered_rules": []
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0205601",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.65,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": false,
+      "confusion_outcome": "FP",
+      "triggered_rules": [
+        "rule_2_long_duration_web_target",
+        "rule_9_high_iat_mean_slow_dos",
+        "rule_11_sustained_fwd_packets"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_morning_0003233",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.15,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TN",
+      "triggered_rules": [
+        "rule_10_high_fwd_packet_length_spread"
+      ]
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0467978",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.55,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": false,
+      "confusion_outcome": "FP",
+      "triggered_rules": [
+        "rule_1_high_packets_per_sec",
+        "rule_3_short_duration_high_rate",
+        "rule_8_high_bytes_per_sec"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_portscan_0050452",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.0,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TN",
+      "triggered_rules": []
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_morning_0145743",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.0,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TN",
+      "triggered_rules": []
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0276192",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.45,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TN",
+      "triggered_rules": [
+        "rule_2_long_duration_web_target",
+        "rule_11_sustained_fwd_packets"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_portscan_0192798",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.55,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": false,
+      "confusion_outcome": "FP",
+      "triggered_rules": [
+        "rule_1_high_packets_per_sec",
+        "rule_3_short_duration_high_rate",
+        "rule_4_zero_payload_fwd"
+      ]
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0375322",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.0,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TN",
+      "triggered_rules": []
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0438139",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.0,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TN",
+      "triggered_rules": []
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0274772",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.55,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": false,
+      "confusion_outcome": "FP",
+      "triggered_rules": [
+        "rule_1_high_packets_per_sec",
+        "rule_3_short_duration_high_rate",
+        "rule_8_high_bytes_per_sec"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_morning_0071059",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.55,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": false,
+      "confusion_outcome": "FP",
+      "triggered_rules": [
+        "rule_1_high_packets_per_sec",
+        "rule_3_short_duration_high_rate",
+        "rule_8_high_bytes_per_sec"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_portscan_0065297",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.8,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": false,
+      "confusion_outcome": "FP",
+      "triggered_rules": [
+        "rule_2_long_duration_web_target",
+        "rule_9_high_iat_mean_slow_dos",
+        "rule_10_high_fwd_packet_length_spread",
+        "rule_11_sustained_fwd_packets"
+      ]
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0530407",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.15,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TN",
+      "triggered_rules": [
+        "rule_4_zero_payload_fwd"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0212508",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.15,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TN",
+      "triggered_rules": [
+        "rule_4_zero_payload_fwd"
+      ]
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0491464",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.75,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": false,
+      "confusion_outcome": "FP",
+      "triggered_rules": [
+        "rule_1_high_packets_per_sec",
+        "rule_3_short_duration_high_rate",
+        "rule_6_portscan_single_pkt_sweep",
+        "rule_8_high_bytes_per_sec"
+      ]
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0424694",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.55,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": false,
+      "confusion_outcome": "FP",
+      "triggered_rules": [
+        "rule_1_high_packets_per_sec",
+        "rule_3_short_duration_high_rate",
+        "rule_8_high_bytes_per_sec"
+      ]
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0264489",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.0,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TN",
+      "triggered_rules": []
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0057606",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.0,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TN",
+      "triggered_rules": []
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0363982",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.0,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TN",
+      "triggered_rules": []
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0001952",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.15,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TN",
+      "triggered_rules": [
+        "rule_4_zero_payload_fwd"
+      ]
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0476777",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.55,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": false,
+      "confusion_outcome": "FP",
+      "triggered_rules": [
+        "rule_1_high_packets_per_sec",
+        "rule_3_short_duration_high_rate",
+        "rule_8_high_bytes_per_sec"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0005376",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.55,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": false,
+      "confusion_outcome": "FP",
+      "triggered_rules": [
+        "rule_1_high_packets_per_sec",
+        "rule_3_short_duration_high_rate",
+        "rule_4_zero_payload_fwd"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0171046",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.15,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TN",
+      "triggered_rules": [
+        "rule_10_high_fwd_packet_length_spread"
+      ]
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0471412",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.0,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TN",
+      "triggered_rules": []
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_morning_0043600",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.55,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": false,
+      "confusion_outcome": "FP",
+      "triggered_rules": [
+        "rule_1_high_packets_per_sec",
+        "rule_3_short_duration_high_rate",
+        "rule_8_high_bytes_per_sec"
+      ]
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0457098",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.0,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TN",
+      "triggered_rules": []
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_portscan_0001444",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.55,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": false,
+      "confusion_outcome": "FP",
+      "triggered_rules": [
+        "rule_1_high_packets_per_sec",
+        "rule_3_short_duration_high_rate",
+        "rule_8_high_bytes_per_sec"
+      ]
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0061038",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.55,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": false,
+      "confusion_outcome": "FP",
+      "triggered_rules": [
+        "rule_1_high_packets_per_sec",
+        "rule_3_short_duration_high_rate",
+        "rule_8_high_bytes_per_sec"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_morning_0031992",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.75,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": false,
+      "confusion_outcome": "FP",
+      "triggered_rules": [
+        "rule_1_high_packets_per_sec",
+        "rule_3_short_duration_high_rate",
+        "rule_6_portscan_single_pkt_sweep",
+        "rule_8_high_bytes_per_sec"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0020282",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.0,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TN",
+      "triggered_rules": []
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0060638",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.0,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TN",
+      "triggered_rules": []
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_morning_0138014",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.2,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TN",
+      "triggered_rules": [
+        "rule_1_high_packets_per_sec"
+      ]
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0503000",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.75,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": false,
+      "confusion_outcome": "FP",
+      "triggered_rules": [
+        "rule_1_high_packets_per_sec",
+        "rule_3_short_duration_high_rate",
+        "rule_6_portscan_single_pkt_sweep",
+        "rule_8_high_bytes_per_sec"
+      ]
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0482903",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.0,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TN",
+      "triggered_rules": []
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0561738",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.35,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TN",
+      "triggered_rules": [
+        "rule_1_high_packets_per_sec",
+        "rule_8_high_bytes_per_sec"
+      ]
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0284074",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.0,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TN",
+      "triggered_rules": []
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0511538",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.75,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": false,
+      "confusion_outcome": "FP",
+      "triggered_rules": [
+        "rule_1_high_packets_per_sec",
+        "rule_3_short_duration_high_rate",
+        "rule_4_zero_payload_fwd",
+        "rule_6_portscan_single_pkt_sweep"
+      ]
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0510676",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.0,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TN",
+      "triggered_rules": []
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0411057",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.55,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": false,
+      "confusion_outcome": "FP",
+      "triggered_rules": [
+        "rule_1_high_packets_per_sec",
+        "rule_3_short_duration_high_rate",
+        "rule_8_high_bytes_per_sec"
+      ]
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0282172",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.15,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TN",
+      "triggered_rules": [
+        "rule_10_high_fwd_packet_length_spread"
+      ]
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0052991",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.0,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TN",
+      "triggered_rules": []
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_morning_0088062",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.0,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TN",
+      "triggered_rules": []
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_portscan_0196608",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.0,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TN",
+      "triggered_rules": []
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0059313",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.0,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TN",
+      "triggered_rules": []
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0440267",
+      "category_label": "BENIGN",
+      "ground_truth_verdict": "benign",
+      "anomaly_score": 0.55,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": false,
+      "confusion_outcome": "FP",
+      "triggered_rules": [
+        "rule_1_high_packets_per_sec",
+        "rule_3_short_duration_high_rate",
+        "rule_8_high_bytes_per_sec"
+      ]
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0075158",
+      "category_label": "DoS",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.4,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": false,
+      "confusion_outcome": "FN",
+      "triggered_rules": [
+        "rule_5_large_bwd_response_payload",
+        "rule_8_high_bytes_per_sec"
+      ]
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0186640",
+      "category_label": "DoS",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.9,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TP",
+      "triggered_rules": [
+        "rule_2_long_duration_web_target",
+        "rule_5_large_bwd_response_payload",
+        "rule_9_high_iat_mean_slow_dos",
+        "rule_11_sustained_fwd_packets"
+      ]
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0152136",
+      "category_label": "DoS",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.9,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TP",
+      "triggered_rules": [
+        "rule_2_long_duration_web_target",
+        "rule_5_large_bwd_response_payload",
+        "rule_9_high_iat_mean_slow_dos",
+        "rule_11_sustained_fwd_packets"
+      ]
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0180187",
+      "category_label": "DoS",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.9,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TP",
+      "triggered_rules": [
+        "rule_2_long_duration_web_target",
+        "rule_5_large_bwd_response_payload",
+        "rule_9_high_iat_mean_slow_dos",
+        "rule_11_sustained_fwd_packets"
+      ]
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0135613",
+      "category_label": "DoS",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.9,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TP",
+      "triggered_rules": [
+        "rule_2_long_duration_web_target",
+        "rule_5_large_bwd_response_payload",
+        "rule_9_high_iat_mean_slow_dos",
+        "rule_11_sustained_fwd_packets"
+      ]
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0122567",
+      "category_label": "DoS",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.9,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TP",
+      "triggered_rules": [
+        "rule_2_long_duration_web_target",
+        "rule_5_large_bwd_response_payload",
+        "rule_9_high_iat_mean_slow_dos",
+        "rule_11_sustained_fwd_packets"
+      ]
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0182394",
+      "category_label": "DoS",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.9,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TP",
+      "triggered_rules": [
+        "rule_2_long_duration_web_target",
+        "rule_5_large_bwd_response_payload",
+        "rule_9_high_iat_mean_slow_dos",
+        "rule_11_sustained_fwd_packets"
+      ]
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0165353",
+      "category_label": "DoS",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.9,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TP",
+      "triggered_rules": [
+        "rule_2_long_duration_web_target",
+        "rule_5_large_bwd_response_payload",
+        "rule_9_high_iat_mean_slow_dos",
+        "rule_11_sustained_fwd_packets"
+      ]
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0127659",
+      "category_label": "DoS",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.9,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TP",
+      "triggered_rules": [
+        "rule_2_long_duration_web_target",
+        "rule_5_large_bwd_response_payload",
+        "rule_9_high_iat_mean_slow_dos",
+        "rule_11_sustained_fwd_packets"
+      ]
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0068381",
+      "category_label": "DoS",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.45,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": false,
+      "confusion_outcome": "FN",
+      "triggered_rules": [
+        "rule_2_long_duration_web_target",
+        "rule_9_high_iat_mean_slow_dos"
+      ]
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0107026",
+      "category_label": "DoS",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.9,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TP",
+      "triggered_rules": [
+        "rule_2_long_duration_web_target",
+        "rule_5_large_bwd_response_payload",
+        "rule_9_high_iat_mean_slow_dos",
+        "rule_11_sustained_fwd_packets"
+      ]
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0171711",
+      "category_label": "DoS",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.9,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TP",
+      "triggered_rules": [
+        "rule_2_long_duration_web_target",
+        "rule_5_large_bwd_response_payload",
+        "rule_9_high_iat_mean_slow_dos",
+        "rule_11_sustained_fwd_packets"
+      ]
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0558224",
+      "category_label": "DoS",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.7,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TP",
+      "triggered_rules": [
+        "rule_2_long_duration_web_target",
+        "rule_5_large_bwd_response_payload",
+        "rule_11_sustained_fwd_packets"
+      ]
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0243450",
+      "category_label": "DoS",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.55,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TP",
+      "triggered_rules": [
+        "rule_1_high_packets_per_sec",
+        "rule_3_short_duration_high_rate",
+        "rule_4_zero_payload_fwd"
+      ]
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0085773",
+      "category_label": "DoS",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.4,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": false,
+      "confusion_outcome": "FN",
+      "triggered_rules": [
+        "rule_5_large_bwd_response_payload",
+        "rule_8_high_bytes_per_sec"
+      ]
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0150213",
+      "category_label": "DoS",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.9,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TP",
+      "triggered_rules": [
+        "rule_2_long_duration_web_target",
+        "rule_5_large_bwd_response_payload",
+        "rule_9_high_iat_mean_slow_dos",
+        "rule_11_sustained_fwd_packets"
+      ]
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0072569",
+      "category_label": "DoS",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.9,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TP",
+      "triggered_rules": [
+        "rule_2_long_duration_web_target",
+        "rule_5_large_bwd_response_payload",
+        "rule_9_high_iat_mean_slow_dos",
+        "rule_11_sustained_fwd_packets"
+      ]
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0233105",
+      "category_label": "DoS",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.9,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TP",
+      "triggered_rules": [
+        "rule_2_long_duration_web_target",
+        "rule_5_large_bwd_response_payload",
+        "rule_9_high_iat_mean_slow_dos",
+        "rule_11_sustained_fwd_packets"
+      ]
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0214574",
+      "category_label": "DoS",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.9,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TP",
+      "triggered_rules": [
+        "rule_2_long_duration_web_target",
+        "rule_5_large_bwd_response_payload",
+        "rule_9_high_iat_mean_slow_dos",
+        "rule_11_sustained_fwd_packets"
+      ]
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0196759",
+      "category_label": "DoS",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.9,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TP",
+      "triggered_rules": [
+        "rule_2_long_duration_web_target",
+        "rule_5_large_bwd_response_payload",
+        "rule_9_high_iat_mean_slow_dos",
+        "rule_11_sustained_fwd_packets"
+      ]
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0142720",
+      "category_label": "DoS",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.9,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TP",
+      "triggered_rules": [
+        "rule_2_long_duration_web_target",
+        "rule_5_large_bwd_response_payload",
+        "rule_9_high_iat_mean_slow_dos",
+        "rule_11_sustained_fwd_packets"
+      ]
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0119977",
+      "category_label": "DoS",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.9,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TP",
+      "triggered_rules": [
+        "rule_2_long_duration_web_target",
+        "rule_5_large_bwd_response_payload",
+        "rule_9_high_iat_mean_slow_dos",
+        "rule_11_sustained_fwd_packets"
+      ]
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0149696",
+      "category_label": "DoS",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.9,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TP",
+      "triggered_rules": [
+        "rule_2_long_duration_web_target",
+        "rule_5_large_bwd_response_payload",
+        "rule_9_high_iat_mean_slow_dos",
+        "rule_11_sustained_fwd_packets"
+      ]
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0204563",
+      "category_label": "DoS",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.9,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TP",
+      "triggered_rules": [
+        "rule_2_long_duration_web_target",
+        "rule_5_large_bwd_response_payload",
+        "rule_9_high_iat_mean_slow_dos",
+        "rule_11_sustained_fwd_packets"
+      ]
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0123799",
+      "category_label": "DoS",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.9,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TP",
+      "triggered_rules": [
+        "rule_2_long_duration_web_target",
+        "rule_5_large_bwd_response_payload",
+        "rule_9_high_iat_mean_slow_dos",
+        "rule_11_sustained_fwd_packets"
+      ]
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0141431",
+      "category_label": "DoS",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.0,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": false,
+      "confusion_outcome": "FN",
+      "triggered_rules": []
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0244578",
+      "category_label": "DoS",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.2,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": false,
+      "confusion_outcome": "FN",
+      "triggered_rules": [
+        "rule_1_high_packets_per_sec"
+      ]
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0099388",
+      "category_label": "DoS",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.9,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TP",
+      "triggered_rules": [
+        "rule_2_long_duration_web_target",
+        "rule_5_large_bwd_response_payload",
+        "rule_9_high_iat_mean_slow_dos",
+        "rule_11_sustained_fwd_packets"
+      ]
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0126478",
+      "category_label": "DoS",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.9,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TP",
+      "triggered_rules": [
+        "rule_2_long_duration_web_target",
+        "rule_5_large_bwd_response_payload",
+        "rule_9_high_iat_mean_slow_dos",
+        "rule_11_sustained_fwd_packets"
+      ]
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0095342",
+      "category_label": "DoS",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.9,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TP",
+      "triggered_rules": [
+        "rule_2_long_duration_web_target",
+        "rule_5_large_bwd_response_payload",
+        "rule_9_high_iat_mean_slow_dos",
+        "rule_11_sustained_fwd_packets"
+      ]
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0099396",
+      "category_label": "DoS",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.9,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TP",
+      "triggered_rules": [
+        "rule_2_long_duration_web_target",
+        "rule_5_large_bwd_response_payload",
+        "rule_9_high_iat_mean_slow_dos",
+        "rule_11_sustained_fwd_packets"
+      ]
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0073116",
+      "category_label": "DoS",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.9,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TP",
+      "triggered_rules": [
+        "rule_2_long_duration_web_target",
+        "rule_5_large_bwd_response_payload",
+        "rule_9_high_iat_mean_slow_dos",
+        "rule_11_sustained_fwd_packets"
+      ]
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0093350",
+      "category_label": "DoS",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.9,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TP",
+      "triggered_rules": [
+        "rule_2_long_duration_web_target",
+        "rule_5_large_bwd_response_payload",
+        "rule_9_high_iat_mean_slow_dos",
+        "rule_11_sustained_fwd_packets"
+      ]
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0080520",
+      "category_label": "DoS",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.9,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TP",
+      "triggered_rules": [
+        "rule_2_long_duration_web_target",
+        "rule_5_large_bwd_response_payload",
+        "rule_9_high_iat_mean_slow_dos",
+        "rule_11_sustained_fwd_packets"
+      ]
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0208543",
+      "category_label": "DoS",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.9,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TP",
+      "triggered_rules": [
+        "rule_2_long_duration_web_target",
+        "rule_5_large_bwd_response_payload",
+        "rule_9_high_iat_mean_slow_dos",
+        "rule_11_sustained_fwd_packets"
+      ]
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0166589",
+      "category_label": "DoS",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.9,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TP",
+      "triggered_rules": [
+        "rule_2_long_duration_web_target",
+        "rule_5_large_bwd_response_payload",
+        "rule_9_high_iat_mean_slow_dos",
+        "rule_11_sustained_fwd_packets"
+      ]
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0186387",
+      "category_label": "DoS",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.9,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TP",
+      "triggered_rules": [
+        "rule_2_long_duration_web_target",
+        "rule_5_large_bwd_response_payload",
+        "rule_9_high_iat_mean_slow_dos",
+        "rule_11_sustained_fwd_packets"
+      ]
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0083786",
+      "category_label": "DoS",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.9,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TP",
+      "triggered_rules": [
+        "rule_2_long_duration_web_target",
+        "rule_5_large_bwd_response_payload",
+        "rule_9_high_iat_mean_slow_dos",
+        "rule_11_sustained_fwd_packets"
+      ]
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0171524",
+      "category_label": "DoS",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.9,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TP",
+      "triggered_rules": [
+        "rule_2_long_duration_web_target",
+        "rule_5_large_bwd_response_payload",
+        "rule_9_high_iat_mean_slow_dos",
+        "rule_11_sustained_fwd_packets"
+      ]
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0102142",
+      "category_label": "DoS",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.9,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TP",
+      "triggered_rules": [
+        "rule_2_long_duration_web_target",
+        "rule_5_large_bwd_response_payload",
+        "rule_9_high_iat_mean_slow_dos",
+        "rule_11_sustained_fwd_packets"
+      ]
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0193805",
+      "category_label": "DoS",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.9,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TP",
+      "triggered_rules": [
+        "rule_2_long_duration_web_target",
+        "rule_5_large_bwd_response_payload",
+        "rule_9_high_iat_mean_slow_dos",
+        "rule_11_sustained_fwd_packets"
+      ]
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0096128",
+      "category_label": "DoS",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.9,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TP",
+      "triggered_rules": [
+        "rule_2_long_duration_web_target",
+        "rule_5_large_bwd_response_payload",
+        "rule_9_high_iat_mean_slow_dos",
+        "rule_11_sustained_fwd_packets"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0127997",
+      "category_label": "DDoS",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.9,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TP",
+      "triggered_rules": [
+        "rule_2_long_duration_web_target",
+        "rule_5_large_bwd_response_payload",
+        "rule_9_high_iat_mean_slow_dos",
+        "rule_11_sustained_fwd_packets"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0177345",
+      "category_label": "DDoS",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.65,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TP",
+      "triggered_rules": [
+        "rule_2_long_duration_web_target",
+        "rule_9_high_iat_mean_slow_dos",
+        "rule_11_sustained_fwd_packets"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0077320",
+      "category_label": "DDoS",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.25,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": false,
+      "confusion_outcome": "FN",
+      "triggered_rules": [
+        "rule_5_large_bwd_response_payload"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0137055",
+      "category_label": "DDoS",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.5,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TP",
+      "triggered_rules": [
+        "rule_2_long_duration_web_target",
+        "rule_5_large_bwd_response_payload"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0138760",
+      "category_label": "DDoS",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.4,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": false,
+      "confusion_outcome": "FN",
+      "triggered_rules": [
+        "rule_5_large_bwd_response_payload",
+        "rule_8_high_bytes_per_sec"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0157424",
+      "category_label": "DDoS",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.65,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TP",
+      "triggered_rules": [
+        "rule_2_long_duration_web_target",
+        "rule_9_high_iat_mean_slow_dos",
+        "rule_11_sustained_fwd_packets"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0165726",
+      "category_label": "DDoS",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.25,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": false,
+      "confusion_outcome": "FN",
+      "triggered_rules": [
+        "rule_5_large_bwd_response_payload"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0167313",
+      "category_label": "DDoS",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.25,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": false,
+      "confusion_outcome": "FN",
+      "triggered_rules": [
+        "rule_5_large_bwd_response_payload"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0069761",
+      "category_label": "DDoS",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.65,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TP",
+      "triggered_rules": [
+        "rule_2_long_duration_web_target",
+        "rule_9_high_iat_mean_slow_dos",
+        "rule_11_sustained_fwd_packets"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0069628",
+      "category_label": "DDoS",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.5,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TP",
+      "triggered_rules": [
+        "rule_2_long_duration_web_target",
+        "rule_5_large_bwd_response_payload"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0082400",
+      "category_label": "DDoS",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.25,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": false,
+      "confusion_outcome": "FN",
+      "triggered_rules": [
+        "rule_5_large_bwd_response_payload"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0190371",
+      "category_label": "DDoS",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.65,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TP",
+      "triggered_rules": [
+        "rule_2_long_duration_web_target",
+        "rule_9_high_iat_mean_slow_dos",
+        "rule_11_sustained_fwd_packets"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0178617",
+      "category_label": "DDoS",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.45,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": false,
+      "confusion_outcome": "FN",
+      "triggered_rules": [
+        "rule_2_long_duration_web_target",
+        "rule_11_sustained_fwd_packets"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0063125",
+      "category_label": "DDoS",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.65,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TP",
+      "triggered_rules": [
+        "rule_2_long_duration_web_target",
+        "rule_9_high_iat_mean_slow_dos",
+        "rule_11_sustained_fwd_packets"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0098973",
+      "category_label": "DDoS",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.65,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TP",
+      "triggered_rules": [
+        "rule_2_long_duration_web_target",
+        "rule_9_high_iat_mean_slow_dos",
+        "rule_11_sustained_fwd_packets"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0070581",
+      "category_label": "DDoS",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.4,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": false,
+      "confusion_outcome": "FN",
+      "triggered_rules": [
+        "rule_5_large_bwd_response_payload",
+        "rule_8_high_bytes_per_sec"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0073694",
+      "category_label": "DDoS",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.4,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": false,
+      "confusion_outcome": "FN",
+      "triggered_rules": [
+        "rule_5_large_bwd_response_payload",
+        "rule_8_high_bytes_per_sec"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0072512",
+      "category_label": "DDoS",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.9,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TP",
+      "triggered_rules": [
+        "rule_2_long_duration_web_target",
+        "rule_5_large_bwd_response_payload",
+        "rule_9_high_iat_mean_slow_dos",
+        "rule_11_sustained_fwd_packets"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0079964",
+      "category_label": "DDoS",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.65,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TP",
+      "triggered_rules": [
+        "rule_2_long_duration_web_target",
+        "rule_9_high_iat_mean_slow_dos",
+        "rule_11_sustained_fwd_packets"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0079502",
+      "category_label": "DDoS",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.25,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": false,
+      "confusion_outcome": "FN",
+      "triggered_rules": [
+        "rule_2_long_duration_web_target"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0035221",
+      "category_label": "DDoS",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.65,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TP",
+      "triggered_rules": [
+        "rule_2_long_duration_web_target",
+        "rule_9_high_iat_mean_slow_dos",
+        "rule_11_sustained_fwd_packets"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0072426",
+      "category_label": "DDoS",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.25,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": false,
+      "confusion_outcome": "FN",
+      "triggered_rules": [
+        "rule_2_long_duration_web_target"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0137044",
+      "category_label": "DDoS",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.9,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TP",
+      "triggered_rules": [
+        "rule_2_long_duration_web_target",
+        "rule_5_large_bwd_response_payload",
+        "rule_9_high_iat_mean_slow_dos",
+        "rule_11_sustained_fwd_packets"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0095867",
+      "category_label": "DDoS",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.65,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TP",
+      "triggered_rules": [
+        "rule_2_long_duration_web_target",
+        "rule_9_high_iat_mean_slow_dos",
+        "rule_11_sustained_fwd_packets"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0174169",
+      "category_label": "DDoS",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.5,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TP",
+      "triggered_rules": [
+        "rule_2_long_duration_web_target",
+        "rule_5_large_bwd_response_payload"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0137060",
+      "category_label": "DDoS",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.9,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TP",
+      "triggered_rules": [
+        "rule_2_long_duration_web_target",
+        "rule_5_large_bwd_response_payload",
+        "rule_9_high_iat_mean_slow_dos",
+        "rule_11_sustained_fwd_packets"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0165233",
+      "category_label": "DDoS",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.4,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": false,
+      "confusion_outcome": "FN",
+      "triggered_rules": [
+        "rule_5_large_bwd_response_payload",
+        "rule_8_high_bytes_per_sec"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0024246",
+      "category_label": "DDoS",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.45,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": false,
+      "confusion_outcome": "FN",
+      "triggered_rules": [
+        "rule_2_long_duration_web_target",
+        "rule_11_sustained_fwd_packets"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0027780",
+      "category_label": "DDoS",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.4,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": false,
+      "confusion_outcome": "FN",
+      "triggered_rules": [
+        "rule_5_large_bwd_response_payload",
+        "rule_8_high_bytes_per_sec"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0085970",
+      "category_label": "DDoS",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.4,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": false,
+      "confusion_outcome": "FN",
+      "triggered_rules": [
+        "rule_5_large_bwd_response_payload",
+        "rule_8_high_bytes_per_sec"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0149511",
+      "category_label": "DDoS",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.65,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TP",
+      "triggered_rules": [
+        "rule_2_long_duration_web_target",
+        "rule_9_high_iat_mean_slow_dos",
+        "rule_11_sustained_fwd_packets"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_portscan_0136249",
+      "category_label": "PortScan",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.9,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TP",
+      "triggered_rules": [
+        "rule_1_high_packets_per_sec",
+        "rule_3_short_duration_high_rate",
+        "rule_4_zero_payload_fwd",
+        "rule_6_portscan_single_pkt_sweep",
+        "rule_8_high_bytes_per_sec"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_portscan_0161097",
+      "category_label": "PortScan",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.9,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TP",
+      "triggered_rules": [
+        "rule_1_high_packets_per_sec",
+        "rule_3_short_duration_high_rate",
+        "rule_4_zero_payload_fwd",
+        "rule_6_portscan_single_pkt_sweep",
+        "rule_8_high_bytes_per_sec"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_portscan_0134887",
+      "category_label": "PortScan",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.9,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TP",
+      "triggered_rules": [
+        "rule_1_high_packets_per_sec",
+        "rule_3_short_duration_high_rate",
+        "rule_4_zero_payload_fwd",
+        "rule_6_portscan_single_pkt_sweep",
+        "rule_8_high_bytes_per_sec"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_portscan_0135778",
+      "category_label": "PortScan",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.9,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TP",
+      "triggered_rules": [
+        "rule_1_high_packets_per_sec",
+        "rule_3_short_duration_high_rate",
+        "rule_4_zero_payload_fwd",
+        "rule_6_portscan_single_pkt_sweep",
+        "rule_8_high_bytes_per_sec"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_portscan_0114965",
+      "category_label": "PortScan",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.75,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TP",
+      "triggered_rules": [
+        "rule_1_high_packets_per_sec",
+        "rule_3_short_duration_high_rate",
+        "rule_6_portscan_single_pkt_sweep",
+        "rule_8_high_bytes_per_sec"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_portscan_0111264",
+      "category_label": "PortScan",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.75,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TP",
+      "triggered_rules": [
+        "rule_1_high_packets_per_sec",
+        "rule_3_short_duration_high_rate",
+        "rule_6_portscan_single_pkt_sweep",
+        "rule_8_high_bytes_per_sec"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_portscan_0112708",
+      "category_label": "PortScan",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.75,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TP",
+      "triggered_rules": [
+        "rule_1_high_packets_per_sec",
+        "rule_3_short_duration_high_rate",
+        "rule_6_portscan_single_pkt_sweep",
+        "rule_8_high_bytes_per_sec"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_portscan_0095175",
+      "category_label": "PortScan",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.75,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TP",
+      "triggered_rules": [
+        "rule_1_high_packets_per_sec",
+        "rule_3_short_duration_high_rate",
+        "rule_6_portscan_single_pkt_sweep",
+        "rule_8_high_bytes_per_sec"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_portscan_0130795",
+      "category_label": "PortScan",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.9,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TP",
+      "triggered_rules": [
+        "rule_1_high_packets_per_sec",
+        "rule_3_short_duration_high_rate",
+        "rule_4_zero_payload_fwd",
+        "rule_6_portscan_single_pkt_sweep",
+        "rule_8_high_bytes_per_sec"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_portscan_0104947",
+      "category_label": "PortScan",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.4,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": false,
+      "confusion_outcome": "FN",
+      "triggered_rules": [
+        "rule_1_high_packets_per_sec",
+        "rule_3_short_duration_high_rate"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_portscan_0145335",
+      "category_label": "PortScan",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.9,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TP",
+      "triggered_rules": [
+        "rule_1_high_packets_per_sec",
+        "rule_3_short_duration_high_rate",
+        "rule_4_zero_payload_fwd",
+        "rule_6_portscan_single_pkt_sweep",
+        "rule_8_high_bytes_per_sec"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_portscan_0132738",
+      "category_label": "PortScan",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.9,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TP",
+      "triggered_rules": [
+        "rule_1_high_packets_per_sec",
+        "rule_3_short_duration_high_rate",
+        "rule_4_zero_payload_fwd",
+        "rule_6_portscan_single_pkt_sweep",
+        "rule_8_high_bytes_per_sec"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_portscan_0157759",
+      "category_label": "PortScan",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.9,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TP",
+      "triggered_rules": [
+        "rule_1_high_packets_per_sec",
+        "rule_3_short_duration_high_rate",
+        "rule_4_zero_payload_fwd",
+        "rule_6_portscan_single_pkt_sweep",
+        "rule_8_high_bytes_per_sec"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_portscan_0080750",
+      "category_label": "PortScan",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.75,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TP",
+      "triggered_rules": [
+        "rule_1_high_packets_per_sec",
+        "rule_3_short_duration_high_rate",
+        "rule_6_portscan_single_pkt_sweep",
+        "rule_8_high_bytes_per_sec"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_portscan_0081351",
+      "category_label": "PortScan",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.75,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TP",
+      "triggered_rules": [
+        "rule_1_high_packets_per_sec",
+        "rule_3_short_duration_high_rate",
+        "rule_6_portscan_single_pkt_sweep",
+        "rule_8_high_bytes_per_sec"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_portscan_0086830",
+      "category_label": "PortScan",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.75,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TP",
+      "triggered_rules": [
+        "rule_1_high_packets_per_sec",
+        "rule_3_short_duration_high_rate",
+        "rule_6_portscan_single_pkt_sweep",
+        "rule_8_high_bytes_per_sec"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_portscan_0177945",
+      "category_label": "PortScan",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.75,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TP",
+      "triggered_rules": [
+        "rule_1_high_packets_per_sec",
+        "rule_3_short_duration_high_rate",
+        "rule_6_portscan_single_pkt_sweep",
+        "rule_8_high_bytes_per_sec"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_portscan_0121602",
+      "category_label": "PortScan",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.9,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TP",
+      "triggered_rules": [
+        "rule_1_high_packets_per_sec",
+        "rule_3_short_duration_high_rate",
+        "rule_4_zero_payload_fwd",
+        "rule_6_portscan_single_pkt_sweep",
+        "rule_8_high_bytes_per_sec"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_portscan_0123554",
+      "category_label": "PortScan",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.9,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TP",
+      "triggered_rules": [
+        "rule_1_high_packets_per_sec",
+        "rule_3_short_duration_high_rate",
+        "rule_4_zero_payload_fwd",
+        "rule_6_portscan_single_pkt_sweep",
+        "rule_8_high_bytes_per_sec"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_portscan_0107008",
+      "category_label": "PortScan",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.75,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TP",
+      "triggered_rules": [
+        "rule_1_high_packets_per_sec",
+        "rule_3_short_duration_high_rate",
+        "rule_6_portscan_single_pkt_sweep",
+        "rule_8_high_bytes_per_sec"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_portscan_0144417",
+      "category_label": "PortScan",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.9,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TP",
+      "triggered_rules": [
+        "rule_1_high_packets_per_sec",
+        "rule_3_short_duration_high_rate",
+        "rule_4_zero_payload_fwd",
+        "rule_6_portscan_single_pkt_sweep",
+        "rule_8_high_bytes_per_sec"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_portscan_0143828",
+      "category_label": "PortScan",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.9,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TP",
+      "triggered_rules": [
+        "rule_1_high_packets_per_sec",
+        "rule_3_short_duration_high_rate",
+        "rule_4_zero_payload_fwd",
+        "rule_6_portscan_single_pkt_sweep",
+        "rule_8_high_bytes_per_sec"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_morning_0112411",
+      "category_label": "Botnet",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.45,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": false,
+      "confusion_outcome": "FN",
+      "triggered_rules": [
+        "rule_4_zero_payload_fwd",
+        "rule_7_botnet_c2_port_or_ip"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_morning_0151958",
+      "category_label": "Botnet",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.45,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": false,
+      "confusion_outcome": "FN",
+      "triggered_rules": [
+        "rule_4_zero_payload_fwd",
+        "rule_7_botnet_c2_port_or_ip"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_morning_0167968",
+      "category_label": "Botnet",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.45,
+      "predicted_verdict": "benign",
+      "verdict_threshold": 0.5,
+      "is_correct": false,
+      "confusion_outcome": "FN",
+      "triggered_rules": [
+        "rule_4_zero_payload_fwd",
+        "rule_7_botnet_c2_port_or_ip"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_morning_0101044",
+      "category_label": "Botnet",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 0.6,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TP",
+      "triggered_rules": [
+        "rule_7_botnet_c2_port_or_ip",
+        "rule_8_high_bytes_per_sec",
+        "rule_10_high_fwd_packet_length_spread"
+      ]
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_morning_0087934",
+      "category_label": "Botnet",
+      "ground_truth_verdict": "malicious",
+      "anomaly_score": 1.0,
+      "predicted_verdict": "malicious",
+      "verdict_threshold": 0.5,
+      "is_correct": true,
+      "confusion_outcome": "TP",
+      "triggered_rules": [
+        "rule_1_high_packets_per_sec",
+        "rule_3_short_duration_high_rate",
+        "rule_6_portscan_single_pkt_sweep",
+        "rule_7_botnet_c2_port_or_ip",
+        "rule_8_high_bytes_per_sec"
+      ]
+    }
+  ]
+}

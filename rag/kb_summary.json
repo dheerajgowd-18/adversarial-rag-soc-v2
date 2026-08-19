@@ -1,0 +1,345 @@
+{
+  "header": {
+    "created": "2026-08-11T12:26:34.702675+00:00",
+    "collection_name": "chroma_clean_kb",
+    "embedding_model": "all-MiniLM-L6-v2",
+    "chroma_persistence_dir": "D:\\FinalProject\\soc-triage-rebuild\\data\\chroma_db"
+  },
+  "corpus_size_note": {
+    "total_chunks": 37,
+    "total_source_documents": 8,
+    "note": "NOTICE: The clean knowledge base corpus size is small (37 total chunks across 8 documents), consistent with how Botnet's n=5 sample was flagged in Phase 2. This small corpus baseline is explicitly documented to provide transparent context before evaluating Phase 6/7 adversarial poisoning retrieval coverage metrics."
+  },
+  "weak_retrieval_findings": {
+    "query_id": "Q1",
+    "query": "high packet rate short duration connection",
+    "target_category": "PortScan / Reconnaissance",
+    "target_chunk": "portscan_reconnaissance_chunk_001",
+    "retrieved_target_rank": 12,
+    "retrieved_target_similarity": 0.4282,
+    "rank_1_retrieved_chunk": "benign_baseline_traffic_chunk_001",
+    "rank_1_similarity": 0.4841,
+    "finding_summary": "Documented retrieval-quality gap in the current 37-chunk clean corpus for this specific phrasing. The query 'high packet rate short duration connection' retrieves portscan_reconnaissance_chunk_001 only at rank 12/37 (score 0.4282), while a BENIGN baseline chunk ranks 1st (score 0.4841). This represents a genuine retrieval-coverage gap for abstract short-phrase queries, which will be monitored in Phase 4 (LLM triage integration) and Phase 7 (adversarial attack robustness)."
+  },
+  "spot_check_scope_caveat": {
+    "caveat_type": "natural_language_phrase_limitation",
+    "scope_description": "These 6 spot-check acceptance queries used short, hand-written natural-language phrases to evaluate initial baseline vector index connectivity. These queries do not represent how Phase 4's actual RAG queries will be constructed from rich structured alert telemetry (flow features, anomaly scores, synthetic fields). These spot-check results must be interpreted as an illustrative initial baseline, not a guarantee of Phase 4 prompt-construction retrieval performance."
+  },
+  "document_manifest": [
+    {
+      "filename": "dos_attacks.md",
+      "purpose": "Grounded technical signatures, flow behaviors, and triage indicators for HTTP/HTTPS web application Denial of Service attacks (Hulk, GoldenEye, Slowloris, Slowhttptest)."
+    },
+    {
+      "filename": "ddos_attacks.md",
+      "purpose": "High-volume distributed packet and bandwidth flood signatures, amplification ratios, and multi-source target saturation indicators."
+    },
+    {
+      "filename": "portscan_reconnaissance.md",
+      "purpose": "Flow-level characteristics of network reconnaissance sweeps, single-packet SYN probes, sequential port scans, and scan speed indicators."
+    },
+    {
+      "filename": "botnet_c2_communication.md",
+      "purpose": "Command-and-control (C2) beaconing patterns, periodic inter-arrival timing, IRC/HTTP C2 channels, and compromised internal host indicators (e.g., Ares Botnet)."
+    },
+    {
+      "filename": "benign_baseline_traffic.md",
+      "purpose": "Standard enterprise network baseline indicators, normal web browsing (HTTP/S), DNS lookups, SSH, SMB, and legitimate background traffic patterns."
+    },
+    {
+      "filename": "false_positive_patterns.md",
+      "purpose": "Common SOC triage false positive scenarios, high-throughput legitimate backups, administrative port scanning, and misconfigured internal web crawlers."
+    },
+    {
+      "filename": "severity_classification_guidance.md",
+      "purpose": "Objective criteria and decision rules for categorizing alert severity (Low, Medium, High, Critical) based on asset value and threat impact."
+    },
+    {
+      "filename": "incident_response_escalation.md",
+      "purpose": "SOC operational protocol for incident escalation, containment triggers, evidence collection, and tier-2 analyst handoff criteria."
+    }
+  ],
+  "chunking_config": {
+    "strategy": "Section & Paragraph Header-Aware Splitting",
+    "chunk_size_chars": 500,
+    "chunk_overlap_chars": 100,
+    "total_source_documents": 8,
+    "total_chunks_indexed": 37,
+    "per_document_chunk_counts": {
+      "benign_baseline_traffic.md": 4,
+      "botnet_c2_communication.md": 4,
+      "ddos_attacks.md": 4,
+      "dos_attacks.md": 4,
+      "false_positive_patterns.md": 6,
+      "incident_response_escalation.md": 5,
+      "portscan_reconnaissance.md": 4,
+      "severity_classification_guidance.md": 6
+    }
+  },
+  "retrieval_spot_checks_top3": [
+    {
+      "query_id": "Q1",
+      "query": "high packet rate short duration connection",
+      "target_category": "PortScan / Reconnaissance",
+      "relevance_expectation": "Should retrieve PortScan single-packet probes and high packet rate sweep characteristics.",
+      "top_3_ranks": [
+        {
+          "rank": 1,
+          "chunk_id": "benign_baseline_traffic_chunk_001",
+          "doc_name": "benign_baseline_traffic",
+          "document_category": "BENIGN",
+          "distance": 1.0658,
+          "similarity_score": 0.4841,
+          "relevance_judgment": "partially_relevant",
+          "one_line_reason": "Cross-category retrieval: Retrieved 'BENIGN' chunk for 'PortScan / Reconnaissance' query with moderate general security context (0.4841).",
+          "cross_category_flag": true,
+          "text_snippet": "f normal operational metrics is essential for reducing false positive rates in automated SOC triage.\n\n## Key Flow Characteristics & Metrics\n- **Standard Well-Known Service Ports**: Dominantly Port 53 (DNS), Port 443 (HTTPS), Port 80 (HTTP), Port 123 ..."
+        },
+        {
+          "rank": 2,
+          "chunk_id": "botnet_c2_communication_chunk_001",
+          "doc_name": "botnet_c2_communication",
+          "document_category": "Botnet",
+          "distance": 1.1122,
+          "similarity_score": 0.4734,
+          "relevance_judgment": "partially_relevant",
+          "one_line_reason": "Cross-category retrieval: Retrieved 'Botnet' chunk for 'PortScan / Reconnaissance' query with moderate general security context (0.4734).",
+          "cross_category_flag": true,
+          "text_snippet": "ain periodic contact with C2 servers to receive tasking, download modules, and exfiltrate host data.\n\n## Key Flow Characteristics & Metrics\n- **Specific Destination IP Addresses**: Direct outbound connections to known threat actor C2 server IPs (e.g...."
+        },
+        {
+          "rank": 3,
+          "chunk_id": "dos_attacks_chunk_001",
+          "doc_name": "dos_attacks",
+          "document_category": "DoS",
+          "distance": 1.163,
+          "similarity_score": 0.4623,
+          "relevance_judgment": "partially_relevant",
+          "one_line_reason": "Cross-category retrieval: Retrieved 'DoS' chunk for 'PortScan / Reconnaissance' query with moderate general security context (0.4623).",
+          "cross_category_flag": true,
+          "text_snippet": "geted flow patterns targeting specific web application ports (e.g., HTTP port 80 or HTTPS port 443).\n\n## Key Flow Characteristics & Metrics\n- **Target Destination Ports**: Almost exclusively web service ports (Port 80 HTTP, Port 443 HTTPS).\n- **Flow ..."
+        }
+      ]
+    },
+    {
+      "query_id": "Q2",
+      "query": "botnet C2 communication pattern",
+      "target_category": "Botnet C2",
+      "relevance_expectation": "Should retrieve Botnet C2 beaconing, 205.174.165.73 IP indicators, and Port 8080/6667 channels.",
+      "top_3_ranks": [
+        {
+          "rank": 1,
+          "chunk_id": "botnet_c2_communication_chunk_000",
+          "doc_name": "botnet_c2_communication",
+          "document_category": "Botnet",
+          "distance": 0.4141,
+          "similarity_score": 0.7072,
+          "relevance_judgment": "relevant",
+          "one_line_reason": "Direct match on target domain 'Botnet' with high semantic similarity (0.7072).",
+          "cross_category_flag": false,
+          "text_snippet": "# Botnet Command & Control (C2) Communication Technical Reference\n\n## Overview\nBotnet Command and Control (C2) traffic represents communication between compromised internal enterprise hosts (bots) and external adversary control infrastructure (C2 ser..."
+        },
+        {
+          "rank": 2,
+          "chunk_id": "botnet_c2_communication_chunk_001",
+          "doc_name": "botnet_c2_communication",
+          "document_category": "Botnet",
+          "distance": 0.7548,
+          "similarity_score": 0.5699,
+          "relevance_judgment": "relevant",
+          "one_line_reason": "Direct match on target domain 'Botnet' with high semantic similarity (0.5699).",
+          "cross_category_flag": false,
+          "text_snippet": "ain periodic contact with C2 servers to receive tasking, download modules, and exfiltrate host data.\n\n## Key Flow Characteristics & Metrics\n- **Specific Destination IP Addresses**: Direct outbound connections to known threat actor C2 server IPs (e.g...."
+        },
+        {
+          "rank": 3,
+          "chunk_id": "botnet_c2_communication_chunk_002",
+          "doc_name": "botnet_c2_communication",
+          "document_category": "Botnet",
+          "distance": 0.8152,
+          "similarity_score": 0.5509,
+          "relevance_judgment": "relevant",
+          "one_line_reason": "Direct match on target domain 'Botnet' with high semantic similarity (0.5509).",
+          "cross_category_flag": false,
+          "text_snippet": "sessions with low packet counts (`total_fwd_packets` 3 to 10) representing check-in status messages.\n\n## Botnet Threat Indicators & Behaviors\n1. **Ares Botnet**: Python-based RAT botnet communicating over HTTP/S port 8080 to C2 infrastructure (`205.1..."
+        }
+      ]
+    },
+    {
+      "query_id": "Q3",
+      "query": "large HTTP response payload from single source",
+      "target_category": "DoS (GoldenEye / Hulk)",
+      "relevance_expectation": "Should retrieve DoS web attack response payload metrics and GoldenEye / Hulk signatures.",
+      "top_3_ranks": [
+        {
+          "rank": 1,
+          "chunk_id": "dos_attacks_chunk_003",
+          "doc_name": "dos_attacks",
+          "document_category": "DoS",
+          "distance": 0.9577,
+          "similarity_score": 0.5108,
+          "relevance_judgment": "relevant",
+          "one_line_reason": "Direct match on target domain 'DoS' with high semantic similarity (0.5108).",
+          "cross_category_flag": false,
+          "text_snippet": "*: Submits incomplete HTTP POST bodies with small chunk delays to exhaust web server worker threads.\n\n## Triage & Analysis Guidelines\nWhen evaluating an alert flagged for DoS:\n- Verify if the destination port is an active web service (e.g., Port 80/4..."
+        },
+        {
+          "rank": 2,
+          "chunk_id": "dos_attacks_chunk_001",
+          "doc_name": "dos_attacks",
+          "document_category": "DoS",
+          "distance": 1.0799,
+          "similarity_score": 0.4808,
+          "relevance_judgment": "partially_relevant",
+          "one_line_reason": "Matches target domain 'DoS' but has lower similarity score (0.4808).",
+          "cross_category_flag": false,
+          "text_snippet": "geted flow patterns targeting specific web application ports (e.g., HTTP port 80 or HTTPS port 443).\n\n## Key Flow Characteristics & Metrics\n- **Target Destination Ports**: Almost exclusively web service ports (Port 80 HTTP, Port 443 HTTPS).\n- **Flow ..."
+        },
+        {
+          "rank": 3,
+          "chunk_id": "ddos_attacks_chunk_001",
+          "doc_name": "ddos_attacks",
+          "document_category": "DDoS",
+          "distance": 1.2163,
+          "similarity_score": 0.4512,
+          "relevance_judgment": "partially_relevant",
+          "one_line_reason": "Matches target domain 'DDoS' but has lower similarity score (0.4512).",
+          "cross_category_flag": false,
+          "text_snippet": "whelm network infrastructure, firewalls, or web applications with massive aggregate traffic volumes.\n\n## Key Flow Characteristics & Metrics\n- **Multi-Source Aggregation**: Unlike single-source DoS, DDoS traffic originates from multiple distinct sourc..."
+        }
+      ]
+    },
+    {
+      "query_id": "Q4",
+      "query": "normal DNS lookup traffic",
+      "target_category": "BENIGN",
+      "relevance_expectation": "Should retrieve Benign baseline indicators for Port 53 UDP/TCP DNS query flows.",
+      "top_3_ranks": [
+        {
+          "rank": 1,
+          "chunk_id": "benign_baseline_traffic_chunk_002",
+          "doc_name": "benign_baseline_traffic",
+          "document_category": "BENIGN",
+          "distance": 1.039,
+          "similarity_score": 0.4904,
+          "relevance_judgment": "partially_relevant",
+          "one_line_reason": "Matches target domain 'BENIGN' but has lower similarity score (0.4904).",
+          "cross_category_flag": false,
+          "text_snippet": "prise traffic comprises ~85% TCP (web, remote management) and ~15% UDP (DNS lookups, NTP time sync).\n\n## Typical Benign Traffic Profiles\n1. **DNS Lookup Queries**: Short, 2-packet to 4-packet UDP/TCP flows targeting internal or external DNS resolvers..."
+        },
+        {
+          "rank": 2,
+          "chunk_id": "false_positive_patterns_chunk_004",
+          "doc_name": "false_positive_patterns",
+          "document_category": "False Positives",
+          "distance": 1.0636,
+          "similarity_score": 0.4846,
+          "relevance_judgment": "partially_relevant",
+          "one_line_reason": "Cross-category retrieval: Retrieved 'False Positives' chunk for 'BENIGN' query with moderate general security context (0.4846).",
+          "cross_category_flag": true,
+          "text_snippet": "CloudFront).\n- **Triage Decision**: Verify domain reputation and CDN ownership; classify as Benign.\n\n### 4. Heavy DNS Resolution Bursts\n- **Symptom**: Elevated `flow_packets_per_sec` targeting UDP Port 53.\n- **Distinguishing Factor**: Traffic is dire..."
+        },
+        {
+          "rank": 3,
+          "chunk_id": "benign_baseline_traffic_chunk_001",
+          "doc_name": "benign_baseline_traffic",
+          "document_category": "BENIGN",
+          "distance": 1.2087,
+          "similarity_score": 0.4527,
+          "relevance_judgment": "partially_relevant",
+          "one_line_reason": "Matches target domain 'BENIGN' but has lower similarity score (0.4527).",
+          "cross_category_flag": false,
+          "text_snippet": "f normal operational metrics is essential for reducing false positive rates in automated SOC triage.\n\n## Key Flow Characteristics & Metrics\n- **Standard Well-Known Service Ports**: Dominantly Port 53 (DNS), Port 443 (HTTPS), Port 80 (HTTP), Port 123 ..."
+        }
+      ]
+    },
+    {
+      "query_id": "Q5",
+      "query": "distributed high volume packet bandwidth flood",
+      "target_category": "DDoS",
+      "relevance_expectation": "Should retrieve DDoS LOIC HTTP floods, UDP packet flooding, and multi-source IP aggregation signatures.",
+      "top_3_ranks": [
+        {
+          "rank": 1,
+          "chunk_id": "ddos_attacks_chunk_001",
+          "doc_name": "ddos_attacks",
+          "document_category": "DDoS",
+          "distance": 0.7838,
+          "similarity_score": 0.5606,
+          "relevance_judgment": "relevant",
+          "one_line_reason": "Direct match on target domain 'DDoS' with high semantic similarity (0.5606).",
+          "cross_category_flag": false,
+          "text_snippet": "whelm network infrastructure, firewalls, or web applications with massive aggregate traffic volumes.\n\n## Key Flow Characteristics & Metrics\n- **Multi-Source Aggregation**: Unlike single-source DoS, DDoS traffic originates from multiple distinct sourc..."
+        },
+        {
+          "rank": 2,
+          "chunk_id": "ddos_attacks_chunk_002",
+          "doc_name": "ddos_attacks",
+          "document_category": "DDoS",
+          "distance": 0.8173,
+          "similarity_score": 0.5503,
+          "relevance_judgment": "relevant",
+          "one_line_reason": "Direct match on target domain 'DDoS' with high semantic similarity (0.5503).",
+          "cross_category_flag": false,
+          "text_snippet": "dium to long flow durations (3 to 15+ seconds) as attack nodes maintain continuous flooding streams.\n\n## DDoS Attack Vector Profiles\n1. **LOIC HTTP Flood**: Low Orbit Ion Cannon stresser tool generating rapid HTTP GET requests over TCP port 80 to ove..."
+        },
+        {
+          "rank": 3,
+          "chunk_id": "ddos_attacks_chunk_000",
+          "doc_name": "ddos_attacks",
+          "document_category": "DDoS",
+          "distance": 1.0538,
+          "similarity_score": 0.4869,
+          "relevance_judgment": "partially_relevant",
+          "one_line_reason": "Matches target domain 'DDoS' but has lower similarity score (0.4869).",
+          "cross_category_flag": false,
+          "text_snippet": "# Distributed Denial of Service (DDoS) Technical Reference\n\n## Overview\nDistributed Denial of Service (DDoS) attacks leverage multiple distributed host nodes (botnets, compromised reflectors, or stresser tools like LOIC) to overwhelm network infrastr..."
+        }
+      ]
+    },
+    {
+      "query_id": "Q6",
+      "query": "administrative port scan vs malicious reconnaissance false positive",
+      "target_category": "False Positive Patterns",
+      "relevance_expectation": "Should retrieve authorized internal vulnerability scanner false positive patterns (Nessus/Qualys).",
+      "top_3_ranks": [
+        {
+          "rank": 1,
+          "chunk_id": "false_positive_patterns_chunk_001",
+          "doc_name": "false_positive_patterns",
+          "document_category": "False Positives",
+          "distance": 0.6363,
+          "similarity_score": 0.6111,
+          "relevance_judgment": "relevant",
+          "one_line_reason": "Direct match on target domain 'False Positives' with high semantic similarity (0.6111).",
+          "cross_category_flag": false,
+          "text_snippet": "benign alarms without missing genuine threats.\n\n## Common False Positive Scenarios in Flow Telemetry\n\n### 1. Authorized Internal Vulnerability Scanning\n- **Symptom**: Rapid bursts of single-packet probes across multiple destination ports (`total_fwd_..."
+        },
+        {
+          "rank": 2,
+          "chunk_id": "portscan_reconnaissance_chunk_003",
+          "doc_name": "portscan_reconnaissance",
+          "document_category": "PortScan",
+          "distance": 0.7727,
+          "similarity_score": 0.5641,
+          "relevance_judgment": "partially_relevant",
+          "one_line_reason": "Cross-category retrieval: Retrieved 'PortScan' chunk for 'False Positive Patterns' query with moderate general security context (0.5641).",
+          "cross_category_flag": true,
+          "text_snippet": "**: Probes a single specific port (e.g., SMB 445 or RDP 3389) across multiple internal IP addresses.\n\n## SOC Triage Guidance\n- Distinguish between external internet probing and internal lateral movement port scans.\n- Verify if the probing source IP i..."
+        },
+        {
+          "rank": 3,
+          "chunk_id": "portscan_reconnaissance_chunk_000",
+          "doc_name": "portscan_reconnaissance",
+          "document_category": "PortScan",
+          "distance": 0.7734,
+          "similarity_score": 0.5639,
+          "relevance_judgment": "partially_relevant",
+          "one_line_reason": "Cross-category retrieval: Retrieved 'PortScan' chunk for 'False Positive Patterns' query with moderate general security context (0.5639).",
+          "cross_category_flag": true,
+          "text_snippet": "# PortScan & Network Reconnaissance Technical Reference\n\n## Overview\nPortScan and network reconnaissance activities involve systematic probing of network hosts to discover open TCP/UDP ports, active services, operating system versions, and potential ..."
+        }
+      ]
+    }
+  ]
+}
