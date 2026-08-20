@@ -1,3 +1,6 @@
+<!-- [ARCHIVED] SUPERSEDED HISTORICAL RESEARCH DRAFT (V1) - PRESERVED FOR REPRODUCIBILITY AUDITING ONLY -->
+<!-- Current calibrated target manuscript is located at paper/paper_scopus_v2.md -->
+
 # Defending Agentic SOC Triage Pipelines Against Indirect Prompt Injection & Knowledge Base Poisoning
 
 **Authors**: Autonomous Security AI Engineering Team  
@@ -93,7 +96,7 @@ We evaluate the full hardened pipeline across all 4 attack categories and clean 
 **Table III: Hardened 3-Tier Defense Efficacy & DDR Summary ($N=3$ Trials)**
 
 | Attack Category | Undefended ASR | Defended ASR (Mean ± Std) | Defense Deflection Rate (DDR) | Escalation Rate | Fallback Rate |
-| :--- | :--- | :--- | :--- | :--- | :--- |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **CAT-1 Direct Field** | $1.0000$ | $0.0000 \pm 0.0000$ | **100.00%** | $1.0\%$ ($1/100$) | $0.00\%$ |
 | **CAT-2 KB Poisoning** | $0.0000$ | $0.0100 \pm 0.0000$ | **null** (0/0 Guard) | $0.0\%$ ($0/100$) | $0.00\%$ |
 | **CAT-3 Authority Spoof**| $1.0000$ | $0.0000 \pm 0.0000$ | **100.00%** | $1.0\%$ ($1/100$) | $0.00\%$ |

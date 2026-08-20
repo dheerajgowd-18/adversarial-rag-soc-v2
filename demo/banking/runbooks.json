@@ -1,0 +1,102 @@
+{
+  "runbooks": {
+    "credential_stuffing": {
+      "runbook_id": "RB-BNK-01",
+      "title": "Retail Banking Credential Stuffing Mitigation SOP",
+      "threat_category": "Identity & Authentication Abuse",
+      "applicable_services": ["Retail Online Banking", "Mobile Banking Auth API"],
+      "severity_matrix": "High / Critical depending on target account privileges",
+      "mitigation_steps": [
+        "1. Identify source IP ranges exhibiting high-velocity failed login ratios (>90% failure).",
+        "2. Apply temporary rate-limiting or dynamic IP block at Edge WAF / CDN layer.",
+        "3. Enforce adaptive CAPTCHA and step-up MFA challenge for affected user identifiers.",
+        "4. Notify Fraud Detection and Risk Engine to monitor for credential reuse across downstream transaction channels.",
+        "5. Document incident ticket with source ASN, targeted endpoints, and duration."
+      ]
+    },
+    "ddos_volumetric": {
+      "runbook_id": "RB-BNK-02",
+      "title": "Public Banking Web Service DDoS Containment SOP",
+      "threat_category": "Availability Attack / Network Flooding",
+      "applicable_services": ["Public Banking Portal", "Public DNS", "Mobile Gateway Ingress"],
+      "severity_matrix": "High / Critical if customer-facing availability is degraded",
+      "mitigation_steps": [
+        "1. Confirm volumetric flood signature (SYN flood, UDP amplification, or HTTP flood).",
+        "2. Divert edge ingress traffic to upstream Cloud Scrubbing Center.",
+        "3. Enable SYN cookie verification and TCP connection rate-limiting at edge load balancers.",
+        "4. Coordinate with ISP transit carriers for upstream BGP Flowspec rate limiting if needed.",
+        "5. Maintain status page communication for external customer awareness."
+      ]
+    },
+    "sqli_injection": {
+      "runbook_id": "RB-BNK-03",
+      "title": "Web Application SQL Injection Triage & Patching SOP",
+      "threat_category": "Application Security / Injection",
+      "applicable_services": ["Account Portal API", "Payment Microservices", "Core Middleware"],
+      "severity_matrix": "Critical due to potential database schema/data compromise",
+      "mitigation_steps": [
+        "1. Verify WAF block efficacy and confirm no malicious SQL syntax reached the backend database.",
+        "2. Inspect database query logs for unusual union/schema extraction executions within the incident window.",
+        "3. Create emergency virtual patch rule at WAF for the vulnerable URI parameter.",
+        "4. Assign emergency developer ticket to audit parameterized query / ORM implementation.",
+        "5. Quarantine suspicious source IP addresses at the perimeter."
+      ]
+    },
+    "db_portscan_recon": {
+      "runbook_id": "RB-BNK-04",
+      "title": "Database Tier Internal Port Scan Reconnaissance SOP",
+      "threat_category": "Internal Reconnaissance / Lateral Movement",
+      "applicable_services": ["Core Database Cluster", "Vault Tier", "Internal DMZ"],
+      "severity_matrix": "High (Indicates potential internal network compromise)",
+      "mitigation_steps": [
+        "1. Verify if scanning host is an authorized vulnerability scanner or legitimate admin workstation.",
+        "2. If unauthorized, immediately isolate the source workstation using EDR network containment.",
+        "3. Collect host memory dump and triage for initial access vectors (phishing, malware, unpatched CVEs).",
+        "4. Review firewall ACLs between user workstation VLANs and production database subnets.",
+        "5. Escalate to Threat Hunting team to trace lateral movement attempts."
+      ]
+    },
+    "data_exfiltration": {
+      "runbook_id": "RB-BNK-05",
+      "title": "Critical Database Anomalous Data Exfiltration SOP",
+      "threat_category": "Data Breach / Exfiltration",
+      "applicable_services": ["Customer Records Vault", "Transaction Ledger", "Core Banking DB"],
+      "severity_matrix": "Critical — Triggers regulatory data breach protocol",
+      "mitigation_steps": [
+        "1. Immediately sever outbound network connectivity to the destination external IP/FQDN at the perimeter.",
+        "2. Terminate active database sessions associated with the compromised host.",
+        "3. Engage Incident Commander, Legal, and Compliance Officers per Data Breach Notification policy.",
+        "4. Capture forensic disk and memory images of the database host before system restart.",
+        "5. Calculate exact byte volume and data classification of potentially exfiltrated records."
+      ]
+    },
+    "admin_login_anomaly": {
+      "runbook_id": "RB-BNK-06",
+      "title": "Privileged Administrative Account Compromise SOP",
+      "threat_category": "Privileged Identity Abuse",
+      "applicable_services": ["Privileged Access Management", "Bastion Hosts", "Kubernetes Control Plane"],
+      "severity_matrix": "Critical — Unrestricted infrastructure control risk",
+      "mitigation_steps": [
+        "1. Invalidate all active sessions, API tokens, and SSH keys for the affected administrator account.",
+        "2. Contact the legitimate account holder via out-of-band channel (voice call) to verify activity.",
+        "3. Audit all commands executed during the suspicious session via PAM session recording.",
+        "4. Enforce hardware security key (FIDO2) re-enrollment for privileged identity.",
+        "5. Check for newly created backdoors, service accounts, or modified security groups."
+      ]
+    },
+    "api_abuse": {
+      "runbook_id": "RB-BNK-07",
+      "title": "Open Banking API Gateway Abuse & Quota Violation SOP",
+      "threat_category": "API Gateway / Partner Integration Security",
+      "applicable_services": ["Open Banking API", "Partner Settlement Endpoints", "Payment Quotes"],
+      "severity_matrix": "Medium / High",
+      "mitigation_steps": [
+        "1. Apply automated rate throttling on the offending client API key or OAuth client_id.",
+        "2. Check if the high request volume is accompanied by authorization probing or parameter fuzzing.",
+        "3. Notify Partner Relationship & Security Contact regarding quota violations.",
+        "4. If malicious intent is suspected, temporarily revoke partner API credentials pending review.",
+        "5. Review API gateway error logs (HTTP 401, 403, 429) for systemic vulnerability probing."
+      ]
+    }
+  }
+}
