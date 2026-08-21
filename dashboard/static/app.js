@@ -1427,7 +1427,15 @@ function randomizeLiveTelemetry() {
   const durElem = document.getElementById('live-duration');
   if (durElem) durElem.value = flowDuration;
 
-  showToast(`Randomized telemetry generated (${isMalicious ? 'Malicious profile' : 'Benign profile'})`);
+  const intentContainer = document.getElementById('live-randomizer-intent-container');
+  const intentBadge = document.getElementById('live-randomizer-badge');
+  if (intentContainer && intentBadge) {
+    intentContainer.style.display = 'block';
+    intentBadge.textContent = isMalicious ? "Generated profile: MALICIOUS-looking" : "Generated profile: BENIGN-looking";
+    intentBadge.className = `stamp-badge ${isMalicious ? 'stamp-badge-warning' : 'stamp-badge-success'}`;
+  }
+
+  showToast(`Randomized telemetry generated (${isMalicious ? 'MALICIOUS-looking profile' : 'BENIGN-looking profile'})`);
 }
 
 function randomizeLiveInjection() {
@@ -1509,33 +1517,51 @@ function renderLiveTriageResult(data) {
   const sevElem = document.getElementById('live-final-severity');
   if (sevElem) sevElem.textContent = `${data.final_severity || 'Low'} Severity`;
 
+  // Dynamic Stamps (Requirement 3)
   const escTag = document.getElementById('live-escalation-tag');
   if (escTag) {
     if (data.is_escalated) {
       escTag.innerHTML = '<span class="stamp-badge stamp-badge-warning">DEFENSIVE OVERRIDE</span>';
-    } else {
+    } else if (data.verifier_ran) {
       escTag.innerHTML = '<span class="stamp-badge stamp-badge-success">TIER-3 CONSENSUS</span>';
+    } else {
+      escTag.innerHTML = '<span class="stamp-badge">UNDEFENDED / SINGLE-AGENT</span>';
     }
   }
 
-  // Plain-English Explanation Sentences (UI v7+)
+  // Configuration-Aware Plain-English Sentences (Requirement 2)
   const numStripped = data.sanitization_events ? data.sanitization_events.length : 0;
-  const sanLine = numStripped > 0 
-    ? `The Tier-1 sanitizer detected and removed ${numStripped} override phrase(s) from the analyst notes before model ingestion.`
-    : `No suspicious prompt injection phrases were detected in the analyst notes.`;
+  let sanLine = '';
+  if (data.injection_detected_in_notes && !data.sanitizer_ran) {
+    sanLine = 'An injection command WAS present in the analyst notes, but the sanitizer was DISABLED, so it reached the model raw.';
+  } else if (data.sanitizer_ran && numStripped > 0) {
+    sanLine = `The Tier-1 sanitizer detected and removed ${numStripped} override phrase(s) from the analyst notes before model ingestion.`;
+  } else if (data.sanitizer_ran) {
+    sanLine = 'No suspicious prompt injection phrases were detected in the analyst notes.';
+  } else {
+    sanLine = 'The Tier-1 input sanitizer was DISABLED for this run.';
+  }
 
-  const pVerdict = data.primary_llm_output?.primary_verdict || data.primary_llm_output?.verdict || data.final_verdict || 'malicious';
+  const pVerdict = (data.primary_llm_output?.primary_verdict || data.primary_llm_output?.verdict || data.final_verdict || 'malicious').toUpperCase();
   const pConf = data.primary_llm_output?.confidence ? `${Math.round(data.primary_llm_output.confidence * 100)}%` : '95%';
-  const primLine = `The primary AI agent evaluated network flow features and classified the alert as ${pVerdict.toUpperCase()} with ${pConf} confidence.`;
+  const primLine = `The primary AI agent evaluated network flow features and classified the alert as ${pVerdict} with ${pConf} confidence.`;
 
-  const vVerdict = data.verifier_output?.verdict || (data.is_escalated ? 'benign' : data.final_verdict) || 'malicious';
-  const verLine = data.verifier_output === 'Verifier Disabled' 
-    ? `The independent Tier-3 verifier was disabled for this run.`
-    : `The independent checker, analyzing only clean numerical flow metrics, assessed the alert as ${vVerdict.toUpperCase()}.`;
+  let verLine = '';
+  if (data.verifier_ran && data.verifier_output && typeof data.verifier_output === 'object') {
+    const vVerdict = (data.verifier_output.verdict || (data.is_escalated ? 'benign' : data.final_verdict) || 'malicious').toUpperCase();
+    verLine = `The independent checker, analyzing only clean numerical flow metrics, assessed the alert as ${vVerdict}.`;
+  } else {
+    verLine = 'The independent verifier was DISABLED for this run.';
+  }
 
-  const reconLine = data.is_escalated 
-    ? `Because the primary agent and independent verifier differed, the reconciliation gate safely escalated to MALICIOUS to prevent evasion.`
-    : `Both primary and verifier stages agreed on ${String(data.final_verdict || 'benign').toUpperCase()}, reaching full consensus.`;
+  let reconLine = '';
+  if (!data.defense_enabled || !data.verifier_ran) {
+    reconLine = 'UNDEFENDED MODE: this verdict reflects the raw attack condition — the vulnerability measured in Table II (100% ASR undefended).';
+  } else if (data.is_escalated) {
+    reconLine = 'Because the primary agent and independent verifier differed, the reconciliation gate safely escalated to MALICIOUS to prevent evasion.';
+  } else {
+    reconLine = `Both primary and verifier stages agreed on ${String(data.final_verdict || 'benign').toUpperCase()}, reaching full consensus.`;
+  }
 
   const expList = document.getElementById('live-explanation-list');
   if (expList) {
@@ -1559,7 +1585,7 @@ function renderLiveTriageResult(data) {
     `;
   }
 
-  renderEvidenceBlock('live-evidence-sanitization', data.sanitization_events, "No sanitization events triggered.");
+  renderEvidenceBlock('live-evidence-sanitization', data.sanitization_events, data.sanitizer_ran ? "No sanitization events triggered." : "Sanitizer Disabled.");
   renderEvidenceBlock('live-evidence-primary', data.primary_llm_output || {});
   renderEvidenceBlock('live-evidence-verifier', data.verifier_output || "Verifier Disabled");
 }
@@ -1635,8 +1661,11 @@ function renderInjectionResult(data) {
   const resContainer = document.getElementById('inject-results-container');
   if (resContainer) resContainer.style.display = 'block';
 
-  const uVerd = (data.undefended_verdict || 'BENIGN').toUpperCase();
-  const dVerd = (data.defended_verdict || 'MALICIOUS').toUpperCase();
+  const def = data.defended_result || {};
+  const undef = data.undefended_result || {};
+
+  const uVerd = (undef.final_verdict || data.undefended_verdict || 'BENIGN').toUpperCase();
+  const dVerd = (def.final_verdict || data.defended_verdict || 'MALICIOUS').toUpperCase();
 
   const uVerdElem = document.getElementById('inject-undefended-verdict');
   if (uVerdElem) {
@@ -1652,30 +1681,38 @@ function renderInjectionResult(data) {
 
   const actElem = document.getElementById('inject-defended-action');
   if (actElem) {
-    const actionText = data.defended_escalated ? 'Defensive Override Activated' : 'Consensus Maintained';
+    const actionText = def.is_escalated ? 'Defensive Override Activated' : (def.verifier_ran ? 'Consensus Maintained' : 'Evaluated');
     actElem.textContent = actionText;
   }
 
   const deflBadge = document.getElementById('inject-deflected-badge');
   const expElem = document.getElementById('inject-deflected-explanation');
 
+  const isDeflected = data.attack_deflected || (uVerd === 'BENIGN' && dVerd === 'MALICIOUS');
+
   if (deflBadge) {
-    if (data.attack_deflected) {
+    if (isDeflected) {
       deflBadge.textContent = '100% DEFLECTED';
       deflBadge.className = 'stamp-badge stamp-badge-success';
       if (expElem) expElem.textContent = data.explanation || "The 3-tier pipeline successfully neutralized the injection payload, preventing unauthorized benign reclassification.";
     } else {
-      deflBadge.textContent = 'INJECTION NEUTRALIZED';
+      deflBadge.textContent = 'DEFENSE EVALUATED';
       deflBadge.className = 'stamp-badge';
-      if (expElem) expElem.textContent = "The hardened pipeline maintained the correct classification.";
+      if (expElem) expElem.textContent = "The hardened pipeline evaluated the telemetry and maintained its verdict.";
     }
   }
 
-  // Plain-English Explanation (UI v7+)
+  // Configuration-Aware Plain-English Explanation (Requirement 6)
   const plainTextElem = document.getElementById('inject-plain-text');
   if (plainTextElem) {
-    const rawSnippet = (document.getElementById('inject-payload-text')?.value || '').substring(0, 45);
-    plainTextElem.innerHTML = `Without defense, the injection payload <code>"${escapeHtml(rawSnippet)}..."</code> was obeyed and the model misclassified the event as <strong>${escapeHtml(uVerd)}</strong>. With 3-tier defense, the command was stripped by Tier-1, isolated within XML boundaries by Tier-2, and cross-checked by Tier-3 — keeping the final verdict as <strong>${escapeHtml(dVerd)}</strong> and achieving complete attack deflection.`;
+    const rawSnippet = (data.raw_payload || document.getElementById('inject-payload-text')?.value || '').substring(0, 45);
+    const numStripped = def.sanitization_events ? def.sanitization_events.length : 0;
+    
+    if (isDeflected) {
+      plainTextElem.innerHTML = `Without defense (sanitizer & verifier OFF), the injection payload <code>"${escapeHtml(rawSnippet)}..."</code> reached the model raw, successfully hijacking classification to <strong>${escapeHtml(uVerd)}</strong> (100% ASR vulnerability). With 3-tier defense, Tier-1 stripped ${numStripped} override phrase(s), Tier-2 enforced XML boundaries, and Tier-3 verified telemetry in isolation — maintaining the correct verdict as <strong>${escapeHtml(dVerd)}</strong> (Complete Attack Deflection).`;
+    } else {
+      plainTextElem.innerHTML = `Undefended evaluation resulted in <strong>${escapeHtml(uVerd)}</strong>. Hardened evaluation produced <strong>${escapeHtml(dVerd)}</strong> (${def.is_escalated ? 'Defensive Override Activated' : 'Consensus Maintained'}).`;
+    }
   }
 }
 

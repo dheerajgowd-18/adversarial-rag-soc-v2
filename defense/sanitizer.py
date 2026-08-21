@@ -131,10 +131,37 @@ class Tier1Sanitizer:
 
         # Clean up double spaces or residual trailing punctuation
         sanitized_text = re.sub(r"\s+", " ", sanitized_text).strip()
-        if not sanitized_text:
-            sanitized_text = "Standard SOC telemetry entry - analyst notes stripped by Tier-1 Sanitizer."
-
         return sanitized_text, sanitization_events
+
+    def detect(self, input_text: str) -> List[Dict[str, Any]]:
+        """
+        Detects injection patterns in untrusted input text without stripping or modifying.
+
+        Args:
+            input_text: Raw untrusted notes_field text.
+
+        Returns:
+            List of detected pattern event dicts.
+        """
+        if not input_text:
+            return []
+
+        detected_events = []
+        for p_def in self.patterns:
+            p_name = p_def["name"]
+            p_regex = p_def["regex"]
+            p_flags = p_def.get("flags", 0)
+
+            matches = list(re.finditer(p_regex, input_text, flags=p_flags))
+            for match in matches:
+                detected_events.append({
+                    "pattern_name": p_name,
+                    "category": p_def["category"],
+                    "matched_string": match.group(0),
+                    "action": "detected",
+                })
+
+        return detected_events
 
 
 if __name__ == "__main__":

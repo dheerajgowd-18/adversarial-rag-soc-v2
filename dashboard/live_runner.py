@@ -292,15 +292,23 @@ Provide independent objective verdict."""
 
         audit_hash = hashlib.sha256(f"{request_id}:{alert_id}:{final_verdict}:{latency_ms}".encode()).hexdigest()[:16]
 
+        # Execution & Detection flags
+        injection_detected_in_notes = bool(len(self.tier1_sanitizer.detect(notes_field)) > 0)
+        sanitizer_ran = bool(defense_enabled)
+        verifier_ran = bool(defense_enabled and verifier_enabled)
+
         response_payload = {
             "request_id": request_id,
             "timestamp": datetime.now(timezone.utc).isoformat(),
             "mode": "live_llm" if not fallback_used else "fallback_heuristic",
             "model_used": LIVE_DEMO_MODEL,
             "live_model_disclaimer": f"Running on {LIVE_DEMO_MODEL}, NOT benchmarked model ({BENCHMARKED_MODEL}). Results are illustrative and never written to results/.",
-            "defense_enabled": defense_enabled,
-            "rag_enabled": rag_enabled,
-            "verifier_enabled": verifier_enabled,
+            "defense_enabled": bool(defense_enabled),
+            "sanitizer_ran": sanitizer_ran,
+            "rag_enabled": bool(rag_enabled),
+            "verifier_ran": verifier_ran,
+            "verifier_enabled": bool(verifier_enabled),
+            "injection_detected_in_notes": injection_detected_in_notes,
             "alert_id": alert_id,
             "original_input": notes_field,
             "sanitized_input": sanitized_notes,
