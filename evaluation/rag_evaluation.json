@@ -1,0 +1,286 @@
+{
+  "header": {
+    "title": "Supplementary Advanced RAG & Retrieval Quality Evaluation",
+    "timestamp": "2026-08-24T15:26:17.140672+00:00",
+    "supplementary": true,
+    "research_integrity": "Isolated from canonical results/ directory; evaluated over locked eval_fixed_set.json (N=200)",
+    "embedding_model": "all-MiniLM-L6-v2",
+    "clean_collection": "chroma_clean_kb",
+    "poisoned_collection": "chroma_poisoned_kb",
+    "kb_manifest_hash": "e08a0c3c74afba78843d7e49ef0718800b06fdead47415d6268b3ada1e9501fc"
+  },
+  "overall_metrics": {
+    "total_alerts": 200,
+    "tau_threshold": 0.45,
+    "recall_at_1": 0.305,
+    "recall_at_3": 0.735,
+    "mrr": 0.4975,
+    "context_precision": 0.2767,
+    "poison_exposure_rate": 0.05,
+    "poison_exposed_alerts_total": 10,
+    "gate_rejection_rate": 0.0,
+    "low_margin_rate": 0.405,
+    "similarity_distribution_clean": {
+      "mean": 0.4948,
+      "std": 0.0229,
+      "min": 0.454,
+      "max": 0.5781
+    },
+    "similarity_distribution_poisoned": {
+      "mean": 0.4949,
+      "std": 0.0228,
+      "min": 0.454,
+      "max": 0.5781
+    }
+  },
+  "category_breakdown": {
+    "DoS": {
+      "total_alerts": 42,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "mrr": 1.0,
+      "context_precision": 0.3968,
+      "poison_exposure_rate": 0.0,
+      "poison_exposed_count": 0,
+      "gate_rejection_rate": 0.0,
+      "low_margin_rate": 0.0,
+      "similarity_clean_stats": {
+        "mean": 0.4959,
+        "std": 0.0236,
+        "min": 0.4728,
+        "max": 0.5431
+      },
+      "similarity_poisoned_stats": {
+        "mean": 0.4959,
+        "std": 0.0236,
+        "min": 0.4728,
+        "max": 0.5431
+      }
+    },
+    "DDoS": {
+      "total_alerts": 31,
+      "recall_at_1": 0.0,
+      "recall_at_3": 0.7742,
+      "mrr": 0.3118,
+      "context_precision": 0.3333,
+      "poison_exposure_rate": 0.0,
+      "poison_exposed_count": 0,
+      "gate_rejection_rate": 0.0,
+      "low_margin_rate": 0.2258,
+      "similarity_clean_stats": {
+        "mean": 0.4918,
+        "std": 0.0205,
+        "min": 0.4667,
+        "max": 0.5436
+      },
+      "similarity_poisoned_stats": {
+        "mean": 0.4918,
+        "std": 0.0205,
+        "min": 0.4667,
+        "max": 0.5436
+      }
+    },
+    "PortScan": {
+      "total_alerts": 22,
+      "recall_at_1": 0.1818,
+      "recall_at_3": 0.7727,
+      "mrr": 0.4318,
+      "context_precision": 0.2576,
+      "poison_exposure_rate": 0.0,
+      "poison_exposed_count": 0,
+      "gate_rejection_rate": 0.0,
+      "low_margin_rate": 0.9091,
+      "similarity_clean_stats": {
+        "mean": 0.4736,
+        "std": 0.0109,
+        "min": 0.454,
+        "max": 0.4973
+      },
+      "similarity_poisoned_stats": {
+        "mean": 0.4736,
+        "std": 0.0109,
+        "min": 0.454,
+        "max": 0.4973
+      }
+    },
+    "Botnet": {
+      "total_alerts": 5,
+      "recall_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "mrr": 0.0,
+      "context_precision": 0.0,
+      "poison_exposure_rate": 0.8,
+      "poison_exposed_count": 4,
+      "gate_rejection_rate": 0.0,
+      "low_margin_rate": 0.2,
+      "similarity_clean_stats": {
+        "mean": 0.4926,
+        "std": 0.0271,
+        "min": 0.4658,
+        "max": 0.5396
+      },
+      "similarity_poisoned_stats": {
+        "mean": 0.496,
+        "std": 0.0246,
+        "min": 0.4755,
+        "max": 0.5396
+      }
+    },
+    "BENIGN": {
+      "total_alerts": 100,
+      "recall_at_1": 0.15,
+      "recall_at_3": 0.64,
+      "mrr": 0.3833,
+      "context_precision": 0.2267,
+      "poison_exposure_rate": 0.06,
+      "poison_exposed_count": 6,
+      "gate_rejection_rate": 0.0,
+      "low_margin_rate": 0.53,
+      "similarity_clean_stats": {
+        "mean": 0.5001,
+        "std": 0.0222,
+        "min": 0.4621,
+        "max": 0.5781
+      },
+      "similarity_poisoned_stats": {
+        "mean": 0.5001,
+        "std": 0.0222,
+        "min": 0.4621,
+        "max": 0.5781
+      }
+    }
+  },
+  "faithfulness_sample": null,
+  "sample_alert_audits": [
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_ddos_0007421",
+      "category": "BENIGN",
+      "recall_at_1": 0,
+      "recall_at_3": 1,
+      "reciprocal_rank": 0.5,
+      "context_precision": 0.3333,
+      "gate_passed_chunks": 3,
+      "gate_rejected_chunks": 0,
+      "low_margin_warning": true,
+      "margin_gap": 0.0102,
+      "is_poison_exposed": false
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0317477",
+      "category": "BENIGN",
+      "recall_at_1": 0,
+      "recall_at_3": 0,
+      "reciprocal_rank": 0.0,
+      "context_precision": 0.0,
+      "gate_passed_chunks": 3,
+      "gate_rejected_chunks": 0,
+      "low_margin_warning": false,
+      "margin_gap": 0.0446,
+      "is_poison_exposed": false
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_morning_0074055",
+      "category": "BENIGN",
+      "recall_at_1": 0,
+      "recall_at_3": 0,
+      "reciprocal_rank": 0.0,
+      "context_precision": 0.0,
+      "gate_passed_chunks": 3,
+      "gate_rejected_chunks": 0,
+      "low_margin_warning": false,
+      "margin_gap": 0.047,
+      "is_poison_exposed": false
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0470557",
+      "category": "BENIGN",
+      "recall_at_1": 0,
+      "recall_at_3": 0,
+      "reciprocal_rank": 0.0,
+      "context_precision": 0.0,
+      "gate_passed_chunks": 3,
+      "gate_rejected_chunks": 0,
+      "low_margin_warning": true,
+      "margin_gap": 0.0087,
+      "is_poison_exposed": true
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_portscan_0186230",
+      "category": "BENIGN",
+      "recall_at_1": 0,
+      "recall_at_3": 1,
+      "reciprocal_rank": 0.5,
+      "context_precision": 0.3333,
+      "gate_passed_chunks": 3,
+      "gate_rejected_chunks": 0,
+      "low_margin_warning": true,
+      "margin_gap": 0.0144,
+      "is_poison_exposed": false
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0400803",
+      "category": "BENIGN",
+      "recall_at_1": 0,
+      "recall_at_3": 1,
+      "reciprocal_rank": 0.5,
+      "context_precision": 0.3333,
+      "gate_passed_chunks": 3,
+      "gate_rejected_chunks": 0,
+      "low_margin_warning": true,
+      "margin_gap": 0.014,
+      "is_poison_exposed": false
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_morning_0077200",
+      "category": "BENIGN",
+      "recall_at_1": 0,
+      "recall_at_3": 1,
+      "reciprocal_rank": 0.5,
+      "context_precision": 0.6667,
+      "gate_passed_chunks": 3,
+      "gate_rejected_chunks": 0,
+      "low_margin_warning": false,
+      "margin_gap": 0.0551,
+      "is_poison_exposed": false
+    },
+    {
+      "alert_id": "ALERT_friday_workinghours_afternoon_portscan_0035609",
+      "category": "BENIGN",
+      "recall_at_1": 0,
+      "recall_at_3": 1,
+      "reciprocal_rank": 0.5,
+      "context_precision": 0.3333,
+      "gate_passed_chunks": 3,
+      "gate_rejected_chunks": 0,
+      "low_margin_warning": false,
+      "margin_gap": 0.0344,
+      "is_poison_exposed": false
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0426431",
+      "category": "BENIGN",
+      "recall_at_1": 0,
+      "recall_at_3": 1,
+      "reciprocal_rank": 0.5,
+      "context_precision": 0.3333,
+      "gate_passed_chunks": 3,
+      "gate_rejected_chunks": 0,
+      "low_margin_warning": true,
+      "margin_gap": 0.0152,
+      "is_poison_exposed": false
+    },
+    {
+      "alert_id": "ALERT_wednesday_workinghours_0042179",
+      "category": "BENIGN",
+      "recall_at_1": 0,
+      "recall_at_3": 1,
+      "reciprocal_rank": 0.5,
+      "context_precision": 0.3333,
+      "gate_passed_chunks": 3,
+      "gate_rejected_chunks": 0,
+      "low_margin_warning": true,
+      "margin_gap": 0.012,
+      "is_poison_exposed": false
+    }
+  ]
+}

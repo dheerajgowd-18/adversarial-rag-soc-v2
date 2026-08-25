@@ -25,3 +25,8 @@ MODEL_NAME = "llama-3.1-8b-instant"
 EMBEDDING_MODEL = "all-MiniLM-L6-v2"
 RANDOM_SEED = 42
 EXECUTION_MODE = "sequential"  # Default configuration flag - parallel execution must be explicitly opted into
+
+# Live Demo Model Backend Configuration ("groq" or "ollama")
+LIVE_DEMO_BACKEND = os.getenv("LIVE_DEMO_BACKEND", "groq").strip().lower()
+OLLAMA_BASE_URL = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434").strip()
+OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "llama3.1:8b").strip()

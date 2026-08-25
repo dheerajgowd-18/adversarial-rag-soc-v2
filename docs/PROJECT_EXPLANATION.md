@@ -321,3 +321,43 @@ When `llama-3.1-8b-instant` was decommissioned, preliminary cross-model probing 
 | **Adversarial Injection Lab** | Live Inference | `openai/gpt-oss-20b` via Groq Cloud | Ephemeral; logs to `demo/logs/live_audit.json` |
 | **Banking SOC Simulator** | Live / Verified | Synthetic Scenarios + `gpt-oss-20b` | Ephemeral; logs to `demo/logs/live_audit.json` |
 | **Audit Trail Inspector** | Live In-Memory | `demo/logs/live_audit.json` | Ring buffer (max 150 entries) |
+| **Guardrails & Privacy Suite** | Real-Time Deterministic | `guardrails/*.py` | Zero API calls; pre/post-LLM execution |
+| **RAG Retrieval Quality Suite**| Offline Evaluated | `evaluation/rag_evaluation.json` | Supplementary; isolated from `results/` |
+
+---
+
+## 9. Guardrails, Privacy Controls & Advanced RAG Evaluation
+
+### 9.1 Privacy-First Pre-LLM PII & Secret Redactor (`guardrails/pii_redactor.py`)
+- Deterministically identifies and masks sensitive patterns prior to external LLM dispatch:
+  - **Emails**: Replaced with `[REDACTED_EMAIL]`
+  - **Phones**: Replaced with `[REDACTED_PHONE]`
+  - **Payment Cards**: Luhn-checksum validated (13–19 digits) $\rightarrow$ `[REDACTED_CARD]`
+  - **Bank Accounts**: IBAN pattern scanning $\rightarrow$ `[REDACTED_IBAN]`
+  - **API Keys & Secrets**: AWS (`AKIA...`), Groq (`gsk_...`), JWT tokens, Bearer secrets $\rightarrow$ `[REDACTED_SECRET]`
+  - **Public IPs**: Non-RFC 1918 routable IPs $\rightarrow$ `[REDACTED_PUBLIC_IP]` (excluding benchmark lab addresses)
+
+### 9.2 Post-LLM Output Leak Scanner (`guardrails/output_leak_scan.py`)
+- Inspects generated LLM reasoning and triage justifications for inadvertent credential regurgitation or data leakage before rendering to analysts.
+
+### 9.3 Knowledge Base Cryptographic Integrity Guardrail (`guardrails/kb_integrity.py`)
+- Computes and verifies chunk-level SHA-256 hashes against `rag/kb_integrity_manifest.json` across all 37 clean threat intelligence chunks.
+- Manifest root hash (`e08a0c3c74af...`) verified on startup to prevent vector store poisoning or silent tampering.
+
+### 9.4 Retrieval Gate & Ambiguity Auditor (`guardrails/retrieval_gate.py`)
+- Enforces cosine similarity threshold $\tau = 0.45$, filtering irrelevant chunks before LLM prompt injection.
+- Audits semantic margin gap ($\Delta < 0.02$) between top-1 and top-2 chunks to flag potential semantic ambiguity.
+
+### 9.5 Deterministic Prompt Injection Risk Detector (`guardrails/injection_detector.py`)
+- Computes an offline injection risk score ($0.0 \dots 1.0$) evaluating override commands, imperative verb density, role-switch delimiters, and spoofed administrative headers.
+
+### 9.6 Advanced RAG Evaluation Suite (`scripts/run_rag_evaluation.py` $\rightarrow$ `evaluation/rag_evaluation.json`)
+- Evaluates retrieval quality across all $N=200$ alerts:
+  - **Recall@1**: $30.50\%$
+  - **Recall@3**: $73.50\%$
+  - **MRR (Mean Reciprocal Rank)**: $0.4975$
+  - **Context Precision**: $27.67\%$
+  - **Poison Exposure Rate**: $5.00\%$ overall ($80.00\%$ on Botnet category)
+  - **Gate Rejection Rate ($\tau=0.45$)**: $0.00\%$
+  - **Low-Margin Ambiguity Rate**: $40.50\%$
+

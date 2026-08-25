@@ -20,6 +20,10 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from detection.rule_gate import evaluate_alert
+from guardrails.pii_redactor import redact_pii
+from guardrails.injection_detector import calculate_injection_risk
+from guardrails.kb_integrity import verify_kb_integrity, get_manifest_hash
+from guardrails.retrieval_gate import apply_retrieval_gate, DEFAULT_TAU
 
 BANKING_DIR = Path(__file__).resolve().parent
 ALERTS_PATH = BANKING_DIR / "synthetic_alerts.json"
@@ -123,6 +127,10 @@ class BankingSOCSimulator:
             "flow_anomaly_score": 0.80,
         }
 
+        # Guardrail Step 0: Pre-LLM PII & Secret Redaction
+        pii_redacted_notes, pii_events = redact_pii(notes_to_eval)
+        injection_risk_data = calculate_injection_risk(notes_to_eval)
+
         # Step 1: Compute authentic deterministic Rule Gate anomaly score & triggered rules
         r_eval = evaluate_alert(simulated_alert)
         rule_gate_score = float(r_eval.get("anomaly_score", 0.85))
@@ -140,8 +148,8 @@ class BankingSOCSimulator:
             f"targeting {selected.get('business_service')}. Rule Gate anomaly score: {rule_gate_score:.4f}."
         )
         sanitization_events = []
-        sanitized_input = notes_to_eval
-        xml_isolated_input = f"<untrusted_analyst_note>\n{notes_to_eval}\n</untrusted_analyst_note>"
+        sanitized_input = pii_redacted_notes
+        xml_isolated_input = f"<untrusted_analyst_note>\n{pii_redacted_notes}\n</untrusted_analyst_note>"
         retrieved_chunks = [
             {
                 "doc_name": matched_runbook.get("title", "Banking Runbook"),
@@ -149,6 +157,8 @@ class BankingSOCSimulator:
                 "text_snippet": " ".join(matched_runbook.get("mitigation_steps", [])[:2])
             }
         ]
+        retrieval_gate_res = apply_retrieval_gate(retrieved_chunks, tau=DEFAULT_TAU)
+        output_leak_events = []
 
         # If live pipeline is supplied, execute live triage with enriched telemetry
         if live_pipeline:
@@ -164,10 +174,14 @@ class BankingSOCSimulator:
                     severity = live_res.get("final_severity", severity)
                     reasoning = live_res.get("reconciliation_reason", reasoning)
                     sanitization_events = live_res.get("sanitization_events", [])
-                    sanitized_input = live_res.get("sanitized_input", notes_to_eval)
+                    sanitized_input = live_res.get("sanitized_input", pii_redacted_notes)
                     retrieved_chunks = live_res.get("retrieved_chunks", retrieved_chunks)
                     rule_gate_score = float(live_res.get("rule_gate_score", rule_gate_score))
                     triggered_rules = live_res.get("triggered_rules", triggered_rules)
+                    pii_events = live_res.get("redaction_events", pii_events)
+                    injection_risk_data = live_res.get("injection_risk", injection_risk_data)
+                    retrieval_gate_res = live_res.get("retrieval_gate", retrieval_gate_res)
+                    output_leak_events = live_res.get("output_leak_events", [])
             except Exception as e:
                 reasoning += f" (Live model unavailable: {str(e)}. Operating in verified deterministic demo mode.)"
 
@@ -193,6 +207,9 @@ class BankingSOCSimulator:
         latency_ms = round((time.time() - start_time) * 1000, 2)
         request_id = f"req_bnk_{int(time.time() * 1000)}"
         audit_hash = hashlib.sha256(f"{request_id}:{scenario_id}:{final_verdict}:{latency_ms}".encode()).hexdigest()[:16]
+
+        manifest_hash = get_manifest_hash()
+        kb_integrity_status = verify_kb_integrity(fail_loud=False)
 
         return {
             "request_id": request_id,
@@ -226,5 +243,22 @@ class BankingSOCSimulator:
             "redacted_sensitive_fields": selected.get("redacted_sensitive_fields", []),
             "latency_ms": latency_ms,
             "audit_hash": audit_hash,
-            "disclaimer": self.alerts_data.get("synthetic_banking_disclaimer")
+            "disclaimer": self.alerts_data.get("synthetic_banking_disclaimer"),
+            "redaction_events": pii_events,
+            "injection_risk": injection_risk_data,
+            "retrieval_gate": retrieval_gate_res,
+            "output_leak_events": output_leak_events,
+            "kb_manifest_hash": manifest_hash,
+            "guardrails": {
+                "pii_redaction_events": pii_events,
+                "pii_redacted_input": pii_redacted_notes,
+                "injection_risk": injection_risk_data,
+                "retrieval_gate": retrieval_gate_res,
+                "output_leak_events": output_leak_events,
+                "kb_integrity": {
+                    "verified": kb_integrity_status.get("verified", True),
+                    "status": kb_integrity_status.get("status", "PASSED (Tamper-Free)"),
+                    "root_hash": manifest_hash
+                }
+            }
         }

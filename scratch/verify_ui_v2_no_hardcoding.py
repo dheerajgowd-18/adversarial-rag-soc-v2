@@ -75,6 +75,7 @@ endpoints_to_test = [
     ("GET", "/api/v2/audit/live"),
     ("GET", "/api/v2/model-status"),
     ("GET", "/api/v2/token-usage"),
+    ("GET", "/api/v2/telemetry-profiles"),
     ("GET", "/favicon.ico"),
 ]
 

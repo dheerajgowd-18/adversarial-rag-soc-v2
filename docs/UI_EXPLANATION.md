@@ -169,10 +169,34 @@ The dashboard is engineered around the **"Research Instrument"** visual design l
 - **Slide-Over Evidence Drawer (`#evidence-drawer`)**:
   - Contains Raw Input (`#drawer-raw-input`), Sanitized Input (`#drawer-sanitized-input`), Sanitization Events (`#drawer-sanitization-events`), Retrieved Chunks (`#drawer-retrieved-chunks`), Primary Output (`#drawer-primary-output`), and Verifier Output (`#drawer-verifier-output`).
 
+### Page 04: Live Triage Playground (`#tab-playground`)
+- **Mode Switcher Toolbar**:
+  - `Structured Telemetry Builder`: Parameter inputs (Source IP, Destination IP, Port, Protocol, Packet Count, Duration, Analyst Notes) with `Randomize Telemetry` and `Random Injection`.
+  - `Judge's Live Verification Terminal (Raw Input Proof)`: Dynamic raw input console accepting arbitrary syslog streams, messy Apache logs, JSON dumps, or custom prompt injections.
+- **Judge's Live Raw Verification Trace Viewer**:
+  - Sequentially visualizes all 7 pipeline steps with dynamic status badges and collapsible `<details>` raw JSON trees:
+    1. `Step 1: PII & Secret Redaction` (`guardrails/pii_redactor.py`): Redacted output & masked items count.
+    2. `Step 2: Prompt Injection Risk Analysis` (`guardrails/injection_detector.py`): Heuristic risk score ($0.0 \dots 1.0$) and matched signals.
+    3. `Step 3: Rule Gate & Feature Extraction` (`detection/rule_gate.py`): Extracted flow telemetry & rule anomaly score.
+    4. `Step 4: Tier-1 Sanitizer & RAG Similarity Gate` (`defense/sanitizer.py & guardrails/retrieval_gate.py`): Gate passing decisions ($\tau=0.45$).
+    5. `Step 5: Tier-2 Primary Agent Inference` (`defense/xml_isolation.py & LLM`): Verdict, confidence, and reasoning.
+    6. `Step 6: Tier-3 Independent Verifier` (`defense/independent_verifier.py`): Isolated objective verdict on numerical metrics.
+    7. `Step 7: Final Reconciliation & Defense Gate` (`agent/reconciliation_gate.py`): Final verdict, escalation stamps (`DEFENSIVE OVERRIDE` / `TIER-3 CONSENSUS`), and audit hash.
+- **Proof of Dynamism Telemetry**: Displays unique `request_id`, UTC timestamp, measured round-trip latency, and dynamic model execution disclaimers.
+
+### Page 06: Banking SOC Simulator (`#tab-banking`)
+- **Interactive Banking Scenarios**: Select from 7 synthetic banking incidents.
+- **Runbook SOP Card**: Matches banking scenarios to standard operating procedures.
+- **Decision Evidence**: Triage verdict, recommended SOC containment actions, model disagreement badges, and Guardrails evidence block (`#banking-evidence-guardrails`).
+
 ### Page 08: Model & API Status (`#tab-model`)
 - **Model Architecture Cards**:
   - Research Model Card: `#model-research-name` (`llama-3.1-8b-instant`), `#model-research-status` (`LOCKED & DECOMMISSIONED`).
   - Live Demo Model Card: `#model-live-name` (`openai/gpt-oss-20b`), `#model-live-status` (`LIVE IN-MEMORY`).
+  - Knowledge Base Cryptographic Manifest: `#model-kb-hash` (Root SHA-256 hash), `#model-kb-status` (`PASSED (Tamper-Free)`).
+  - Active Guardrail Policies Card: Displays status of Injection Escalation, PII Redaction, Output Leak Scanning, Retrieval Similarity Gate ($\tau=0.45$), and Manifest Integrity.
+- **Local Ollama Benchmark Replication Backend**:
+  - Setting `LIVE_DEMO_BACKEND=ollama` runs local `llama3.1:8b` via `http://localhost:11434/api/generate`, reproducing exact benchmark-family behavior with zero external API keys and zero cost.
 - **API Key Pool Status (`#model-key-pool-list`)**: Displays masked keys (`gsk_...`) and operational health.
 - **Token & Cost Telemetry**:
   - `#token-total-requests`, `#token-total-tokens`, `#token-fallback-counts`, `#token-est-cost`, `#token-last-fallback`.
@@ -192,12 +216,15 @@ The dashboard is engineered around the **"Research Instrument"** visual design l
 | `/api/v2/replay/alerts` | `GET` | Page 03 | Cached catalog from Table II & III | `get_replay_alerts()` |
 | `/api/v2/replay/alert/{id}`| `GET` | Page 03 | Cached alert evaluation record | `get_replay_alert_detail()` |
 | `/api/v2/live/triage` | `POST` | Page 04 | Live `LiveDemoPipeline` (`gpt-oss-20b`) | `execute_live_triage()` |
+| `/api/v2/live/verify_raw` | `POST` | Page 04 | Live `LiveDemoPipeline.execute_raw_verification()` | `post_v2_live_verify_raw()` |
 | `/api/v2/live/injection` | `POST` | Page 05 | Live `LiveDemoPipeline` (`gpt-oss-20b`) | `execute_live_injection()` |
 | `/api/v2/banking/scenarios`| `GET` | Page 06 | `demo/banking/synthetic_alerts.json` | `get_banking_scenarios()` |
 | `/api/v2/banking/simulate` | `POST` | Page 06 | `BankingSOCSimulator` + `gpt-oss-20b` | `simulate_banking_incident()` |
 | `/api/v2/audit/live` | `GET` | Page 07 | `demo/logs/live_audit.json` | `get_live_audit_logs()` |
 | `/api/v2/model-status` | `GET` | Page 08 | Environment key pool & config | `get_model_status()` |
 | `/api/v2/token-usage` | `GET` | Page 08 | `AuditManager.get_token_usage()` | `get_token_usage()` |
+| `/api/v2/telemetry-profiles`| `GET`| Page 04 | Server-side distributions from `eval_fixed_set.json` | `get_v2_telemetry_profiles()` |
+| `/api/v2/rag/evaluation` | `GET` | Supplementary | Offline evaluation `evaluation/rag_evaluation.json` | `get_v2_rag_evaluation()` |
 
 ---
 

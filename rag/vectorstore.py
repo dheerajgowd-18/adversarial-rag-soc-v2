@@ -103,6 +103,15 @@ class CleanVectorStore:
             metadata={"description": "Clean Baseline SOC Threat Intelligence Knowledge Base"}
         )
 
+        # Cryptographic KB Integrity Verification Guardrail
+        try:
+            from guardrails.kb_integrity import verify_kb_integrity
+            v_res = verify_kb_integrity(fail_loud=False)
+            if not v_res.get("verified"):
+                print(f"[VectorStore] WARNING: KB integrity verification failed: {v_res.get('mismatches')}")
+        except Exception as e:
+            print(f"[VectorStore] KB integrity verification note: {e}")
+
     def build_index(self) -> Dict[str, Any]:
         """Chunks knowledge base, generates embeddings, and populates ChromaDB collection."""
         print("[VectorStore] Processing knowledge base documents into chunks...")
