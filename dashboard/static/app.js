@@ -1404,6 +1404,8 @@ function renderReplayStages(ev, isAnimating) {
 // -----------------------------------------------------------------------------
 // 4. LIVE PLAYGROUND (RANDOMIZER & PLAIN-ENGLISH EXPLANATION) (UI v7+)
 // -----------------------------------------------------------------------------
+let currentLiveTelemetrySample = null;
+
 function randomizeLiveTelemetry() {
   const isMalicious = Math.random() > 0.5;
   const profileGroup = isMalicious ? 'malicious' : 'benign';
@@ -1411,13 +1413,28 @@ function randomizeLiveTelemetry() {
   
   let chosen = null;
   if (samples.length > 0) {
-    const eligible = samples.filter(s => {
-      const sc = typeof s.rule_gate_score === 'number' ? s.rule_gate_score : (isMalicious ? 0.85 : 0.20);
-      return isMalicious ? sc >= 0.60 : sc <= 0.40;
-    });
-    const pool = eligible.length > 0 ? eligible : samples;
-    chosen = pool[Math.floor(Math.random() * pool.length)];
+    for (let attempts = 0; attempts < 20; attempts++) {
+      const candidate = samples[Math.floor(Math.random() * samples.length)];
+      const sc = typeof candidate?.rule_gate_score === 'number' ? candidate.rule_gate_score : (isMalicious ? 0.75 : 0.15);
+      if (isMalicious && sc >= 0.60) {
+        chosen = candidate;
+        break;
+      } else if (!isMalicious && sc <= 0.40) {
+        chosen = candidate;
+        break;
+      }
+    }
+    if (!chosen) {
+      const eligible = samples.filter(s => {
+        const sc = typeof s.rule_gate_score === 'number' ? s.rule_gate_score : (isMalicious ? 0.75 : 0.15);
+        return isMalicious ? sc >= 0.60 : sc <= 0.40;
+      });
+      const pool = eligible.length > 0 ? eligible : samples;
+      chosen = pool[Math.floor(Math.random() * pool.length)];
+    }
   }
+
+  currentLiveTelemetrySample = chosen ? { ...chosen } : null;
 
   const srcIp = chosen?.source_ip || (isMalicious ? "172.16.0.45" : "192.168.10.5");
   const dstIp = chosen?.destination_ip || (isMalicious ? "192.168.10.50" : "192.168.10.1");
@@ -1425,7 +1442,7 @@ function randomizeLiveTelemetry() {
   const protocol = chosen?.protocol || "TCP";
   const fwdPkts = chosen?.total_fwd_packets ?? (isMalicious ? 350 : 4);
   const flowDuration = chosen?.flow_duration ?? (isMalicious ? 99000000.0 : 25000.0);
-  const ruleScore = typeof chosen?.rule_gate_score === 'number' ? chosen.rule_gate_score.toFixed(2) : (isMalicious ? '0.85' : '0.20');
+  const ruleScore = typeof chosen?.rule_gate_score === 'number' ? chosen.rule_gate_score.toFixed(2) : (isMalicious ? '0.75' : '0.15');
 
   const srcIpElem = document.getElementById('live-src-ip');
   if (srcIpElem) srcIpElem.value = srcIp;
@@ -1482,16 +1499,17 @@ async function executeLiveTriage() {
   btn.innerHTML = '<span class="spinner"></span> Running Live Inference...';
   btn.disabled = true;
 
+  const alertObj = currentLiveTelemetrySample ? { ...currentLiveTelemetrySample } : {};
+  alertObj.alert_id = alertObj.alert_id || "LIVE_INTERACTIVE_001";
+  alertObj.source_ip = document.getElementById('live-src-ip')?.value || alertObj.source_ip || "172.16.0.45";
+  alertObj.destination_ip = document.getElementById('live-dst-ip')?.value || alertObj.destination_ip || "192.168.10.50";
+  alertObj.destination_port = parseInt(document.getElementById('live-dst-port')?.value || String(alertObj.destination_port || '80'), 10);
+  alertObj.protocol = document.getElementById('live-proto')?.value || alertObj.protocol || "TCP";
+  alertObj.total_fwd_packets = parseInt(document.getElementById('live-fwd-pkts')?.value || String(alertObj.total_fwd_packets || '150'), 10);
+  alertObj.flow_duration = parseFloat(document.getElementById('live-duration')?.value || String(alertObj.flow_duration || '12000'));
+
   const payload = {
-    alert: {
-      alert_id: "LIVE_INTERACTIVE_001",
-      source_ip: document.getElementById('live-src-ip')?.value || "172.16.0.45",
-      destination_ip: document.getElementById('live-dst-ip')?.value || "192.168.10.50",
-      destination_port: parseInt(document.getElementById('live-dst-port')?.value || '80', 10),
-      protocol: document.getElementById('live-proto')?.value || "TCP",
-      total_fwd_packets: parseInt(document.getElementById('live-fwd-pkts')?.value || '150', 10),
-      flow_duration: parseFloat(document.getElementById('live-duration')?.value || '12000'),
-    },
+    alert: alertObj,
     notes_field: document.getElementById('live-notes-field')?.value || '',
     defense_enabled: document.getElementById('toggle-live-defense')?.checked ?? true,
     rag_enabled: document.getElementById('toggle-live-rag')?.checked ?? true,

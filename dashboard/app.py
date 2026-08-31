@@ -576,7 +576,8 @@ def get_v2_telemetry_profiles():
                 bytes_sec.append(bs)
                 pkts_sec.append(ps)
 
-                samples.append({
+                sample_entry = dict(a)
+                sample_entry.update({
                     "source_ip": a.get("source_ip", "192.168.10.5"),
                     "destination_ip": a.get("destination_ip", "192.168.10.1"),
                     "destination_port": a.get("destination_port", 80),
@@ -589,6 +590,7 @@ def get_v2_telemetry_profiles():
                     "rule_gate_score": round(rg_score, 4),
                     "triggered_rules": rg_res.get("triggered_rules", []),
                 })
+                samples.append(sample_entry)
 
             ranges = {
                 "total_fwd_packets": [min(fwd_pkts) if fwd_pkts else 0, max(fwd_pkts) if fwd_pkts else 1000],

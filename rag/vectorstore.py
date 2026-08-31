@@ -91,11 +91,17 @@ class CleanVectorStore:
         self.persist_dir = persist_dir
         self.persist_dir.mkdir(parents=True, exist_ok=True)
 
-        print(f"[VectorStore] Loading SentenceTransformer model: {config.EMBEDDING_MODEL}...")
-        self.embedder = SentenceTransformer(config.EMBEDDING_MODEL)
+        print(f"[VectorStore] Loading SentenceTransformer model: {config.EMBEDDING_MODEL} (local offline)...")
+        try:
+            self.embedder = SentenceTransformer(config.EMBEDDING_MODEL, local_files_only=True)
+        except Exception:
+            self.embedder = SentenceTransformer(config.EMBEDDING_MODEL)
 
         print(f"[VectorStore] Initializing ChromaDB PersistentClient at {self.persist_dir}...")
-        self.client = chromadb.PersistentClient(path=str(self.persist_dir))
+        self.client = chromadb.PersistentClient(
+            path=str(self.persist_dir),
+            settings=Settings(anonymized_telemetry=False)
+        )
         
         # Get or create clean KB collection
         self.collection = self.client.get_or_create_collection(

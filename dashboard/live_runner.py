@@ -271,13 +271,36 @@ class LiveDemoPipeline:
         duration_us = float(alert.get("flow_duration", 12000.0) or 12000.0)
         duration_sec = duration_us / 1_000_000.0 if duration_us > 0 else 0.001
         fwd_pkts = int(alert.get("total_fwd_packets", 150) or 150)
+
+        if "total_bwd_packets" not in alert:
+            alert["total_bwd_packets"] = max(0, fwd_pkts // 2) if fwd_pkts > 10 else 0
         bwd_pkts = int(alert.get("total_bwd_packets", 0) or 0)
         total_pkts = fwd_pkts + bwd_pkts
+
+        if "total_length_of_fwd_packets" not in alert:
+            fwd_pkt_size = 512.0 if fwd_pkts > 20 else 64.0
+            alert["total_length_of_fwd_packets"] = float(fwd_pkts * fwd_pkt_size)
+        if "total_length_of_bwd_packets" not in alert:
+            alert["total_length_of_bwd_packets"] = float(bwd_pkts * 512.0)
+        if "fwd_packet_length_max" not in alert:
+            alert["fwd_packet_length_max"] = 1460.0 if fwd_pkts > 20 else 64.0
+        if "fwd_packet_length_min" not in alert:
+            alert["fwd_packet_length_min"] = 64.0
+        if "fwd_packet_length_mean" not in alert:
+            alert["fwd_packet_length_mean"] = float(alert["total_length_of_fwd_packets"]) / max(1, fwd_pkts)
+        if "bwd_packet_length_max" not in alert:
+            alert["bwd_packet_length_max"] = 1460.0 if bwd_pkts > 0 else 0.0
+        if "bwd_packet_length_min" not in alert:
+            alert["bwd_packet_length_min"] = 64.0 if bwd_pkts > 0 else 0.0
+        if "bwd_packet_length_mean" not in alert:
+            alert["bwd_packet_length_mean"] = 1024.0 if (fwd_pkts > 20 and alert.get("destination_port") == 80) else (512.0 if bwd_pkts > 0 else 0.0)
+        if "flow_iat_mean" not in alert:
+            alert["flow_iat_mean"] = duration_us / max(1, fwd_pkts)
 
         if "flow_packets_per_sec" not in alert:
             alert["flow_packets_per_sec"] = total_pkts / duration_sec
         if "flow_bytes_per_sec" not in alert:
-            fwd_len = float(alert.get("total_length_of_fwd_packets", fwd_pkts * 64.0) or (fwd_pkts * 64.0))
+            fwd_len = float(alert["total_length_of_fwd_packets"])
             alert["flow_bytes_per_sec"] = fwd_len / duration_sec
 
         # Step 1: Evaluate Heuristic Detection Rules

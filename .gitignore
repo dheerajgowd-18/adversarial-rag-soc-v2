@@ -48,3 +48,8 @@ chroma_db/
 # OS specific
 .DS_Store
 Thumbs.db
+
+# Scratch & Temporary Logs
+scratch/
+results_experiments/.*checkpoint*.json
+

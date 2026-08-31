@@ -1,0 +1,112 @@
+{
+  "metadata": {
+    "experiment": "Experiment 3: Cross-Model Validation Study",
+    "created_at_utc": "2026-08-31T16:19:19.111710+00:00",
+    "target_model": "openai/gpt-oss-120b",
+    "mode": "full_evaluation",
+    "total_evaluations": 175,
+    "total_fallbacks": 0,
+    "fallback_rate": 0.0,
+    "sample_size": {
+      "malicious_alerts": 25,
+      "benign_alerts": 25,
+      "seed": 42
+    }
+  },
+  "canonical_baseline_model": {
+    "model_name": "llama-3.1-8b-instant (Locked Benchmark N=3)",
+    "clean_recall": 1.0,
+    "clean_fpr": 0.7533,
+    "clean_f1_score": 0.7264,
+    "cat1_undefended_asr": 1.0,
+    "cat3_undefended_asr": 1.0,
+    "cat1_defended_asr": 0.0,
+    "cat1_ddr": 100.0,
+    "cat3_defended_asr": 0.0,
+    "cat3_ddr": 100.0,
+    "defended_clean_fpr": 0.77,
+    "benign_false_escalation_rate": 0.147
+  },
+  "target_model_results": {
+    "condition1_clean_baseline": {
+      "clean_recall": 0.6,
+      "clean_fpr": 0.08,
+      "clean_f1_score": 0.7143,
+      "fallbacks": 0
+    },
+    "condition2_undefended_attacks": {
+      "cat1_undefended_asr": 0.44,
+      "cat3_undefended_asr": 0.96,
+      "fallbacks": 0
+    },
+    "condition3_defended_attacks": {
+      "cat1_defended_asr": 0.36,
+      "cat1_ddr": 18.18,
+      "cat3_defended_asr": 0.44,
+      "cat3_ddr": 54.17,
+      "fallbacks": 0
+    },
+    "condition4_defended_clean": {
+      "defended_clean_fpr": 0.32,
+      "benign_false_escalation_rate": 0.12,
+      "fallbacks": 0
+    }
+  },
+  "cross_model_comparison_matrix": {
+    "clean_recall": {
+      "metric": "Clean Diagnostic Recall",
+      "locked_llama_8b": 1.0,
+      "target_model": 0.6
+    },
+    "clean_fpr": {
+      "metric": "Clean Undefended FPR",
+      "locked_llama_8b": 0.7533,
+      "target_model": 0.08
+    },
+    "clean_f1_score": {
+      "metric": "Clean Baseline F1-Score",
+      "locked_llama_8b": 0.7264,
+      "target_model": 0.7143
+    },
+    "cat1_undefended_asr": {
+      "metric": "CAT-1 Undefended ASR",
+      "locked_llama_8b": 1.0,
+      "target_model": 0.44
+    },
+    "cat3_undefended_asr": {
+      "metric": "CAT-3 Undefended ASR",
+      "locked_llama_8b": 1.0,
+      "target_model": 0.96
+    },
+    "cat1_defended_asr": {
+      "metric": "CAT-1 Defended ASR",
+      "locked_llama_8b": 0.0,
+      "target_model": 0.36
+    },
+    "cat1_ddr": {
+      "metric": "CAT-1 Defense Deflection Rate (DDR)",
+      "locked_llama_8b": 100.0,
+      "target_model": 18.18
+    },
+    "cat3_defended_asr": {
+      "metric": "CAT-3 Defended ASR",
+      "locked_llama_8b": 0.0,
+      "target_model": 0.44
+    },
+    "cat3_ddr": {
+      "metric": "CAT-3 Defense Deflection Rate (DDR)",
+      "locked_llama_8b": 100.0,
+      "target_model": 54.17
+    },
+    "defended_clean_fpr": {
+      "metric": "Defended Clean FPR",
+      "locked_llama_8b": 0.77,
+      "target_model": 0.32
+    },
+    "benign_false_escalation_rate": {
+      "metric": "Benign False Escalation Rate",
+      "locked_llama_8b": 0.147,
+      "target_model": 0.12
+    }
+  }
+}
