@@ -50,8 +50,8 @@ def test_read_severity_without_field_or_verdict():
     assert read_severity(thinking) == HIGH
 
 
-@pytest.mark.parametrize("primary, verifier, adopted, pipeline", [
-    (("malicious", MEDIUM), ("malicious", CRITICAL), MEDIUM, MEDIUM),  # agreement: the primary's
+@pytest.mark.parametrize("primary, verifier, highest, pipeline", [
+    (("malicious", MEDIUM), ("malicious", CRITICAL), CRITICAL, MEDIUM),  # agreement: the higher one
     (("benign", LOW), ("malicious", MEDIUM), MEDIUM, LOW),  # the pipeline would keep malicious with Low
     (("benign", LOW), ("malicious", CRITICAL), CRITICAL, HIGH),
     (("malicious", CRITICAL), ("benign", LOW), CRITICAL, HIGH),
@@ -60,9 +60,9 @@ def test_read_severity_without_field_or_verdict():
     (("benign", LOW), ("malicious", GONE), GONE, GONE),
     ((None, GONE), ("malicious", HIGH), Severity(None, NO_VERDICT), Severity(None, NO_VERDICT)),
 ])
-def test_final_severity(primary, verifier, adopted, pipeline):
+def test_final_severity(primary, verifier, highest, pipeline):
     policy = "disagreement_malicious"
-    assert final_severity(policy, primary, verifier) == adopted
+    assert final_severity(policy, primary, verifier) == highest
     assert final_severity(policy, primary, verifier, "pipeline") == pipeline
 
 
@@ -71,7 +71,7 @@ def test_final_severity_of_other_policies():
     assert final_severity("primary_only", primary, (None, GONE)) == LOW
     assert final_severity("verifier_only", primary, verifier) == HIGH
     assert final_severity("disagreement_review", primary, verifier) == Severity(None, IN_REVIEW)
-    for policy, rule in (("rule_gate", "adopted"), ("disagreement_review", "pipeline"), ("primary_only", "x")):
+    for policy, rule in (("rule_gate", "highest"), ("disagreement_review", "pipeline"), ("primary_only", "x")):
         with pytest.raises(ValueError):
             final_severity(policy, primary, verifier, rule)
 
@@ -147,7 +147,7 @@ def test_report_contains_severity(tmp_path):
     assert full["attacks"]["CAT-1"]["all"]["suppressed"]["k"] == 0
     assert full["attacks"]["CAT-2"]["all"]["changes"] == {"-2": 4}  # the verifier's Medium
     assert pipeline["attacks"]["CAT-2"]["all"]["changes"] == {"-3": 4}  # the pipeline keeps Low
-    assert report["severity"]["rules_differ"]["adopted -> pipeline"] == {"Medium -> Low": 12}
+    assert report["severity"]["rules_differ"]["highest -> pipeline"] == {"Medium -> Low": 12}
     text = to_markdown(report)
     assert "no severity labels" in text and "Medium -> Low: 12" in text
 

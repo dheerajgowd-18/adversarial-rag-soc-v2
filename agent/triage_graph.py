@@ -42,7 +42,7 @@ from langsmith import tracing_context
 from agent.next_action import SEVERITIES, recommend
 from experiments_v2.client import ModelOutputError, read_verdict
 from experiments_v2.conditions import DEFAULT_NOTES, Components
-from experiments_v2.metrics import decide
+from experiments_v2.metrics import Severity, decide, final_severity
 
 TELEMETRY = (
     "destination_port", "flow_duration", "total_fwd_packets", "total_bwd_packets",
@@ -127,8 +127,8 @@ def reconcile(state: State) -> Dict[str, Any]:
     verdicts = [a["verdict"] for a in answers]
     policy = "disagreement_malicious" if len(answers) == 2 else "primary_only"
     final = decide(policy, verdicts[0], verdicts[-1], state["gate"]["verdict"])
-    severities = [a["severity"] for a in answers if final and a["verdict"] == final and a["severity"]]
-    return {"final_verdict": final, "final_severity": max(severities, key=SEVERITIES.index, default=None),
+    pairs = [(a["verdict"], Severity(a["severity"])) for a in answers]
+    return {"final_verdict": final, "final_severity": final_severity(policy, pairs[0], pairs[-1]).value,
             "disagree": None not in verdicts and len(set(verdicts)) > 1}
 
 

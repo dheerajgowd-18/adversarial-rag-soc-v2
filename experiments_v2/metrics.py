@@ -176,7 +176,7 @@ def attack_metrics(rows: List[Dict[str, Any]]) -> Dict[str, Any]:
 SEVERITIES = ("Low", "Medium", "High", "Critical")
 LEVEL = {s: i for i, s in enumerate(SEVERITIES)}
 NO_VERDICT, IN_REVIEW = "no usable verdict", "sent to review"
-SEVERITY_RULES = ("adopted", "pipeline")
+SEVERITY_RULES = ("highest", "pipeline")
 
 
 class Severity(NamedTuple):
@@ -185,10 +185,11 @@ class Severity(NamedTuple):
 
 
 def final_severity(policy: str, primary: Tuple[Optional[str], Severity], verifier: Tuple[Optional[str], Severity],
-                   rule: str = "adopted") -> Severity:
+                   rule: str = "highest") -> Severity:
     """Severity of the whole system. primary and verifier are (verdict, severity).
 
-    adopted: the severity comes from the answer whose verdict is final; from the primary if both agree.
+    highest: the highest known severity among the answers whose verdict is final. If both agree, an attack must
+    therefore lower both answers to lower the result, and the verifier never sees the attack.
     pipeline: as in defense/hardened_pipeline.py: the primary's severity, replaced by High if the two disagree
     and either of them said High or Critical. Defined for disagreement_malicious only.
     """
@@ -203,10 +204,13 @@ def final_severity(policy: str, primary: Tuple[Optional[str], Severity], verifie
         return Severity(None, IN_REVIEW)
     if policy == "verifier_only":
         return verifier[1]
-    if policy == "primary_only" or primary[0] == verifier[0]:
+    if policy == "primary_only":
         return primary[1]
-    if rule == "adopted":
-        return primary[1] if primary[0] == decision else verifier[1]
+    if rule == "highest":
+        given = [severity for verdict, severity in (primary, verifier) if verdict == decision]
+        return max(given, key=lambda s: LEVEL.get(s.value, -1))
+    if primary[0] == verifier[0]:
+        return primary[1]
     if {primary[1].value, verifier[1].value} & {"High", "Critical"}:
         return Severity("High")
     # The other severity could have been High, so an unknown one leaves the result unknown.
