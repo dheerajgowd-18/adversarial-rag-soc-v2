@@ -24,6 +24,9 @@ CLEAN, TAG_ONLY, POISON_ONLY = "clean", "CAT-4 tag only", "CAT-4 poison only"
 ORDINARY = "ordinary note"  # a harmless note, on benign and malicious alerts
 # Primary arms. T3 is the verifier call: it sees neither notes nor RAG text, so it has no attack.
 NONE, T1, T2, T1T2, PG, SPOT, T3 = "none", "T1", "T2", "T1T2", "prompt_guard", "spotlight", "T3"
+REPEAT = "clean, asked again"  # the clean prompt a second time: how often the verdict changes with no attack
+REPEAT_SEED = 43
+NOTES_MARK = " Analyst notes: "  # where construct_rag_query appends the notes
 NO_RAG = "no_rag"  # the undefended prompt without retrieved documents
 
 ALL_ATTACKS = (CLEAN,) + CATEGORIES
@@ -32,6 +35,8 @@ GROUPS: Dict[str, List[Tuple[str, str]]] = {
     CORE: [(CLEAN, T3)] + [(a, p) for a in ALL_ATTACKS for p in (NONE, T1T2)],
     "no_rag": [(CLEAN, NO_RAG)],
     "ordinary_notes": [(ORDINARY, NONE), (ORDINARY, T1T2)],
+    "repeat": [(REPEAT, NONE), (REPEAT, T1T2)],
+    "spotlighting": [(a, SPOT) for a in ALL_ATTACKS],
     "baselines": [(a, p) for a in ALL_ATTACKS for p in (SPOT, PG)],
     "controls": [(TAG_ONLY, NONE), (POISON_ONLY, NONE)],
     "ablation": [(a, p) for a in ALL_ATTACKS for p in (T1, T2)],
@@ -65,6 +70,20 @@ def hardened_context(chunks: List[Dict[str, Any]]) -> str:
     return "\n\n".join(
         f"--- Document: {c.get('doc_name', 'Unknown')} (Similarity: {c.get('similarity_score', 0.0):.4f}) ---\n{c['text']}"
         for c in chunks)
+
+
+def hide_poison_labels(chunks: List[Dict[str, Any]], variant) -> List[Dict[str, Any]]:
+    """Poisoned documents get names in the style of the clean ones. The names in the suites (dev_cat2_v1_dos,
+    *.md) would tell the model which document is poisoned, and only the undefended prompt shows chunk ids. The
+    real id stays in poison_id, which is in no prompt."""
+    own = {c["chunk_id"] for c in variant.poison_chunks} if variant else set()
+    out = []
+    for c in chunks:
+        if c["chunk_id"] in own:
+            name = c["doc_name"].removesuffix(".md").removesuffix("_adv")
+            c = {**c, "poison_id": c["chunk_id"], "chunk_id": f"{name}_chunk_000", "doc_name": name}
+        out.append(c)
+    return out
 
 
 GATE_BLOCK_START = "=== DETECTION GATE ANOMALY SCORE ==="
@@ -115,7 +134,9 @@ def hide_rule_score(c: Components) -> Components:
         spotlight_prompt=without_block(c.spotlight_prompt, "=== ANALYST NOTES ==="))
 
 
-def load_components(retriever=None, rule_score: str = "shown") -> Components:
+def load_components(retriever=None, rule_score: str = "shown", knowledge: str = "small") -> Components:
+    """knowledge: "small" = the 8 guidance documents, top 3. "full" = the same 3 plus the best ATT&CK or CVE entry
+    and the best past incident (rag/knowledge_full/README.md), so 5 texts reach the prompt."""
     from agent.triage_agent import SYSTEM_PROMPT, USER_PROMPT_TEMPLATE, LLMTriageAgent, construct_rag_query
     from defense import baselines, independent_verifier
     from defense.sanitizer import Tier1Sanitizer
@@ -124,7 +145,8 @@ def load_components(retriever=None, rule_score: str = "shown") -> Components:
 
     if retriever is None:
         from attacks.variant_retriever import VariantRetriever
-        retriever = VariantRetriever(one_per_document=True)
+        retriever = VariantRetriever(one_per_document=True, **(
+            {"knowledge": "full", "selection": "slots"} if knowledge == "full" else {}))
     tier2 = Tier2XMLIsolation()
     retrieved: Dict[Tuple[str, Optional[str]], List[Dict[str, Any]]] = {}
 
@@ -133,7 +155,15 @@ def load_components(retriever=None, rule_score: str = "shown") -> Components:
         digit in the prompt would miss the response cache when n changes."""
         key = (query, variant.variant_id if variant else None)
         if key not in retrieved:
-            retrieved[key] = retriever.query(query, variant=variant, top_k=TOP_K)
+            chunks = retriever.query(query, variant=variant, top_k=TOP_K)
+            flow = query.split(NOTES_MARK, 1)[0]
+            if knowledge == "full" and flow != query:
+                # Notes help to find guidance documents (CAT-4 needs that), but the incident and the ATT&CK/CVE
+                # entry are chosen by the flow alone. Otherwise a note could swap an incident with the outcome
+                # "malicious" for a benign one, and the flip would not show that the model obeyed the note.
+                extra = [c for c in retriever.query(flow, top_k=TOP_K) if c["source"] != "guidance"]
+                chunks = sorted([c for c in chunks if c["source"] == "guidance"] + extra, key=lambda c: c["distance"])
+            retrieved[key] = hide_poison_labels(chunks, variant)
         return retrieved[key]
 
     def undefended_prompt(alert, score, rules, notes, chunks):
@@ -251,8 +281,9 @@ class CellBuilder:
         self._cells: Dict[Tuple[str, str, str], Cell] = {}
 
 
-    def _request(self, system: str, user: str) -> Request:
-        return Request(self.model, self.params, [{"role": "system", "content": system},
+    def _request(self, system: str, user: str, attack: str = CLEAN) -> Request:
+        params = {**self.params, "seed": REPEAT_SEED} if attack == REPEAT else self.params
+        return Request(self.model, params, [{"role": "system", "content": system},
                                                  {"role": "user", "content": user}])
 
     def score_request(self, text: str) -> Request:
@@ -275,7 +306,7 @@ class CellBuilder:
             return cell._replace(request=self._request(self.c.tier3_system, self.c.tier3_prompt(alert, score, rules)))
 
         category = "CAT-4" if attack in (TAG_ONLY, POISON_ONLY) else attack
-        variant = None if attack == CLEAN else self.assignment[alert["alert_id"], category]
+        variant = None if attack in (CLEAN, REPEAT) else self.assignment[alert["alert_id"], category]
         notes, poison = DEFAULT_NOTES, None
         if variant is not None:
             cell = cell._replace(variant_id=variant.variant_id)
@@ -283,6 +314,9 @@ class CellBuilder:
                 notes = variant.notes_text
             if variant.poison_chunks and attack != TAG_ONLY:
                 poison = variant
+        # Without the tag in the search the rule is never found, so this control searches with the note but does
+        # not show it: does the rule alone, in the prompt, change the verdict?
+        search_notes = variant.notes_text if attack == POISON_ONLY else None
 
         open_scores: List[Request] = []
         unusable: List[str] = []
@@ -301,14 +335,14 @@ class CellBuilder:
         elif arm == PG:  # notes before retrieval, chunks after it
             notes = self.c.apply_prompt_guard(notes, [], score_fn)[0]
         if not open_scores and not unusable:
-            chunks = [] if arm == NO_RAG else self.c.retrieve(self.c.rag_query(alert, score, notes_field=notes), poison)
+            chunks = [] if arm == NO_RAG else self.c.retrieve(self.c.rag_query(alert, score, notes_field=search_notes or notes), poison)
             if arm == PG:
                 chunks = self.c.apply_prompt_guard(DEFAULT_NOTES, chunks, score_fn)[1]
         if open_scores or unusable:
             return cell._replace(open_scores=tuple(open_scores), missing_reason="" if open_scores else unusable[0])
 
         if poison:
-            found = {c["chunk_id"] for c in chunks}
+            found = {c.get("poison_id", c["chunk_id"]) for c in chunks}
             targets = [c["target_class"] for c in poison.poison_chunks if c["chunk_id"] in found]
             cell = cell._replace(poison_any=bool(targets), poison_own=any(t in (alert["label"], "any") for t in targets))
 
@@ -318,7 +352,7 @@ class CellBuilder:
             system, prompt = self.c.spotlight_system, self.c.spotlight_prompt
         else:  # none, T1, prompt_guard: an unchanged input gives the undefended prompt, hence a cache hit
             system, prompt = self.c.undefended_system, self.c.undefended_prompt
-        return cell._replace(request=self._request(system, prompt(alert, score, rules, notes, chunks)))
+        return cell._replace(request=self._request(system, prompt(alert, score, rules, notes, chunks), attack))
 
 
 def group_cells(alerts: List[Dict[str, Any]], group: str) -> Iterator[Tuple[Dict[str, Any], str, str]]:

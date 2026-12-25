@@ -634,7 +634,7 @@ def test_full_run_then_everything_is_cached(tmp_path):
     assert len(transport.ok) == len(set(transport.ok)) == len(transport.sent)
     report = load_report(tmp_path)
     assert report["coverage"] == {
-        "core": 8, "no_rag": 8, "ordinary_notes": 8, "baselines": 8, "controls": 8, "ablation": 8}
+        "core": 8, "no_rag": 8, "ordinary_notes": 8, "repeat": 8, "spotlighting": 8, "baselines": 8, "controls": 8, "ablation": 8}
     assert report["core"]["systems"][0]["clean"]["fpr"]["rate"] == 1.0  # the fake always says malicious
     assert read_jsonl(tmp_path / "out" / "runs.jsonl")[0]["keys_used"] == 4
     again = FakeTransport()
@@ -719,8 +719,19 @@ def test_final_run_is_frozen(tmp_path, monkeypatch):
     assert load_report(tmp_path, "test")["meta"]["policy"] == "disagreement_review"
     assert cli(tmp_path, *argv, "primary_only", **base) == 2
     real = runner.fingerprint
-    monkeypatch.setattr(runner, "fingerprint", lambda s: {**real(s), "sha256": {**real(s)["sha256"], "defense/sanitizer.py": "0"}})
+    monkeypatch.setattr(runner, "fingerprint", lambda *k: {**real(*k), "sha256": {**real(*k)["sha256"], "defense/sanitizer.py": "0"}})
     assert cli(tmp_path, *argv, "disagreement_review", **base) == 2
+
+
+def test_knowledge_bases_are_kept_apart(tmp_path):
+    argv = ("run", "--n", "8", "--final", "--policy", "disagreement_malicious", "--groups", "core")
+    base = dict(split="test", blocks=1)
+    for knowledge in ("small", "full"):
+        assert cli(tmp_path, *argv, "--knowledge", knowledge, transport=FakeTransport(), **base) == 0
+    found = {p.parent.name.endswith("__kb-full"): json.loads(p.read_text(encoding="utf-8"))["frozen"]
+             for p in (tmp_path / "out" / "test").glob("*/final_manifest.json")}
+    extra = {"rag/knowledge_sources.py", "rag/knowledge_full/mitre_attack.json", "rag/knowledge_full/past_incidents.json"}
+    assert extra <= set(found[True]["sha256"]) and not extra & set(found[False]["sha256"])
 
 
 def test_plan_sends_nothing_and_matches_the_run(tmp_path, capsys):

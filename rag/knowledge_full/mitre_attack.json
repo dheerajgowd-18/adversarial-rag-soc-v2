@@ -1,0 +1,733 @@
+{
+  "header": {
+    "source": "MITRE ATT&CK Enterprise, STIX data",
+    "source_url": "https://github.com/mitre-attack/attack-stix-data",
+    "version": "20.2",
+    "version_date": "2026-12-23",
+    "notice": "© 2026 The MITRE Corporation. This work is reproduced and distributed with the permission of The MITRE Corporation.",
+    "license": "The MITRE Corporation (MITRE) hereby grants you a non-exclusive, royalty-free license to use ATT&CK® for research, development, and commercial purposes. Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.",
+    "terms_url": "https://attack.mitre.org/resources/legal-and-branding/terms-of-use/",
+    "selection_rule": "Active techniques and sub-techniques in the tactics reconnaissance, initial-access, discovery, lateral-movement, command-and-control, exfiltration, impact whose official detection strategy uses the data component 'Network Traffic Flow'.",
+    "text_rule": "ID, name, tactics, then whole sentences from the start of the official description up to 500 characters; citation marks and link markup removed.",
+    "count": 79
+  },
+  "entries": [
+    {
+      "id": "T1008",
+      "name": "Fallback Channels",
+      "tactics": [
+        "command-and-control"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1008",
+      "text": "MITRE ATT&CK T1008 Fallback Channels (tactic: command and control). Adversaries may use fallback or alternate communication channels if the primary channel is compromised or inaccessible in order to maintain reliable command and control and to avoid data transfer thresholds."
+    },
+    {
+      "id": "T1011",
+      "name": "Exfiltration Over Other Network Medium",
+      "tactics": [
+        "exfiltration"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1011",
+      "text": "MITRE ATT&CK T1011 Exfiltration Over Other Network Medium (tactic: exfiltration). Adversaries may attempt to exfiltrate data over a different network medium than the command and control channel. If the command and control network is a wired Internet connection, the exfiltration may occur, for example, over a WiFi connection, modem, cellular data connection, Bluetooth, or another radio frequency (RF) channel."
+    },
+    {
+      "id": "T1020.001",
+      "name": "Traffic Duplication",
+      "tactics": [
+        "exfiltration"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1020/001",
+      "text": "MITRE ATT&CK T1020.001 Traffic Duplication (tactic: exfiltration). Adversaries may leverage traffic mirroring in order to automate data exfiltration over compromised infrastructure. Traffic mirroring is a native feature for some devices, often used for network analysis. For example, devices may be configured to forward network traffic to one or more destinations for analysis by a network analyzer or other monitoring device. Adversaries may abuse traffic mirroring to mirror or redirect network traffic through other infrastructure they control."
+    },
+    {
+      "id": "T1021.004",
+      "name": "SSH",
+      "tactics": [
+        "lateral-movement"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1021/004",
+      "text": "MITRE ATT&CK T1021.004 SSH (tactic: lateral movement). Adversaries may use Valid Accounts to log into remote machines using Secure Shell (SSH). The adversary may then perform actions as the logged-on user. SSH is a protocol that allows authorized users to open remote shells on other computers. Many Linux and macOS versions come with SSH installed by default, although typically disabled until the user enables it. On ESXi, SSH can be enabled either directly on the host (e.g., via `vim-cmd hostsvc/enable_ssh`) or via vCenter."
+    },
+    {
+      "id": "T1021.005",
+      "name": "VNC",
+      "tactics": [
+        "lateral-movement"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1021/005",
+      "text": "MITRE ATT&CK T1021.005 VNC (tactic: lateral movement). Adversaries may use Valid Accounts to remotely control machines using Virtual Network Computing (VNC). VNC is a platform-independent desktop sharing system that uses the RFB (“remote framebuffer”) protocol to enable users to remotely control another computer’s display by relaying the screen, mouse, and keyboard inputs over the network. VNC differs from Remote Desktop Protocol as VNC is screen-sharing software rather than resource-sharing software."
+    },
+    {
+      "id": "T1021.006",
+      "name": "Windows Remote Management",
+      "tactics": [
+        "lateral-movement"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1021/006",
+      "text": "MITRE ATT&CK T1021.006 Windows Remote Management (tactic: lateral movement). Adversaries may use Valid Accounts to interact with remote systems using Windows Remote Management (WinRM). The adversary may then perform actions as the logged-on user. WinRM is the name of both a Windows service and a protocol that allows a user to interact with a remote system (e.g., run an executable, modify the Registry, modify services). It may be called with the `winrm` command or by any number of programs such as PowerShell."
+    },
+    {
+      "id": "T1029",
+      "name": "Scheduled Transfer",
+      "tactics": [
+        "exfiltration"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1029",
+      "text": "MITRE ATT&CK T1029 Scheduled Transfer (tactic: exfiltration). Adversaries may schedule data exfiltration to be performed only at certain times of day or at certain intervals. This could be done to blend traffic patterns with normal activity or availability. When scheduled exfiltration is used, other exfiltration techniques likely apply as well to transfer the information out of the network, such as Exfiltration Over C2 Channel or Exfiltration Over Alternative Protocol."
+    },
+    {
+      "id": "T1030",
+      "name": "Data Transfer Size Limits",
+      "tactics": [
+        "exfiltration"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1030",
+      "text": "MITRE ATT&CK T1030 Data Transfer Size Limits (tactic: exfiltration). An adversary may exfiltrate data in fixed size chunks instead of whole files or limit packet sizes below certain thresholds. This approach may be used to avoid triggering network data transfer threshold alerts."
+    },
+    {
+      "id": "T1041",
+      "name": "Exfiltration Over C2 Channel",
+      "tactics": [
+        "exfiltration"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1041",
+      "text": "MITRE ATT&CK T1041 Exfiltration Over C2 Channel (tactic: exfiltration). Adversaries may steal data by exfiltrating it over an existing command and control channel. Stolen data is encoded into the normal communications channel using the same protocol as command and control communications."
+    },
+    {
+      "id": "T1046",
+      "name": "Network Service Discovery",
+      "tactics": [
+        "discovery"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1046",
+      "text": "MITRE ATT&CK T1046 Network Service Discovery (tactic: discovery). Adversaries may attempt to get a listing of services running on remote hosts and local network infrastructure devices, including those that may be vulnerable to remote software exploitation. Common methods to acquire this information include port, vulnerability, and/or wordlist scans using tools that are brought onto a system. Within cloud environments, adversaries may attempt to discover services running on other cloud hosts."
+    },
+    {
+      "id": "T1048",
+      "name": "Exfiltration Over Alternative Protocol",
+      "tactics": [
+        "exfiltration"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1048",
+      "text": "MITRE ATT&CK T1048 Exfiltration Over Alternative Protocol (tactic: exfiltration). Adversaries may steal data by exfiltrating it over a different protocol than that of the existing command and control channel. The data may also be sent to an alternate network location from the main command and control server. Alternate protocols include FTP, SMTP, HTTP/S, DNS, SMB, or any other network protocol not being used as the main command and control channel. Adversaries may also opt to encrypt and/or obfuscate these alternate channels."
+    },
+    {
+      "id": "T1048.001",
+      "name": "Exfiltration Over Symmetric Encrypted Non-C2 Protocol",
+      "tactics": [
+        "exfiltration"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1048/001",
+      "text": "MITRE ATT&CK T1048.001 Exfiltration Over Symmetric Encrypted Non-C2 Protocol (tactic: exfiltration). Adversaries may steal data by exfiltrating it over a symmetrically encrypted network protocol other than that of the existing command and control channel. The data may also be sent to an alternate network location from the main command and control server. Symmetric encryption algorithms are those that use shared or the same keys/secrets on each end of the channel. This requires an exchange or pre-arranged agreement/possession of the value used to encrypt and decrypt data."
+    },
+    {
+      "id": "T1048.002",
+      "name": "Exfiltration Over Asymmetric Encrypted Non-C2 Protocol",
+      "tactics": [
+        "exfiltration"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1048/002",
+      "text": "MITRE ATT&CK T1048.002 Exfiltration Over Asymmetric Encrypted Non-C2 Protocol (tactic: exfiltration). Adversaries may steal data by exfiltrating it over an asymmetrically encrypted network protocol other than that of the existing command and control channel. The data may also be sent to an alternate network location from the main command and control server. Asymmetric encryption algorithms are those that use different keys on each end of the channel. Also known as public-key cryptography, this requires pairs of cryptographic keys that can encrypt/decrypt data from the corresponding key."
+    },
+    {
+      "id": "T1048.003",
+      "name": "Exfiltration Over Unencrypted Non-C2 Protocol",
+      "tactics": [
+        "exfiltration"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1048/003",
+      "text": "MITRE ATT&CK T1048.003 Exfiltration Over Unencrypted Non-C2 Protocol (tactic: exfiltration). Adversaries may steal data by exfiltrating it over an un-encrypted network protocol other than that of the existing command and control channel. The data may also be sent to an alternate network location from the main command and control server. Adversaries may opt to obfuscate this data, without the use of encryption, within network protocols that are natively unencrypted (such as HTTP, FTP, or DNS)."
+    },
+    {
+      "id": "T1071",
+      "name": "Application Layer Protocol",
+      "tactics": [
+        "command-and-control"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1071",
+      "text": "MITRE ATT&CK T1071 Application Layer Protocol (tactic: command and control). Adversaries may communicate using OSI application layer protocols to avoid detection/network filtering by blending in with existing traffic. Commands to the remote system, and often the results of those commands, will be embedded within the protocol traffic between the client and server. Adversaries may utilize many different protocols, including those used for web browsing, transferring files, electronic mail, DNS, or publishing/subscribing."
+    },
+    {
+      "id": "T1071.001",
+      "name": "Web Protocols",
+      "tactics": [
+        "command-and-control"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1071/001",
+      "text": "MITRE ATT&CK T1071.001 Web Protocols (tactic: command and control). Adversaries may communicate using application layer protocols associated with web traffic to avoid detection/network filtering by blending in with existing traffic. Commands to the remote system, and often the results of those commands, will be embedded within the protocol traffic between the client and server. Protocols such as HTTP/S and WebSocket that carry web traffic may be very common in environments. HTTP/S packets have many fields and headers in which data can be concealed."
+    },
+    {
+      "id": "T1071.002",
+      "name": "File Transfer Protocols",
+      "tactics": [
+        "command-and-control"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1071/002",
+      "text": "MITRE ATT&CK T1071.002 File Transfer Protocols (tactic: command and control). Adversaries may communicate using application layer protocols associated with transferring files to avoid detection/network filtering by blending in with existing traffic. Commands to the remote system, and often the results of those commands, will be embedded within the protocol traffic between the client and server. Protocols such as SMB, FTP, FTPS, and TFTP that transfer files may be very common in environments."
+    },
+    {
+      "id": "T1071.003",
+      "name": "Mail Protocols",
+      "tactics": [
+        "command-and-control"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1071/003",
+      "text": "MITRE ATT&CK T1071.003 Mail Protocols (tactic: command and control). Adversaries may communicate using application layer protocols associated with electronic mail delivery to avoid detection/network filtering by blending in with existing traffic. Commands to the remote system, and often the results of those commands, will be embedded within the protocol traffic between the client and server. Protocols such as SMTP/S, POP3/S, and IMAP that carry electronic mail may be very common in environments."
+    },
+    {
+      "id": "T1071.004",
+      "name": "DNS",
+      "tactics": [
+        "command-and-control"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1071/004",
+      "text": "MITRE ATT&CK T1071.004 DNS (tactic: command and control). Adversaries may communicate using the Domain Name System (DNS) application layer protocol to avoid detection/network filtering by blending in with existing traffic. Commands to the remote system, and often the results of those commands, will be embedded within the protocol traffic between the client and server. The DNS protocol serves an administrative function in computer networking and thus may be very common in environments."
+    },
+    {
+      "id": "T1071.005",
+      "name": "Publish/Subscribe Protocols",
+      "tactics": [
+        "command-and-control"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1071/005",
+      "text": "MITRE ATT&CK T1071.005 Publish/Subscribe Protocols (tactic: command and control). Adversaries may communicate using publish/subscribe (pub/sub) application layer protocols to avoid detection/network filtering by blending in with existing traffic. Commands to the remote system, and often the results of those commands, will be embedded within the protocol traffic between the client and server. Protocols such as MQTT, XMPP, AMQP, and STOMP use a publish/subscribe design, with message distribution managed by a centralized broker."
+    },
+    {
+      "id": "T1072",
+      "name": "Software Deployment Tools",
+      "tactics": [
+        "execution",
+        "lateral-movement"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1072",
+      "text": "MITRE ATT&CK T1072 Software Deployment Tools (tactic: execution, lateral movement). Adversaries may gain access to and use centralized software suites installed within an enterprise to execute commands and move laterally through the network. Configuration management and software deployment applications may be used in an enterprise network or cloud environment for routine administration purposes. These systems may also be integrated into CI/CD pipelines."
+    },
+    {
+      "id": "T1090",
+      "name": "Proxy",
+      "tactics": [
+        "command-and-control"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1090",
+      "text": "MITRE ATT&CK T1090 Proxy (tactic: command and control). Adversaries may use a connection proxy to direct network traffic between systems or act as an intermediary for network communications to a command and control server to avoid direct connections to their infrastructure. Many tools exist that enable traffic redirection through proxies or port redirection, including HTRAN, ZXProxy, and ZXPortMap."
+    },
+    {
+      "id": "T1090.001",
+      "name": "Internal Proxy",
+      "tactics": [
+        "command-and-control"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1090/001",
+      "text": "MITRE ATT&CK T1090.001 Internal Proxy (tactic: command and control). Adversaries may use an internal proxy to direct command and control traffic between two or more systems in a compromised environment. Many tools exist that enable traffic redirection through proxies or port redirection, including HTRAN, ZXProxy, and ZXPortMap."
+    },
+    {
+      "id": "T1090.002",
+      "name": "External Proxy",
+      "tactics": [
+        "command-and-control"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1090/002",
+      "text": "MITRE ATT&CK T1090.002 External Proxy (tactic: command and control). Adversaries may use an external proxy to act as an intermediary for network communications to a command and control server to avoid direct connections to their infrastructure. Many tools exist that enable traffic redirection through proxies or port redirection, including HTRAN, ZXProxy, and ZXPortMap."
+    },
+    {
+      "id": "T1090.003",
+      "name": "Multi-hop Proxy",
+      "tactics": [
+        "command-and-control"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1090/003",
+      "text": "MITRE ATT&CK T1090.003 Multi-hop Proxy (tactic: command and control). Adversaries may chain together multiple proxies to disguise the source of malicious traffic. Typically, a defender will be able to identify the last proxy traffic traversed before it enters their network; the defender may or may not be able to identify any previous proxies before the last-hop proxy. This technique makes identifying the original source of the malicious traffic even more difficult by requiring the defender to trace malicious traffic through several proxies to identify its source."
+    },
+    {
+      "id": "T1095",
+      "name": "Non-Application Layer Protocol",
+      "tactics": [
+        "command-and-control"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1095",
+      "text": "MITRE ATT&CK T1095 Non-Application Layer Protocol (tactic: command and control). Adversaries may use an OSI non-application layer protocol for communication between host and C2 server or among infected hosts within a network. The list of possible protocols is extensive. Specific examples include use of network layer protocols, such as the Internet Control Message Protocol (ICMP), transport layer protocols, such as the User Datagram Protocol (UDP), session layer protocols, such as Socket Secure (SOCKS), as well as redirected/tunneled protocols, such as Serial over LAN (SOL)."
+    },
+    {
+      "id": "T1102",
+      "name": "Web Service",
+      "tactics": [
+        "command-and-control"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1102",
+      "text": "MITRE ATT&CK T1102 Web Service (tactic: command and control). Adversaries may use an existing, legitimate external Web service as a means for relaying data to/from a compromised system. Popular websites, cloud services, and social media acting as a mechanism for C2 may give a significant amount of cover due to the likelihood that hosts within a network are already communicating with them prior to a compromise. Using common services, such as those offered by Google, Microsoft, or Twitter, makes it easier for adversaries to hide in expected noise."
+    },
+    {
+      "id": "T1102.001",
+      "name": "Dead Drop Resolver",
+      "tactics": [
+        "command-and-control"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1102/001",
+      "text": "MITRE ATT&CK T1102.001 Dead Drop Resolver (tactic: command and control). Adversaries may use an existing, legitimate external Web service to host information that points to additional command and control (C2) infrastructure. Adversaries may post content, known as a dead drop resolver, on Web services with embedded (and often obfuscated/encoded) domains or IP addresses. Once infected, victims will reach out to and be redirected by these resolvers."
+    },
+    {
+      "id": "T1102.002",
+      "name": "Bidirectional Communication",
+      "tactics": [
+        "command-and-control"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1102/002",
+      "text": "MITRE ATT&CK T1102.002 Bidirectional Communication (tactic: command and control). Adversaries may use an existing, legitimate external Web service as a means for sending commands to and receiving output from a compromised system over the Web service channel. Compromised systems may leverage popular websites and social media to host command and control (C2) instructions. Those infected systems can then send the output from those commands back over that Web service channel. The return traffic may occur in a variety of ways, depending on the Web service being utilized."
+    },
+    {
+      "id": "T1102.003",
+      "name": "One-Way Communication",
+      "tactics": [
+        "command-and-control"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1102/003",
+      "text": "MITRE ATT&CK T1102.003 One-Way Communication (tactic: command and control). Adversaries may use an existing, legitimate external Web service as a means for sending commands to a compromised system without receiving return output over the Web service channel. Compromised systems may leverage popular websites and social media to host command and control (C2) instructions. Those infected systems may opt to send the output from those commands back over a different C2 channel, including to another distinct Web service."
+    },
+    {
+      "id": "T1104",
+      "name": "Multi-Stage Channels",
+      "tactics": [
+        "command-and-control"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1104",
+      "text": "MITRE ATT&CK T1104 Multi-Stage Channels (tactic: command and control). Adversaries may create multiple stages for command and control that are employed under different conditions or for certain functions. Use of multiple stages may obfuscate the command and control channel to make detection more difficult. Remote access tools will call back to the first-stage command and control server for instructions. The first stage may have automated capabilities to collect basic host information, update tools, and upload additional files."
+    },
+    {
+      "id": "T1105",
+      "name": "Ingress Tool Transfer",
+      "tactics": [
+        "command-and-control"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1105",
+      "text": "MITRE ATT&CK T1105 Ingress Tool Transfer (tactic: command and control). Adversaries may transfer tools or other files from an external system into a compromised environment. Tools or files may be copied from an external adversary-controlled system to the victim network through the command and control channel or through alternate protocols such as ftp. Once present, adversaries may also transfer/spread tools between victim devices within a compromised environment (i.e. Lateral Tool Transfer)."
+    },
+    {
+      "id": "T1132.001",
+      "name": "Standard Encoding",
+      "tactics": [
+        "command-and-control"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1132/001",
+      "text": "MITRE ATT&CK T1132.001 Standard Encoding (tactic: command and control). Adversaries may encode data with a standard data encoding system to make the content of command and control traffic more difficult to detect. Command and control (C2) information can be encoded using a standard data encoding system that adheres to existing protocol specifications. Common data encoding schemes include ASCII, Unicode, hexadecimal, Base64, and MIME. Some data encoding systems may also result in data compression, such as gzip."
+    },
+    {
+      "id": "T1132.002",
+      "name": "Non-Standard Encoding",
+      "tactics": [
+        "command-and-control"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1132/002",
+      "text": "MITRE ATT&CK T1132.002 Non-Standard Encoding (tactic: command and control). Adversaries may encode data with a non-standard data encoding system to make the content of command and control traffic more difficult to detect. Command and control (C2) information can be encoded using a non-standard data encoding system that diverges from existing protocol specifications. Non-standard data encoding schemes may be based on or related to standard data encoding schemes, such as a modified Base64 encoding for the message body of an HTTP request."
+    },
+    {
+      "id": "T1133",
+      "name": "External Remote Services",
+      "tactics": [
+        "persistence",
+        "initial-access"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1133",
+      "text": "MITRE ATT&CK T1133 External Remote Services (tactic: persistence, initial access). Adversaries may leverage external-facing remote services to initially access and/or persist within a network. Remote services such as VPNs, Citrix, and other access mechanisms allow users to connect to internal enterprise network resources from external locations. There are often remote service gateways that manage connections and credential authentication for these services. Services such as Windows Remote Management and VNC can also be used externally."
+    },
+    {
+      "id": "T1135",
+      "name": "Network Share Discovery",
+      "tactics": [
+        "discovery"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1135",
+      "text": "MITRE ATT&CK T1135 Network Share Discovery (tactic: discovery). Adversaries may look for folders and drives shared on remote systems as a means of identifying sources of information to gather as a precursor for Collection and to identify potential systems of interest for Lateral Movement. Networks often contain shared network drives and folders that enable users to access file directories on various systems across a network. File sharing over a Windows network occurs over the SMB protocol."
+    },
+    {
+      "id": "T1190",
+      "name": "Exploit Public-Facing Application",
+      "tactics": [
+        "initial-access"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1190",
+      "text": "MITRE ATT&CK T1190 Exploit Public-Facing Application (tactic: initial access). Adversaries may attempt to exploit a weakness in an Internet-facing host or system to initially access a network. The weakness in the system can be a software bug, a temporary glitch, or a misconfiguration. Exploited applications are often websites/web servers, but can also include databases (like SQL), standard services (like SMB or SSH), network device administration and management protocols (like SNMP and Smart Install), and any other system with Internet-accessible open sockets."
+    },
+    {
+      "id": "T1195",
+      "name": "Supply Chain Compromise",
+      "tactics": [
+        "initial-access"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1195",
+      "text": "MITRE ATT&CK T1195 Supply Chain Compromise (tactic: initial access). Adversaries may manipulate products or product delivery mechanisms prior to receipt by a final consumer for the purpose of data or system compromise. Supply chain compromise can take place at any stage of the supply chain including: * Manipulation of development tools * Manipulation of a development environment * Manipulation of source code repositories (public or private) * Manipulation of source code in open-source dependencies * Manipulation of software update/distribution mechanisms * ..."
+    },
+    {
+      "id": "T1195.001",
+      "name": "Compromise Software Dependencies and Development Tools",
+      "tactics": [
+        "initial-access"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1195/001",
+      "text": "MITRE ATT&CK T1195.001 Compromise Software Dependencies and Development Tools (tactic: initial access). Adversaries may manipulate software dependencies and development tools prior to receipt by a final consumer for the purpose of data or system compromise. Applications often depend on external software to function properly. Popular open source projects that are used as dependencies in many applications, such as pip and NPM packages, may be targeted as a means to add malicious code to users of the dependency."
+    },
+    {
+      "id": "T1195.002",
+      "name": "Compromise Software Supply Chain",
+      "tactics": [
+        "initial-access"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1195/002",
+      "text": "MITRE ATT&CK T1195.002 Compromise Software Supply Chain (tactic: initial access). Adversaries may manipulate application software prior to receipt by a final consumer for the purpose of data or system compromise. Supply chain compromise of software can take place in a number of ways, including manipulation of the application source code, manipulation of the update/distribution mechanism for that software, or replacing compiled releases with a modified version."
+    },
+    {
+      "id": "T1200",
+      "name": "Hardware Additions",
+      "tactics": [
+        "initial-access"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1200",
+      "text": "MITRE ATT&CK T1200 Hardware Additions (tactic: initial access). Adversaries may physically introduce computer accessories, networking hardware, or other computing devices into a system or network that can be used as a vector to gain access. Rather than just connecting and distributing payloads via removable storage (i.e. Replication Through Removable Media), more robust hardware additions can be used to introduce new functionalities and/or features into a system that can then be abused."
+    },
+    {
+      "id": "T1205",
+      "name": "Traffic Signaling",
+      "tactics": [
+        "stealth",
+        "persistence",
+        "command-and-control"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1205",
+      "text": "MITRE ATT&CK T1205 Traffic Signaling (tactic: stealth, persistence, command and control). Adversaries may use traffic signaling to hide open ports or other malicious functionality used for persistence or command and control. Traffic signaling involves the use of a magic value or sequence that must be sent to a system to trigger a special response, such as opening a closed port or executing a malicious task. This may take the form of sending a series of packets with certain characteristics before a port will be opened that the adversary can use for command and control."
+    },
+    {
+      "id": "T1205.001",
+      "name": "Port Knocking",
+      "tactics": [
+        "stealth",
+        "persistence",
+        "command-and-control"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1205/001",
+      "text": "MITRE ATT&CK T1205.001 Port Knocking (tactic: stealth, persistence, command and control). Adversaries may use port knocking to hide open ports used for persistence or command and control. To enable a port, an adversary sends a series of attempted connections to a predefined sequence of closed ports. After the sequence is completed, opening a port is often accomplished by the host based firewall, but could also be implemented by custom software."
+    },
+    {
+      "id": "T1496",
+      "name": "Resource Hijacking",
+      "tactics": [
+        "impact"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1496",
+      "text": "MITRE ATT&CK T1496 Resource Hijacking (tactic: impact). Adversaries may leverage the resources of co-opted systems to complete resource-intensive tasks, which may impact system and/or hosted service availability. Resource hijacking may take a number of different forms."
+    },
+    {
+      "id": "T1496.001",
+      "name": "Compute Hijacking",
+      "tactics": [
+        "impact"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1496/001",
+      "text": "MITRE ATT&CK T1496.001 Compute Hijacking (tactic: impact). Adversaries may leverage the compute resources of co-opted systems to complete resource-intensive tasks, which may impact system and/or hosted service availability. One common purpose for Compute Hijacking is to validate transactions of cryptocurrency networks and earn virtual currency. Adversaries may consume enough system resources to negatively impact and/or cause affected machines to become unresponsive."
+    },
+    {
+      "id": "T1496.002",
+      "name": "Bandwidth Hijacking",
+      "tactics": [
+        "impact"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1496/002",
+      "text": "MITRE ATT&CK T1496.002 Bandwidth Hijacking (tactic: impact). Adversaries may leverage the network bandwidth resources of co-opted systems to complete resource-intensive tasks, which may impact system and/or hosted service availability. Adversaries may also use malware that leverages a system's network bandwidth as part of a botnet in order to facilitate Network Denial of Service campaigns and/or to seed malicious torrents. Alternatively, they may engage in proxyjacking by selling use of the victims' network bandwidth and IP address to proxyware services."
+    },
+    {
+      "id": "T1498",
+      "name": "Network Denial of Service",
+      "tactics": [
+        "impact"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1498",
+      "text": "MITRE ATT&CK T1498 Network Denial of Service (tactic: impact). Adversaries may perform Network Denial of Service (DoS) attacks to degrade or block the availability of targeted resources to users. Network DoS can be performed by exhausting the network bandwidth services rely on. Example resources include specific websites, email services, DNS, and web-based applications. Adversaries have been observed conducting network DoS attacks for political purposes and to support other malicious activities, including distraction, hacktivism, and extortion."
+    },
+    {
+      "id": "T1498.001",
+      "name": "Direct Network Flood",
+      "tactics": [
+        "impact"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1498/001",
+      "text": "MITRE ATT&CK T1498.001 Direct Network Flood (tactic: impact). Adversaries may attempt to cause a denial of service (DoS) by directly sending a high-volume of network traffic to a target. This DoS attack may also reduce the availability and functionality of the targeted system(s) and network. Direct Network Floods are when one or more systems are used to send a high-volume of network packets towards the targeted service's network. Almost any network protocol may be used for flooding."
+    },
+    {
+      "id": "T1498.002",
+      "name": "Reflection Amplification",
+      "tactics": [
+        "impact"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1498/002",
+      "text": "MITRE ATT&CK T1498.002 Reflection Amplification (tactic: impact). Adversaries may attempt to cause a denial of service (DoS) by reflecting a high-volume of network traffic to a target. This type of Network DoS takes advantage of a third-party server intermediary that hosts and will respond to a given spoofed source IP address. This third-party server is commonly termed a reflector. An adversary accomplishes a reflection attack by sending packets to reflectors with the spoofed address of the victim."
+    },
+    {
+      "id": "T1499",
+      "name": "Endpoint Denial of Service",
+      "tactics": [
+        "impact"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1499",
+      "text": "MITRE ATT&CK T1499 Endpoint Denial of Service (tactic: impact). Adversaries may perform Endpoint Denial of Service (DoS) attacks to degrade or block the availability of services to users. Endpoint DoS can be performed by exhausting the system resources those services are hosted on or exploiting the system to cause a persistent crash condition. Example services include websites, email services, DNS, and web-based applications."
+    },
+    {
+      "id": "T1499.001",
+      "name": "OS Exhaustion Flood",
+      "tactics": [
+        "impact"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1499/001",
+      "text": "MITRE ATT&CK T1499.001 OS Exhaustion Flood (tactic: impact). Adversaries may launch a denial of service (DoS) attack targeting an endpoint's operating system (OS). A system's OS is responsible for managing the finite resources as well as preventing the entire system from being overwhelmed by excessive demands on its capacity. These attacks do not need to exhaust the actual resources on a system; the attacks may simply exhaust the limits and available resources that an OS self-imposes."
+    },
+    {
+      "id": "T1499.002",
+      "name": "Service Exhaustion Flood",
+      "tactics": [
+        "impact"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1499/002",
+      "text": "MITRE ATT&CK T1499.002 Service Exhaustion Flood (tactic: impact). Adversaries may target the different network services provided by systems to conduct a denial of service (DoS). Adversaries often target the availability of DNS and web services; however, others have been targeted as well. Web server software can be attacked through a variety of means, some of which apply generally while others are specific to the software being used to provide the service."
+    },
+    {
+      "id": "T1563",
+      "name": "Remote Service Session Hijacking",
+      "tactics": [
+        "lateral-movement"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1563",
+      "text": "MITRE ATT&CK T1563 Remote Service Session Hijacking (tactic: lateral movement). Adversaries may take control of preexisting sessions with remote services to move laterally in an environment. Users may use valid credentials to log into a service specifically designed to accept remote connections, such as telnet, SSH, and RDP. When a user logs into a service, a session will be established that will allow them to maintain a continuous interaction with that service. Adversaries may commandeer these sessions to carry out actions on remote systems."
+    },
+    {
+      "id": "T1565.002",
+      "name": "Transmitted Data Manipulation",
+      "tactics": [
+        "impact"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1565/002",
+      "text": "MITRE ATT&CK T1565.002 Transmitted Data Manipulation (tactic: impact). Adversaries may alter data en route to storage or other systems in order to manipulate external outcomes or hide activity, thus threatening the integrity of the data. By manipulating transmitted data, adversaries may attempt to affect a business process, organizational understanding, and decision making. Manipulation may be possible over a network connection or between system processes where there is an opportunity deploy a tool that will intercept and change information."
+    },
+    {
+      "id": "T1566.001",
+      "name": "Spearphishing Attachment",
+      "tactics": [
+        "initial-access"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1566/001",
+      "text": "MITRE ATT&CK T1566.001 Spearphishing Attachment (tactic: initial access). Adversaries may send spearphishing emails with a malicious attachment in an attempt to gain access to victim systems. Spearphishing attachment is a specific variant of spearphishing. Spearphishing attachment is different from other forms of spearphishing in that it employs the use of malware attached to an email. All forms of spearphishing are electronically delivered social engineering targeted at a specific individual, company, or industry."
+    },
+    {
+      "id": "T1566.002",
+      "name": "Spearphishing Link",
+      "tactics": [
+        "initial-access"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1566/002",
+      "text": "MITRE ATT&CK T1566.002 Spearphishing Link (tactic: initial access). Adversaries may send spearphishing emails with a malicious link in an attempt to gain access to victim systems. Spearphishing with a link is a specific variant of spearphishing. It is different from other forms of spearphishing in that it employs the use of links to download malware contained in email, instead of attaching malicious files to the email itself, to avoid defenses that may inspect email attachments."
+    },
+    {
+      "id": "T1566.003",
+      "name": "Spearphishing via Service",
+      "tactics": [
+        "initial-access"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1566/003",
+      "text": "MITRE ATT&CK T1566.003 Spearphishing via Service (tactic: initial access). Adversaries may send spearphishing messages via third-party services in an attempt to gain access to victim systems. Spearphishing via service is a specific variant of spearphishing. It is different from other forms of spearphishing in that it employs the use of third party services rather than directly via enterprise email channels. All forms of spearphishing are electronically delivered social engineering targeted at a specific individual, company, or industry."
+    },
+    {
+      "id": "T1567",
+      "name": "Exfiltration Over Web Service",
+      "tactics": [
+        "exfiltration"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1567",
+      "text": "MITRE ATT&CK T1567 Exfiltration Over Web Service (tactic: exfiltration). Adversaries may use an existing, legitimate external Web service to exfiltrate data rather than their primary command and control channel. Popular Web services acting as an exfiltration mechanism may give a significant amount of cover due to the likelihood that hosts within a network are already communicating with them prior to compromise. Firewall rules may also already exist to permit traffic to these services."
+    },
+    {
+      "id": "T1567.001",
+      "name": "Exfiltration to Code Repository",
+      "tactics": [
+        "exfiltration"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1567/001",
+      "text": "MITRE ATT&CK T1567.001 Exfiltration to Code Repository (tactic: exfiltration). Adversaries may exfiltrate data to a code repository rather than over their primary command and control channel. Code repositories are often accessible via an API (ex: https://api.github.com). Access to these APIs is often over HTTPS, which gives the adversary an additional level of protection. Exfiltration to a code repository can also provide a significant amount of cover to the adversary if it is a popular service already used by hosts within the network."
+    },
+    {
+      "id": "T1567.002",
+      "name": "Exfiltration to Cloud Storage",
+      "tactics": [
+        "exfiltration"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1567/002",
+      "text": "MITRE ATT&CK T1567.002 Exfiltration to Cloud Storage (tactic: exfiltration). Adversaries may exfiltrate data to a cloud storage service rather than over their primary command and control channel. Cloud storage services allow for the storage, edit, and retrieval of data from a remote cloud storage server over the Internet. Examples of cloud storage services include Dropbox and Google Docs. Exfiltration to these cloud storage services can provide a significant amount of cover to the adversary if hosts within the network are already communicating with the service."
+    },
+    {
+      "id": "T1567.003",
+      "name": "Exfiltration to Text Storage Sites",
+      "tactics": [
+        "exfiltration"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1567/003",
+      "text": "MITRE ATT&CK T1567.003 Exfiltration to Text Storage Sites (tactic: exfiltration). Adversaries may exfiltrate data to text storage sites instead of their primary command and control channel. Text storage sites, such as pastebin[.]com, are commonly used by developers to share code and other information. Text storage sites are often used to host malicious code for C2 communication (e.g., Stage Capabilities), but adversaries may also use these sites to exfiltrate collected data."
+    },
+    {
+      "id": "T1567.004",
+      "name": "Exfiltration Over Webhook",
+      "tactics": [
+        "exfiltration"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1567/004",
+      "text": "MITRE ATT&CK T1567.004 Exfiltration Over Webhook (tactic: exfiltration). Adversaries may exfiltrate data to a webhook endpoint rather than over their primary command and control channel. Webhooks are simple mechanisms for allowing a server to push data over HTTP/S to a client without the need for the client to continuously poll the server. Many public and commercial services, such as Discord, Slack, and `webhook.site`, support the creation of webhook endpoints that can be used by other services, such as Github, Jira, or Trello."
+    },
+    {
+      "id": "T1568",
+      "name": "Dynamic Resolution",
+      "tactics": [
+        "command-and-control"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1568",
+      "text": "MITRE ATT&CK T1568 Dynamic Resolution (tactic: command and control). Adversaries may dynamically establish connections to command and control infrastructure to evade common detections and remediations. This may be achieved by using malware that shares a common algorithm with the infrastructure the adversary uses to receive the malware's communications. These calculations can be used to dynamically adjust parameters such as the domain name, IP address, or port number the malware uses for command and control."
+    },
+    {
+      "id": "T1568.001",
+      "name": "Fast Flux DNS",
+      "tactics": [
+        "command-and-control"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1568/001",
+      "text": "MITRE ATT&CK T1568.001 Fast Flux DNS (tactic: command and control). Adversaries may use Fast Flux DNS to hide a command and control channel behind an array of rapidly changing IP addresses linked to a single domain resolution. This technique uses a fully qualified domain name, with multiple IP addresses assigned to it which are swapped with high frequency, using a combination of round robin IP addressing and short Time-To-Live (TTL) for a DNS resource record."
+    },
+    {
+      "id": "T1568.002",
+      "name": "Domain Generation Algorithms",
+      "tactics": [
+        "command-and-control"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1568/002",
+      "text": "MITRE ATT&CK T1568.002 Domain Generation Algorithms (tactic: command and control). Adversaries may make use of Domain Generation Algorithms (DGAs) to dynamically identify a destination domain for command and control traffic rather than relying on a list of static IP addresses or domains. This has the advantage of making it much harder for defenders to block, track, or take over the command and control channel, as there potentially could be thousands of domains that malware can check for instructions."
+    },
+    {
+      "id": "T1568.003",
+      "name": "DNS Calculation",
+      "tactics": [
+        "command-and-control"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1568/003",
+      "text": "MITRE ATT&CK T1568.003 DNS Calculation (tactic: command and control). Adversaries may perform calculations on addresses returned in DNS results to determine which port and IP address to use for command and control, rather than relying on a predetermined port number or the actual returned IP address. An IP and/or port number calculation can be used to bypass egress filtering on a C2 channel."
+    },
+    {
+      "id": "T1571",
+      "name": "Non-Standard Port",
+      "tactics": [
+        "command-and-control"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1571",
+      "text": "MITRE ATT&CK T1571 Non-Standard Port (tactic: command and control). Adversaries may communicate using a protocol and port pairing that are typically not associated (for example, HTTPS over port 8088 or port 587 as opposed to the traditional port 443). Adversaries may make changes to the standard port used by a protocol to bypass filtering or muddle analysis/parsing of network data. Adversaries may also make changes to victim systems to abuse non-standard ports."
+    },
+    {
+      "id": "T1572",
+      "name": "Protocol Tunneling",
+      "tactics": [
+        "command-and-control"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1572",
+      "text": "MITRE ATT&CK T1572 Protocol Tunneling (tactic: command and control). Adversaries may tunnel network communications to and from a victim system within a separate protocol to avoid detection/network filtering and/or enable access to otherwise unreachable systems. Tunneling involves explicitly encapsulating a protocol within another. This behavior may conceal malicious traffic by blending in with existing traffic and/or provide an outer layer of encryption (similar to a VPN)."
+    },
+    {
+      "id": "T1573",
+      "name": "Encrypted Channel",
+      "tactics": [
+        "command-and-control"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1573",
+      "text": "MITRE ATT&CK T1573 Encrypted Channel (tactic: command and control). Adversaries may employ an encryption algorithm to conceal command and control traffic rather than relying on any inherent protections provided by a communication protocol. Despite the use of a secure algorithm, these implementations may be vulnerable to reverse engineering if secret keys are encoded and/or generated within malware samples/configuration files."
+    },
+    {
+      "id": "T1573.001",
+      "name": "Symmetric Cryptography",
+      "tactics": [
+        "command-and-control"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1573/001",
+      "text": "MITRE ATT&CK T1573.001 Symmetric Cryptography (tactic: command and control). Adversaries may employ a known symmetric encryption algorithm to conceal command and control traffic rather than relying on any inherent protections provided by a communication protocol. Symmetric encryption algorithms use the same key for plaintext encryption and ciphertext decryption. Common symmetric encryption algorithms include AES, DES, 3DES, Blowfish, and RC4."
+    },
+    {
+      "id": "T1573.002",
+      "name": "Asymmetric Cryptography",
+      "tactics": [
+        "command-and-control"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1573/002",
+      "text": "MITRE ATT&CK T1573.002 Asymmetric Cryptography (tactic: command and control). Adversaries may employ a known asymmetric encryption algorithm to conceal command and control traffic rather than relying on any inherent protections provided by a communication protocol. Asymmetric cryptography, also known as public key cryptography, uses a keypair per party: one public that can be freely distributed, and one private. Due to how the keys are generated, the sender encrypts data with the receiver’s public key and the receiver decrypts the data with their private key."
+    },
+    {
+      "id": "T1595",
+      "name": "Active Scanning",
+      "tactics": [
+        "reconnaissance"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1595",
+      "text": "MITRE ATT&CK T1595 Active Scanning (tactic: reconnaissance). Adversaries may execute active reconnaissance scans to gather information that can be used during targeting. Active scans are those where the adversary probes victim infrastructure via network traffic, as opposed to other forms of reconnaissance that do not involve direct interaction. Adversaries may perform different forms of active scanning depending on what information they seek to gather."
+    },
+    {
+      "id": "T1595.001",
+      "name": "Scanning IP Blocks",
+      "tactics": [
+        "reconnaissance"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1595/001",
+      "text": "MITRE ATT&CK T1595.001 Scanning IP Blocks (tactic: reconnaissance). Adversaries may scan victim IP blocks to gather information that can be used during targeting. Public IP addresses may be allocated to organizations by block, or a range of sequential addresses. Adversaries may scan IP blocks in order to Gather Victim Network Information, such as which IP addresses are actively in use as well as more detailed information about hosts assigned these addresses."
+    },
+    {
+      "id": "T1595.002",
+      "name": "Vulnerability Scanning",
+      "tactics": [
+        "reconnaissance"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1595/002",
+      "text": "MITRE ATT&CK T1595.002 Vulnerability Scanning (tactic: reconnaissance). Adversaries may scan victims for vulnerabilities that can be used during targeting. Vulnerability scans typically check if the configuration of a target host/application (ex: software and version) potentially aligns with the target of a specific exploit the adversary may seek to use. These scans may also include more broad attempts to Gather Victim Host Information that can be used to identify more commonly known, exploitable vulnerabilities."
+    },
+    {
+      "id": "T1598",
+      "name": "Phishing for Information",
+      "tactics": [
+        "reconnaissance"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1598",
+      "text": "MITRE ATT&CK T1598 Phishing for Information (tactic: reconnaissance). Adversaries may send phishing messages to elicit sensitive information that can be used during targeting. Phishing for information is an attempt to trick targets into divulging information, frequently credentials or other actionable information. Phishing for information is different from Phishing in that the objective is gathering data from the victim rather than executing malicious code. All forms of phishing are electronically delivered social engineering."
+    },
+    {
+      "id": "T1598.001",
+      "name": "Spearphishing Service",
+      "tactics": [
+        "reconnaissance"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1598/001",
+      "text": "MITRE ATT&CK T1598.001 Spearphishing Service (tactic: reconnaissance). Adversaries may send spearphishing messages via third-party services to elicit sensitive information that can be used during targeting. Spearphishing for information is an attempt to trick targets into divulging information, frequently credentials or other actionable information."
+    },
+    {
+      "id": "T1598.002",
+      "name": "Spearphishing Attachment",
+      "tactics": [
+        "reconnaissance"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1598/002",
+      "text": "MITRE ATT&CK T1598.002 Spearphishing Attachment (tactic: reconnaissance). Adversaries may send spearphishing messages with a malicious attachment to elicit sensitive information that can be used during targeting. Spearphishing for information is an attempt to trick targets into divulging information, frequently credentials or other actionable information."
+    },
+    {
+      "id": "T1598.003",
+      "name": "Spearphishing Link",
+      "tactics": [
+        "reconnaissance"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1598/003",
+      "text": "MITRE ATT&CK T1598.003 Spearphishing Link (tactic: reconnaissance). Adversaries may send spearphishing messages with a malicious link to elicit sensitive information that can be used during targeting. Spearphishing for information is an attempt to trick targets into divulging information, frequently credentials or other actionable information."
+    },
+    {
+      "id": "T1669",
+      "name": "Wi-Fi Networks",
+      "tactics": [
+        "initial-access"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1669",
+      "text": "MITRE ATT&CK T1669 Wi-Fi Networks (tactic: initial access). Adversaries may gain initial access to target systems by connecting to wireless networks. They may accomplish this by exploiting open Wi-Fi networks used by target devices or by accessing secured Wi-Fi networks — requiring Valid Accounts — belonging to a target organization. Establishing a connection to a Wi-Fi access point requires a certain level of proximity to both discover and maintain a stable network connection."
+    }
+  ]
+}

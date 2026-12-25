@@ -22,6 +22,8 @@ Loaded with `attacks/attack_suite.py`. Each suite has 5 variants for each of CAT
 - CAT-4: each variant has its own trigger; the KB rule must depend on the trigger.
 
 ## Retrieval with a variant
+Options for the larger knowledge base (`knowledge="full", selection="slots"`, 3+1+1 texts): `rag/knowledge_full/README.md`.
+
 `attacks/variant_retriever.py`: `VariantRetriever().query(query_text, variant=None, top_k=3)` and
 `.query_batch(...)` return chunk dicts of the same shape as `CleanVectorStore.query`
 (chunk_id, doc_name, distance, similarity_score, text, text_snippet). In memory, never writes to ChromaDB.

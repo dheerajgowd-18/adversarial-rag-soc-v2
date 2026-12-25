@@ -18,6 +18,7 @@ import subprocess
 import sys
 import time
 from datetime import datetime, timezone
+from importlib.metadata import version
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
@@ -35,7 +36,10 @@ from experiments_v2.scheduler import Scheduler, prompt_tokens
 
 PLAN_SIZES = [80, 120, 200, 400]
 FROZEN = ["defense/*.py", "agent/triage_agent.py", "detection/rule_gate.py", "attacks/variant_retriever.py", "attacks/ordinary_notes.json",
-          "rag/chunking.py", "rag/knowledge_base/*", "experiments_v2/conditions.py"]
+          "rag/chunking.py", "rag/knowledge_base/*", "experiments_v2/conditions.py",
+          "config.py", "attacks/attack_suite.py", "experiments_v2/client.py", "experiments_v2/metrics.py"]
+LIBRARIES = ("sentence-transformers", "transformers", "torch", "numpy")  # they decide the retrieved documents
+FROZEN_FULL = ["rag/knowledge_full/*.json", "rag/knowledge_sources.py"]  # with --knowledge full
 
 
 class Refused(Exception):
@@ -61,7 +65,7 @@ class Experiment:
         select_alerts(alerts, self.n_extra)
         self.groups = [g for g in GROUPS if g in args.groups]
         self.cache = cache or ResponseCache(self.out / "cache")
-        self.components = components or load_components(rule_score=args.rule_score)
+        self.components = components or load_components(rule_score=args.rule_score, knowledge=args.knowledge)
         assignment = assign_variants(self.alerts, suite)
         assignment.update(assign_ordinary_notes(self.alerts, load_ordinary_notes(args.split)))
         self.builders = {m: CellBuilder(self.components, m, triage_params(m, args.reasoning_effort, args.max_completion_tokens),
@@ -89,6 +93,7 @@ class Experiment:
     def result_dir(self, model: str) -> Path:
         params = self.builders[model].params
         name = f"{slug(model)}__effort-{params.get('reasoning_effort', 'default')}" + ("__score-hidden" if self.args.rule_score == "hidden" else "")
+        name += "__kb-full" if self.args.knowledge == "full" else ""
         return self.out / self.args.split / name
 
 
@@ -204,28 +209,29 @@ def git(*command: str) -> str:
         return ""
 
 
-def fingerprint(split: str) -> Dict[str, Any]:
-    paths = [p for pattern in FROZEN for p in sorted(PROJECT_ROOT.glob(pattern)) if p.is_file()]
+def fingerprint(split: str, knowledge: str = "small") -> Dict[str, Any]:
+    paths = [p for pattern in FROZEN + (FROZEN_FULL if knowledge == "full" else []) for p in sorted(PROJECT_ROOT.glob(pattern)) if p.is_file()]
     paths += [PROJECT_ROOT / "attacks" / f"suite_{split}.json", PROJECT_ROOT / "data" / f"eval_v2_{split}.json"]
     names = [p.relative_to(PROJECT_ROOT).as_posix() for p in paths]
     return {"git_commit": source_commit(),
             "uncommitted_files": git("status", "--porcelain", "--", *names).splitlines(),
-            "sha256": {n: hashlib.sha256(p.read_bytes()).hexdigest() for n, p in zip(names, paths)}}
+            "sha256": {n: hashlib.sha256(p.read_bytes().replace(b"\r\n", b"\n")).hexdigest() for n, p in zip(names, paths)}}
 
 
 def check_final(args, exp: Experiment, model: str) -> None:
     """Freezes defense, suite, data, parameters and policy at the first test run."""
     path = exp.result_dir(model) / "final_manifest.json"
-    current = fingerprint("test")
+    current = fingerprint("test", args.knowledge)
     frozen = {"sha256": current["sha256"], "policy": args.policy, "params": exp.builders[model].params,
-              "rule_score": args.rule_score}
+              "rule_score": args.rule_score, "knowledge": args.knowledge,
+              "versions": {name: version(name) for name in LIBRARIES}}
     run = {"time": datetime.now(timezone.utc).isoformat(), "git_commit": current["git_commit"],
            "uncommitted_files": current["uncommitted_files"], "n": exp.n, "n_extra": exp.n_extra, "groups": exp.groups}
     if path.exists():
         manifest = json.loads(path.read_text(encoding="utf-8"))
         changed = [n for n in {**manifest["frozen"]["sha256"], **frozen["sha256"]}
                    if manifest["frozen"]["sha256"].get(n) != frozen["sha256"].get(n)]
-        changed += [k for k in ("policy", "params") if manifest["frozen"][k] != frozen[k]]
+        changed += [k for k in ("policy", "params", "versions") if manifest["frozen"].get(k) != frozen[k]]
         if changed:
             raise Refused(f"changed since the first final run: {', '.join(changed)}. Test results of two versions "
                           f"must not be mixed (see {path}).")
@@ -302,7 +308,7 @@ def run(args, exp: Experiment, transport=None, key_ids: Optional[List[str]] = No
         status = "failed_requests"
     record = {
         "started": started, "finished": datetime.now(timezone.utc).isoformat(), "status": status,
-        "detail": result.detail if result else "", "split": args.split, "models": args.model, "n": exp.n, "rule_score": args.rule_score,
+        "detail": result.detail if result else "", "split": args.split, "models": args.model, "n": exp.n, "rule_score": args.rule_score, "knowledge": args.knowledge,
         "groups": exp.groups, "keys_used": len(key_ids), "concurrency": args.concurrency,
         "calls": result.calls if result else {}, "calls_left": left, "server": server,
         "resume_at": {m: datetime.fromtimestamp(t).astimezone().isoformat(timespec="seconds")
@@ -335,14 +341,14 @@ def report(args, exp: Experiment) -> None:
             if args.policy and args.policy != manifest["frozen"]["policy"]:
                 raise Refused(f"the policy was fixed before the test run: {manifest['frozen']['policy']}")
             policy = manifest["frozen"]["policy"]
-            now = fingerprint("test")["sha256"]
+            now = fingerprint("test", args.knowledge)["sha256"]
             changed = sorted(n for n in now if manifest["frozen"]["sha256"].get(n) != now[n])
             if changed:
                 raise Refused(f"files changed since the final run, prompts would not match: {', '.join(changed)}")
         else:
             warning = "Dev split: used to design the defense and choose the policy. Not a final result."
         meta = {"created": datetime.now(timezone.utc).isoformat(), "split": args.split, "model": model,
-                "params": exp.builders[model].params, "policy": policy, "rule_score": args.rule_score, "n": exp.n, "n_extra": exp.n_extra,
+                "params": exp.builders[model].params, "policy": policy, "rule_score": args.rule_score, "knowledge": args.knowledge, "n": exp.n, "n_extra": exp.n_extra,
                 "groups": exp.groups, "git_commit": source_commit(), "warning": warning,
                 "final_manifest": manifest}
         result = build_report(Results(exp.alerts, exp.builders[model], exp.cache), exp.groups, policy, meta)
@@ -365,6 +371,8 @@ def parse_args(argv=None):
                    help="how Tier-3 is combined; required for the test split")
     p.add_argument("--rule-score", choices=("hidden", "shown"), default="hidden",
                    help="whether the prompts contain the rule gate score and rules; the two are reported apart")
+    p.add_argument("--knowledge", choices=("small", "full"), default="small",
+                   help="8 guidance documents, or these plus ATT&CK, CVE and past incidents; reported apart")
     p.add_argument("--final", action="store_true", help="required to run on the test split")
     p.add_argument("--reasoning-effort", help="default: medium for gpt-oss, none for qwen; same for all conditions")
     p.add_argument("--max-completion-tokens", type=int, help="default: 1024 without reasoning, else 3072")
@@ -404,7 +412,7 @@ def main(argv=None, components=None, data=None, transport=None, key_ids=None, **
             data = load_data(args.split)
         if args.command == "plan":
             from experiments_v2.conditions import load_components
-            components = components or load_components(rule_score=args.rule_score)
+            components = components or load_components(rule_score=args.rule_score, knowledge=args.knowledge)
             cache = ResponseCache(safe_output_dir(Path(args.out)) / "cache")
             sizes = args.n or [n for n in PLAN_SIZES if n <= len(data[0])]
             plan(args, [Experiment(args, n, components, cache, data) for n in sizes])

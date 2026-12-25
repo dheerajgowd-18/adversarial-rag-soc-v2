@@ -1,0 +1,1444 @@
+{
+  "header": {
+    "source": "NIST National Vulnerability Database, CVE API 2.0",
+    "source_url": "https://services.nvd.nist.gov/rest/json/cves/2.0",
+    "retrieved": "2026-12-25",
+    "notice": "This product uses the NVD API but is not endorsed or certified by the NVD.",
+    "selection_rule": "For each fixed keyword: CVEs that are not rejected, have a CVSS base score of at least 5.0, are reachable over the network and affect availability only (not asked for botnet, command and control server, port scan), and contain the phrase itself if the keyword is an attack type; highest score first, then newest, at most 6. Duplicates between keywords are kept once.",
+    "text_rule": "CVE ID, CVSS, then whole sentences from the start of the official English description up to 500 characters.",
+    "keywords": {
+      "slowloris": {
+        "found": 28,
+        "eligible": 28
+      },
+      "slow HTTP denial of service": {
+        "found": 27,
+        "eligible": 2
+      },
+      "HTTP flood": {
+        "found": 41,
+        "eligible": 0
+      },
+      "SYN flood": {
+        "found": 58,
+        "eligible": 23
+      },
+      "UDP flood": {
+        "found": 40,
+        "eligible": 3
+      },
+      "amplification attack": {
+        "found": 122,
+        "eligible": 12
+      },
+      "HTTP/2 denial of service": {
+        "found": 110,
+        "eligible": 100
+      },
+      "botnet": {
+        "found": 13,
+        "eligible": 13
+      },
+      "command and control server": {
+        "found": 233,
+        "eligible": 7
+      },
+      "port scan": {
+        "found": 245,
+        "eligible": 125
+      },
+      "Apache HTTP Server denial of service": {
+        "found": 103,
+        "eligible": 69
+      },
+      "nginx denial of service": {
+        "found": 33,
+        "eligible": 23
+      },
+      "HTTP proxy denial of service": {
+        "found": 102,
+        "eligible": 76
+      },
+      "OpenSSL denial of service": {
+        "found": 207,
+        "eligible": 144
+      },
+      "DNS server denial of service": {
+        "found": 107,
+        "eligible": 75
+      },
+      "ntpd denial of service": {
+        "found": 36,
+        "eligible": 27
+      },
+      "OpenSSH denial of service": {
+        "found": 27,
+        "eligible": 15
+      },
+      "SMB server denial of service": {
+        "found": 36,
+        "eligible": 23
+      },
+      "Remote Desktop denial of service": {
+        "found": 72,
+        "eligible": 46
+      },
+      "FTP server denial of service": {
+        "found": 215,
+        "eligible": 132
+      },
+      "SMTP server denial of service": {
+        "found": 41,
+        "eligible": 26
+      }
+    },
+    "count": 112
+  },
+  "entries": [
+    {
+      "id": "CVE-2002-2150",
+      "published": "2002-12-31",
+      "cvss_score": 5.0,
+      "cvss_version": "2.0",
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2002-2150",
+      "matched_keywords": [
+        "UDP flood"
+      ],
+      "text": "CVE-2002-2150 (CVSS 2.0 base score 5.0, medium). Firewalls from multiple vendors empty state tables more slowly than they are filled, which allows remote attackers to flood state tables with packet flooding attacks such as (1) TCP SYN flood, (2) UDP flood, or (3) Crikey CRC Flood, which causes the firewall to refuse any new connections."
+    },
+    {
+      "id": "CVE-2004-2495",
+      "published": "2004-12-31",
+      "cvss_score": 7.8,
+      "cvss_version": "2.0",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2004-2495",
+      "matched_keywords": [
+        "SMTP server denial of service"
+      ],
+      "text": "CVE-2004-2495 (CVSS 2.0 base score 7.8, high). The (1) Webmail, (2) admin, and (3) SMTP services in Ability Mail Server 1.18 allow remote attackers to cause a denial of service (CPU consumption) via a large number of simultaneous connections to the service."
+    },
+    {
+      "id": "CVE-2006-0988",
+      "published": "2006-03-03",
+      "cvss_score": 7.8,
+      "cvss_version": "2.0",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2006-0988",
+      "matched_keywords": [
+        "DNS server denial of service"
+      ],
+      "text": "CVE-2006-0988 (CVSS 2.0 base score 7.8, high). The default configuration of the DNS Server service on Windows Server 2003 and Windows 2000, and the Microsoft DNS Server service on Windows NT 4.0, allows recursive queries and provides additional delegation information to arbitrary IP addresses, which allows remote attackers to cause a denial of service (traffic amplification) via DNS queries with spoofed source IP addresses."
+    },
+    {
+      "id": "CVE-2006-2806",
+      "published": "2006-06-05",
+      "cvss_score": 7.8,
+      "cvss_version": "2.0",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2006-2806",
+      "matched_keywords": [
+        "SMTP server denial of service"
+      ],
+      "text": "CVE-2006-2806 (CVSS 2.0 base score 7.8, high). The SMTP server in Apache Java Mail Enterprise Server (aka Apache James) 2.2.0 allows remote attackers to cause a denial of service (CPU consumption) via a long argument to the MAIL command."
+    },
+    {
+      "id": "CVE-2006-2937",
+      "published": "2006-09-28",
+      "cvss_score": 7.8,
+      "cvss_version": "2.0",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2006-2937",
+      "matched_keywords": [
+        "OpenSSL denial of service"
+      ],
+      "text": "CVE-2006-2937 (CVSS 2.0 base score 7.8, high). OpenSSL 0.9.7 before 0.9.7l and 0.9.8 before 0.9.8d allows remote attackers to cause a denial of service (infinite loop and memory consumption) via malformed ASN.1 structures that trigger an improperly handled error condition."
+    },
+    {
+      "id": "CVE-2006-2940",
+      "published": "2006-09-28",
+      "cvss_score": 7.8,
+      "cvss_version": "2.0",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2006-2940",
+      "matched_keywords": [
+        "OpenSSL denial of service"
+      ],
+      "text": "CVE-2006-2940 (CVSS 2.0 base score 7.8, high). OpenSSL 0.9.7 before 0.9.7l, 0.9.8 before 0.9.8d, and earlier versions allows attackers to cause a denial of service (CPU consumption) via parasitic public keys with large (1) \"public exponent\" or (2) \"public modulus\" values in X.509 certificates that require extra time to process when using RSA signature verification."
+    },
+    {
+      "id": "CVE-2006-4924",
+      "published": "2006-09-27",
+      "cvss_score": 7.8,
+      "cvss_version": "2.0",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2006-4924",
+      "matched_keywords": [
+        "OpenSSH denial of service"
+      ],
+      "text": "CVE-2006-4924 (CVSS 2.0 base score 7.8, high). sshd in OpenSSH before 4.4, when using the version 1 SSH protocol, allows remote attackers to cause a denial of service (CPU consumption) via an SSH packet that contains duplicate blocks, which is not properly handled by the CRC compensation attack detector."
+    },
+    {
+      "id": "CVE-2006-5231",
+      "published": "2006-10-11",
+      "cvss_score": 7.8,
+      "cvss_version": "2.0",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2006-5231",
+      "matched_keywords": [
+        "Remote Desktop denial of service"
+      ],
+      "text": "CVE-2006-5231 (CVSS 2.0 base score 7.8, high). Grandstream GXP-2000 VoIP Desktop Phone, firmware version 1.1.0.5, allows remote attackers to cause a denial of service (hang or reboot) via a large amount of ASCII data sent to port (1) 5060/UDP, (2) 5062/UDP, (3) 5064/UDP, (4) 5066/UDP, (5) 9876/UDP, or (6) 26789/UDP."
+    },
+    {
+      "id": "CVE-2006-5233",
+      "published": "2006-10-11",
+      "cvss_score": 7.8,
+      "cvss_version": "2.0",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2006-5233",
+      "matched_keywords": [
+        "Remote Desktop denial of service"
+      ],
+      "text": "CVE-2006-5233 (CVSS 2.0 base score 7.8, high). Polycom SoundPoint IP 301 VoIP Desktop Phone, firmware version 1.4.1.0040, allows remote attackers to cause a denial of service (reboot) via (1) a long URL sent to the HTTP daemon and (2) unspecified manipulations as demonstrated by the Nessus http_fingerprinting_hmap.nasl script."
+    },
+    {
+      "id": "CVE-2006-6742",
+      "published": "2006-12-26",
+      "cvss_score": 7.8,
+      "cvss_version": "2.0",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2006-6742",
+      "matched_keywords": [
+        "FTP server denial of service"
+      ],
+      "text": "CVE-2006-6742 (CVSS 2.0 base score 7.8, high). Multiple buffer overflows in FTP Print Server 2.4 and 2.4.5 in HP LaserJet 5000 Series printers with firmware R.25.15 or R.25.47, and HP LaserJet 5100 Series printers with firmware V.29.12, allow remote attackers to cause a denial of service (device crash) via a long string in the (1) LIST or (2) NLST command."
+    },
+    {
+      "id": "CVE-2006-7121",
+      "published": "2007-03-06",
+      "cvss_score": 7.8,
+      "cvss_version": "2.0",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2006-7121",
+      "matched_keywords": [
+        "Remote Desktop denial of service"
+      ],
+      "text": "CVE-2006-7121 (CVSS 2.0 base score 7.8, high). The HTTP server in Linksys SPA-921 VoIP Desktop Phone allows remote attackers to cause a denial of service (reboot) via (1) a long URL, or a long (2) username or (3) password during Basic Authentication."
+    },
+    {
+      "id": "CVE-2007-0086",
+      "published": "2007-01-05",
+      "cvss_score": 7.8,
+      "cvss_version": "2.0",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2007-0086",
+      "matched_keywords": [
+        "Apache HTTP Server denial of service"
+      ],
+      "text": "CVE-2007-0086 (CVSS 2.0 base score 7.8, high). The Apache HTTP Server, when accessed through a TCP connection with a large window size, allows remote attackers to cause a denial of service (network bandwidth consumption) via a Range header that specifies multiple copies of the same fragment. NOTE: the severity of this issue has been disputed by third parties, who state that the large window size required by the attack is not normally supported or configured by the server, or that a DDoS-style attack would accomplish the same goal"
+    },
+    {
+      "id": "CVE-2007-0358",
+      "published": "2007-01-19",
+      "cvss_score": 7.8,
+      "cvss_version": "2.0",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2007-0358",
+      "matched_keywords": [
+        "FTP server denial of service"
+      ],
+      "text": "CVE-2007-0358 (CVSS 2.0 base score 7.8, high). Unspecified vulnerability in the FTP server implementation in HP Jetdirect firmware x.20.nn through x.24.nn allows remote attackers to cause a denial of service via unknown vectors."
+    },
+    {
+      "id": "CVE-2007-0673",
+      "published": "2007-02-03",
+      "cvss_score": 7.8,
+      "cvss_version": "2.0",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2007-0673",
+      "matched_keywords": [
+        "Remote Desktop denial of service"
+      ],
+      "text": "CVE-2007-0673 (CVSS 2.0 base score 7.8, high). LGSERVER.EXE in BrightStor ARCserve Backup for Laptops & Desktops r11.1 allows remote attackers to cause a denial of service (daemon crash) via a value of 0xFFFFFFFF at a certain point in an authentication negotiation packet, which results in an out-of-bounds read."
+    },
+    {
+      "id": "CVE-2007-1079",
+      "published": "2007-02-22",
+      "cvss_score": 7.8,
+      "cvss_version": "2.0",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2007-1079",
+      "matched_keywords": [
+        "FTP server denial of service"
+      ],
+      "text": "CVE-2007-1079 (CVSS 2.0 base score 7.8, high). Stack-based buffer overflow in Rhino Software, Inc. FTP Voyager 14.0.0.3 and earlier allows remote servers to cause a denial of service (crash) via a long response to a CWD command, which triggers the overflow when the user aborts the command."
+    },
+    {
+      "id": "CVE-2007-3253",
+      "published": "2007-06-18",
+      "cvss_score": 7.8,
+      "cvss_version": "2.0",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2007-3253",
+      "matched_keywords": [
+        "HTTP proxy denial of service"
+      ],
+      "text": "CVE-2007-3253 (CVSS 2.0 base score 7.8, high). Multiple unspecified vulnerabilities in Astaro Security Gateway (ASG) before 7.005 allow remote attackers to cause a denial of service via (1) certain email, which stops the SMTP Proxy during scanning; (2) certain HTTP traffic, which stops or slows down the HTTP proxy during HTTP responses containing virus scanned web pages; and (3) a disconnection during a streaming session."
+    },
+    {
+      "id": "CVE-2007-3317",
+      "published": "2007-06-21",
+      "cvss_score": 7.8,
+      "cvss_version": "2.0",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2007-3317",
+      "matched_keywords": [
+        "Remote Desktop denial of service"
+      ],
+      "text": "CVE-2007-3317 (CVSS 2.0 base score 7.8, high). The Session Initiation Protocol (SIP) User Access Client (UAC) message parsing module in Avaya one-X Desktop Edition 2.1.0.70 and earlier allows remote attackers to cause a denial of service (device crash) via a malformed SIP message."
+    },
+    {
+      "id": "CVE-2007-6573",
+      "published": "2007-12-28",
+      "cvss_score": 7.8,
+      "cvss_version": "2.0",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2007-6573",
+      "matched_keywords": [
+        "SMTP server denial of service"
+      ],
+      "text": "CVE-2007-6573 (CVSS 2.0 base score 7.8, high). QK SMTP Server 3 allows remote attackers to cause a denial of service (daemon crash) via a long (1) HELO, (2) MAIL FROM, or (3) RCPT TO command; or (4) a long string in the message sent after the DATA command; possibly a related issue to CVE-2006-5551."
+    },
+    {
+      "id": "CVE-2008-2121",
+      "published": "2008-05-09",
+      "cvss_score": 7.8,
+      "cvss_version": "2.0",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2008-2121",
+      "matched_keywords": [
+        "SYN flood"
+      ],
+      "text": "CVE-2008-2121 (CVSS 2.0 base score 7.8, high). The TCP implementation in Sun Solaris 8, 9, and 10 allows remote attackers to cause a denial of service (CPU consumption and new connection timeouts) via a TCP SYN flood attack."
+    },
+    {
+      "id": "CVE-2008-5410",
+      "published": "2008-12-10",
+      "cvss_score": 7.8,
+      "cvss_version": "2.0",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2008-5410",
+      "matched_keywords": [
+        "OpenSSL denial of service"
+      ],
+      "text": "CVE-2008-5410 (CVSS 2.0 base score 7.8, high). The PK11_SESSION cache in the OpenSSL PKCS#11 engine in Sun Solaris 10 does not maintain reference counts for operations with asymmetric keys, which allows context-dependent attackers to cause a denial of service (failed cryptographic operations) via unspecified vectors, related to the (1) RSA_sign and (2) RSA_verify functions."
+    },
+    {
+      "id": "CVE-2008-6194",
+      "published": "2009-02-19",
+      "cvss_score": 7.8,
+      "cvss_version": "2.0",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2008-6194",
+      "matched_keywords": [
+        "DNS server denial of service"
+      ],
+      "text": "CVE-2008-6194 (CVSS 2.0 base score 7.8, high). Memory leak in the DNS server in Microsoft Windows allows remote attackers to cause a denial of service (memory consumption) via DNS packets. NOTE: this issue reportedly exists because of an incorrect fix for CVE-2007-3898."
+    },
+    {
+      "id": "CVE-2008-6576",
+      "published": "2009-04-01",
+      "cvss_score": 7.8,
+      "cvss_version": "2.0",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2008-6576",
+      "matched_keywords": [
+        "FTP server denial of service"
+      ],
+      "text": "CVE-2008-6576 (CVSS 2.0 base score 7.8, high). Unspecified vulnerability in the \"session limitation technique\" in the FTP service on Nortel Communications Server 1000 (CS1K) 4.50.x, when running on VGMC or signaling nodes, allows remote attackers to cause a denial of service (resource exhaustion and failed updates) via unknown vectors that causes consumption of all available sessions."
+    },
+    {
+      "id": "CVE-2010-0022",
+      "published": "2010-02-10",
+      "cvss_score": 7.8,
+      "cvss_version": "2.0",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2010-0022",
+      "matched_keywords": [
+        "SMB server denial of service"
+      ],
+      "text": "CVE-2010-0022 (CVSS 2.0 base score 7.8, high). The SMB implementation in the Server service in Microsoft Windows 2000 SP4, Windows XP SP2 and SP3, Windows Server 2003 SP2, Windows Vista Gold, SP1, and SP2, Windows Server 2008 Gold, SP2, and R2, and Windows 7 does not properly validate the share and servername fields in SMB packets, which allows remote attackers to cause a denial of service (system hang) via a crafted packet, aka \"SMB Null Pointer Vulnerability.\""
+    },
+    {
+      "id": "CVE-2010-2248",
+      "published": "2010-09-07",
+      "cvss_score": 7.8,
+      "cvss_version": "2.0",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2010-2248",
+      "matched_keywords": [
+        "SMB server denial of service"
+      ],
+      "text": "CVE-2010-2248 (CVSS 2.0 base score 7.8, high). fs/cifs/cifssmb.c in the CIFS implementation in the Linux kernel before 2.6.34-rc4 allows remote attackers to cause a denial of service (panic) via an SMB response packet with an invalid CountHigh value, as demonstrated by a response from an OS/2 server, related to the CIFSSMBWrite and CIFSSMBWrite2 functions."
+    },
+    {
+      "id": "CVE-2010-2551",
+      "published": "2010-08-11",
+      "cvss_score": 7.8,
+      "cvss_version": "2.0",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2010-2551",
+      "matched_keywords": [
+        "SMB server denial of service"
+      ],
+      "text": "CVE-2010-2551 (CVSS 2.0 base score 7.8, high). The SMB Server in Microsoft Windows Vista SP1 and SP2, Windows Server 2008 Gold, SP2, and R2, and Windows 7 does not properly validate an internal variable in an SMB packet, which allows remote attackers to cause a denial of service (system hang) via a crafted (1) SMBv1 or (2) SMBv2 packet, aka \"SMB Variable Validation Vulnerability.\""
+    },
+    {
+      "id": "CVE-2010-2552",
+      "published": "2010-08-11",
+      "cvss_score": 7.8,
+      "cvss_version": "2.0",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2010-2552",
+      "matched_keywords": [
+        "SMB server denial of service"
+      ],
+      "text": "CVE-2010-2552 (CVSS 2.0 base score 7.8, high). Stack consumption vulnerability in the SMB Server in Microsoft Windows Vista SP1 and SP2, Windows Server 2008 Gold, SP2, and R2, and Windows 7 allows remote attackers to cause a denial of service (system hang) via a malformed SMBv2 compounded request, aka \"SMB Stack Exhaustion Vulnerability.\""
+    },
+    {
+      "id": "CVE-2010-2632",
+      "published": "2011-01-19",
+      "cvss_score": 7.8,
+      "cvss_version": "2.0",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2010-2632",
+      "matched_keywords": [
+        "FTP server denial of service"
+      ],
+      "text": "CVE-2010-2632 (CVSS 2.0 base score 7.8, high). Unspecified vulnerability in the FTP Server in Oracle Solaris 8, 9, 10, and 11 Express allows remote attackers to affect availability. NOTE: the previous information was obtained from the January 2011 CPU. Oracle has not commented on claims from a reliable researcher that this is an issue in the glob implementation in libc that allows remote authenticated users to cause a denial of service (CPU and memory consumption) via crafted glob expressions that do not match any pathnames."
+    },
+    {
+      "id": "CVE-2010-5107",
+      "published": "2013-03-07",
+      "cvss_score": 7.5,
+      "cvss_version": "3.1",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2010-5107",
+      "matched_keywords": [
+        "OpenSSH denial of service"
+      ],
+      "text": "CVE-2010-5107 (CVSS 3.1 base score 7.5, high). The default configuration of OpenSSH through 6.1 enforces a fixed time limit between establishing a TCP connection and completing a login, which makes it easier for remote attackers to cause a denial of service (connection-slot exhaustion) by periodically making many new TCP connections."
+    },
+    {
+      "id": "CVE-2011-1267",
+      "published": "2011-06-16",
+      "cvss_score": 7.8,
+      "cvss_version": "2.0",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2011-1267",
+      "matched_keywords": [
+        "SMB server denial of service"
+      ],
+      "text": "CVE-2011-1267 (CVSS 2.0 base score 7.8, high). The SMB server in Microsoft Windows Vista SP1 and SP2, Windows Server 2008 Gold, SP2, R2, and R2 SP1, and Windows 7 Gold and SP1 allows remote attackers to cause a denial of service (system hang) via a crafted (1) SMBv1 or (2) SMBv2 request, aka \"SMB Request Parsing Vulnerability.\""
+    },
+    {
+      "id": "CVE-2011-3192",
+      "published": "2011-08-29",
+      "cvss_score": 7.8,
+      "cvss_version": "2.0",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2011-3192",
+      "matched_keywords": [
+        "Apache HTTP Server denial of service"
+      ],
+      "text": "CVE-2011-3192 (CVSS 2.0 base score 7.8, high). The byterange filter in the Apache HTTP Server 1.3.x, 2.0.x through 2.0.64, and 2.2.x through 2.2.19 allows remote attackers to cause a denial of service (memory and CPU consumption) via a Range header that expresses multiple overlapping ranges, as exploited in the wild in August 2011, a different vulnerability than CVE-2007-0086."
+    },
+    {
+      "id": "CVE-2011-4869",
+      "published": "2011-12-20",
+      "cvss_score": 7.8,
+      "cvss_version": "2.0",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2011-4869",
+      "matched_keywords": [
+        "DNS server denial of service"
+      ],
+      "text": "CVE-2011-4869 (CVSS 2.0 base score 7.8, high). validator/val_nsec3.c in Unbound before 1.4.13p2 does not properly perform proof processing for NSEC3-signed zones, which allows remote DNS servers to cause a denial of service (daemon crash) via a malformed response that lacks expected NSEC3 records, a different vulnerability than CVE-2011-4528."
+    },
+    {
+      "id": "CVE-2011-10029",
+      "published": "2025-08-20",
+      "cvss_score": 8.7,
+      "cvss_version": "4.0",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2011-10029",
+      "matched_keywords": [
+        "FTP server denial of service"
+      ],
+      "text": "CVE-2011-10029 (CVSS 4.0 base score 8.7, high). Solar FTP Server fails to properly handle format strings passed to the USER command. When a specially crafted string containing format specifiers is sent, the server crashes due to a read access violation in the __output_1() function of sfsservice.exe. This results in a denial of service (DoS) condition."
+    },
+    {
+      "id": "CVE-2014-7145",
+      "published": "2014-09-28",
+      "cvss_score": 7.8,
+      "cvss_version": "2.0",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2014-7145",
+      "matched_keywords": [
+        "SMB server denial of service"
+      ],
+      "text": "CVE-2014-7145 (CVSS 2.0 base score 7.8, high). The SMB2_tcon function in fs/cifs/smb2pdu.c in the Linux kernel before 3.16.3 allows remote CIFS servers to cause a denial of service (NULL pointer dereference and client system crash) or possibly have unspecified other impact by deleting the IPC$ share during resolution of DFS referrals."
+    },
+    {
+      "id": "CVE-2015-0079",
+      "published": "2015-03-11",
+      "cvss_score": 7.8,
+      "cvss_version": "2.0",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2015-0079",
+      "matched_keywords": [
+        "Remote Desktop denial of service"
+      ],
+      "text": "CVE-2015-0079 (CVSS 2.0 base score 7.8, high). The Remote Desktop Protocol (RDP) implementation in Microsoft Windows 7 SP1, Windows 8, Windows 8.1, and Windows Server 2012 Gold and R2 allows remote attackers to cause a denial of service (memory consumption and RDP outage) by establishing many RDP sessions that do not properly free allocated memory, aka \"Remote Desktop Protocol (RDP) Denial of Service Vulnerability.\""
+    },
+    {
+      "id": "CVE-2015-0744",
+      "published": "2015-05-30",
+      "cvss_score": 7.8,
+      "cvss_version": "2.0",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2015-0744",
+      "matched_keywords": [
+        "SYN flood"
+      ],
+      "text": "CVE-2015-0744 (CVSS 2.0 base score 7.8, high). Cisco DTA Control System (DTACS) 4.0.0.9 and Cisco Headend System Release allow remote attackers to cause a denial of service (CPU and memory consumption, and TCP service outage) via (1) a SYN flood or (2) another type of TCP traffic flood, aka Bug IDs CSCus50642, CSCus50662, CSCus50625, CSCus50657, and CSCus68315."
+    },
+    {
+      "id": "CVE-2015-4283",
+      "published": "2015-07-21",
+      "cvss_score": 7.8,
+      "cvss_version": "2.0",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2015-4283",
+      "matched_keywords": [
+        "SYN flood"
+      ],
+      "text": "CVE-2015-4283 (CVSS 2.0 base score 7.8, high). Cisco Videoscape Policy Resource Manager (PRM) 3.5.4 allows remote attackers to cause a denial of service (CPU and memory consumption, and TCP service outage) via (1) a SYN flood or (2) another type of TCP traffic flood, aka Bug IDs CSCuu35104 and CSCuu35128."
+    },
+    {
+      "id": "CVE-2015-7692",
+      "published": "2017-08-07",
+      "cvss_score": 7.5,
+      "cvss_version": "3.1",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2015-7692",
+      "matched_keywords": [
+        "ntpd denial of service"
+      ],
+      "text": "CVE-2015-7692 (CVSS 3.1 base score 7.5, high). The crypto_xmit function in ntpd in NTP 4.2.x before 4.2.8p4, and 4.3.x before 4.3.77 allows remote attackers to cause a denial of service (crash). NOTE: This vulnerability exists due to an incomplete fix for CVE-2014-9750."
+    },
+    {
+      "id": "CVE-2015-7701",
+      "published": "2017-08-07",
+      "cvss_score": 7.5,
+      "cvss_version": "3.1",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2015-7701",
+      "matched_keywords": [
+        "ntpd denial of service"
+      ],
+      "text": "CVE-2015-7701 (CVSS 3.1 base score 7.5, high). Memory leak in the CRYPTO_ASSOC function in ntpd in NTP 4.2.x before 4.2.8p4, and 4.3.x before 4.3.77 allows remote attackers to cause a denial of service (memory consumption)."
+    },
+    {
+      "id": "CVE-2015-7704",
+      "published": "2017-08-07",
+      "cvss_score": 7.5,
+      "cvss_version": "3.1",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2015-7704",
+      "matched_keywords": [
+        "ntpd denial of service"
+      ],
+      "text": "CVE-2015-7704 (CVSS 3.1 base score 7.5, high). The ntpd client in NTP 4.x before 4.2.8p4 and 4.3.x before 4.3.77 allows remote attackers to cause a denial of service via a number of crafted \"KOD\" messages."
+    },
+    {
+      "id": "CVE-2015-8702",
+      "published": "2016-04-12",
+      "cvss_score": 8.6,
+      "cvss_version": "3.0",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2015-8702",
+      "matched_keywords": [
+        "DNS server denial of service"
+      ],
+      "text": "CVE-2015-8702 (CVSS 3.0 base score 8.6, high). The DNS::GetResult function in dns.cpp in InspIRCd before 2.0.19 allows remote DNS servers to cause a denial of service (netsplit) via an invalid character in a PTR response, as demonstrated by a \"\\032\" (whitespace) character in a hostname."
+    },
+    {
+      "id": "CVE-2016-6171",
+      "published": "2017-02-09",
+      "cvss_score": 8.6,
+      "cvss_version": "3.1",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2016-6171",
+      "matched_keywords": [
+        "DNS server denial of service"
+      ],
+      "text": "CVE-2016-6171 (CVSS 3.1 base score 8.6, high). Knot DNS before 2.3.0 allows remote DNS servers to cause a denial of service (memory exhaustion and slave server crash) via a large zone transfer for (1) DDNS, (2) AXFR, or (3) IXFR."
+    },
+    {
+      "id": "CVE-2016-6515",
+      "published": "2016-08-07",
+      "cvss_score": 7.5,
+      "cvss_version": "3.0",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2016-6515",
+      "matched_keywords": [
+        "OpenSSH denial of service"
+      ],
+      "text": "CVE-2016-6515 (CVSS 3.0 base score 7.5, high). The auth_password function in auth-passwd.c in sshd in OpenSSH before 7.3 does not limit password lengths for password authentication, which allows remote attackers to cause a denial of service (crypt CPU consumption) via a long string."
+    },
+    {
+      "id": "CVE-2016-8858",
+      "published": "2016-12-09",
+      "cvss_score": 7.5,
+      "cvss_version": "3.1",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2016-8858",
+      "matched_keywords": [
+        "OpenSSH denial of service"
+      ],
+      "text": "CVE-2016-8858 (CVSS 3.1 base score 7.5, high). The kex_input_kexinit function in kex.c in OpenSSH 6.x and 7.x through 7.3 allows remote attackers to cause a denial of service (memory consumption) by sending many duplicate KEXINIT requests. NOTE: a third party reports that \"OpenSSH upstream does not consider this as a security issue.\""
+    },
+    {
+      "id": "CVE-2016-10708",
+      "published": "2018-01-21",
+      "cvss_score": 7.5,
+      "cvss_version": "3.1",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2016-10708",
+      "matched_keywords": [
+        "OpenSSH denial of service"
+      ],
+      "text": "CVE-2016-10708 (CVSS 3.1 base score 7.5, high). sshd in OpenSSH before 7.4 allows remote attackers to cause a denial of service (NULL pointer dereference and daemon crash) via an out-of-sequence NEWKEYS message, as demonstrated by Honggfuzz, related to kex.c and packet.c."
+    },
+    {
+      "id": "CVE-2017-9860",
+      "published": "2017-08-05",
+      "cvss_score": 9.8,
+      "cvss_version": "3.0",
+      "severity": "CRITICAL",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2017-9860",
+      "matched_keywords": [
+        "botnet"
+      ],
+      "text": "CVE-2017-9860 (CVSS 3.0 base score 9.8, critical). An issue was discovered in SMA Solar Technology products. An attacker can use Sunny Explorer or the SMAdata2+ network protocol to update the device firmware without ever having to authenticate. If an attacker is able to create a custom firmware version that is accepted by the inverter, the inverter is compromised completely. This allows the attacker to do nearly anything: for example, giving access to the local OS, creating a botnet, using the inverters as a stepping stone into companies, etc."
+    },
+    {
+      "id": "CVE-2017-16128",
+      "published": "2018-06-07",
+      "cvss_score": 9.8,
+      "cvss_version": "3.0",
+      "severity": "CRITICAL",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2017-16128",
+      "matched_keywords": [
+        "command and control server"
+      ],
+      "text": "CVE-2017-16128 (CVSS 3.0 base score 9.8, critical). The module npm-script-demo opened a connection to a command and control server. It has been removed from the npm registry."
+    },
+    {
+      "id": "CVE-2018-7182",
+      "published": "2018-03-06",
+      "cvss_score": 7.5,
+      "cvss_version": "3.0",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2018-7182",
+      "matched_keywords": [
+        "ntpd denial of service"
+      ],
+      "text": "CVE-2018-7182 (CVSS 3.0 base score 7.5, high). The ctl_getitem method in ntpd in ntp-4.2.8p6 before 4.2.8p11 allows remote attackers to cause a denial of service (out-of-bounds read) via a crafted mode 6 packet with a ntpd instance from 4.2.8p6 through 4.2.8p10."
+    },
+    {
+      "id": "CVE-2018-7184",
+      "published": "2018-03-06",
+      "cvss_score": 7.5,
+      "cvss_version": "3.0",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2018-7184",
+      "matched_keywords": [
+        "ntpd denial of service"
+      ],
+      "text": "CVE-2018-7184 (CVSS 3.0 base score 7.5, high). ntpd in ntp 4.2.8p4 before 4.2.8p11 drops bad packets before updating the \"received\" timestamp, which allows remote attackers to cause a denial of service (disruption) by sending a packet with a zero-origin timestamp causing the association to reset and setting the contents of the packet as the most recent timestamp. This issue is a result of an incomplete fix for CVE-2015-7704."
+    },
+    {
+      "id": "CVE-2018-7185",
+      "published": "2018-03-06",
+      "cvss_score": 7.5,
+      "cvss_version": "3.1",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2018-7185",
+      "matched_keywords": [
+        "ntpd denial of service"
+      ],
+      "text": "CVE-2018-7185 (CVSS 3.1 base score 7.5, high). The protocol engine in ntp 4.2.6 before 4.2.8p11 allows a remote attackers to cause a denial of service (disruption) by continually sending a packet with a zero-origin timestamp and source IP address of the \"other side\" of an interleaved association causing the victim ntpd to reset its association."
+    },
+    {
+      "id": "CVE-2018-18442",
+      "published": "2018-12-20",
+      "cvss_score": 7.5,
+      "cvss_version": "3.0",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2018-18442",
+      "matched_keywords": [
+        "UDP flood"
+      ],
+      "text": "CVE-2018-18442 (CVSS 3.0 base score 7.5, high). D-Link DCS-825L devices with firmware 1.08 do not employ a suitable mechanism to prevent denial-of-service (DoS) attacks. An attacker can harm the device availability (i.e., live-online video/audio streaming) by using the hping3 tool to perform an IPv4 flood attack. Verified attacks includes SYN flooding, UDP flooding, ICMP flooding, and SYN-ACK flooding."
+    },
+    {
+      "id": "CVE-2018-1000831",
+      "published": "2018-12-20",
+      "cvss_score": 10.0,
+      "cvss_version": "3.0",
+      "severity": "CRITICAL",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2018-1000831",
+      "matched_keywords": [
+        "port scan"
+      ],
+      "text": "CVE-2018-1000831 (CVSS 3.0 base score 10.0, critical). K9Mail version <= v5.600 contains a XML External Entity (XXE) vulnerability in WebDAV response parser that can result in Disclosure of confidential data, denial of service, SSRF, port scanning. This attack appear to be exploitable via malicious WebDAV server or intercept the reponse of a valid WebDAV server."
+    },
+    {
+      "id": "CVE-2018-1000835",
+      "published": "2018-12-20",
+      "cvss_score": 10.0,
+      "cvss_version": "3.1",
+      "severity": "CRITICAL",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2018-1000835",
+      "matched_keywords": [
+        "port scan"
+      ],
+      "text": "CVE-2018-1000835 (CVSS 3.1 base score 10.0, critical). KeePassDX version <= 2.5.0.0beta17 contains a XML External Entity (XXE) vulnerability in kdbx file parser that can result in Disclosure of confidential data, denial of service, SSRF, port scanning."
+    },
+    {
+      "id": "CVE-2018-1000837",
+      "published": "2018-12-20",
+      "cvss_score": 10.0,
+      "cvss_version": "3.1",
+      "severity": "CRITICAL",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2018-1000837",
+      "matched_keywords": [
+        "port scan"
+      ],
+      "text": "CVE-2018-1000837 (CVSS 3.1 base score 10.0, critical). UML Designer version <= 8.0.0 contains a XML External Entity (XXE) vulnerability in XML parser for plugins that can result in Disclosure of confidential data, denial of service, SSRF, port scanning. This attack appear to be exploitable via malicious plugins.xml file."
+    },
+    {
+      "id": "CVE-2018-1000838",
+      "published": "2018-12-20",
+      "cvss_score": 10.0,
+      "cvss_version": "3.0",
+      "severity": "CRITICAL",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2018-1000838",
+      "matched_keywords": [
+        "port scan"
+      ],
+      "text": "CVE-2018-1000838 (CVSS 3.0 base score 10.0, critical). autopsy version <= 4.9.0 contains a XML External Entity (XXE) vulnerability in CaseMetadata XML Parser that can result in Disclosure of confidential data, denial of service, SSRF, port scanning. This attack appear to be exploitable via Specially crafted CaseMetadata."
+    },
+    {
+      "id": "CVE-2019-1886",
+      "published": "2019-07-04",
+      "cvss_score": 8.6,
+      "cvss_version": "3.1",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2019-1886",
+      "matched_keywords": [
+        "HTTP proxy denial of service"
+      ],
+      "text": "CVE-2019-1886 (CVSS 3.1 base score 8.6, high). A vulnerability in the HTTPS decryption feature of Cisco Web Security Appliance (WSA) could allow an unauthenticated, remote attacker to cause a denial of service (DoS) condition. The vulnerability is due to insufficient validation of Secure Sockets Layer (SSL) server certificates. An attacker could exploit this vulnerability by installing a malformed certificate in a web server and sending a request to it through the Cisco WSA."
+    },
+    {
+      "id": "CVE-2019-10686",
+      "published": "2019-04-01",
+      "cvss_score": 10.0,
+      "cvss_version": "3.0",
+      "severity": "CRITICAL",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2019-10686",
+      "matched_keywords": [
+        "port scan"
+      ],
+      "text": "CVE-2019-10686 (CVSS 3.0 base score 10.0, critical). An SSRF vulnerability was found in an API from Ctrip Apollo through 1.4.0-SNAPSHOT. An attacker may use it to do an intranet port scan or raise a GET request via /system-info/health because the %23 substring is mishandled."
+    },
+    {
+      "id": "CVE-2019-17657",
+      "published": "2020-04-07",
+      "cvss_score": 7.5,
+      "cvss_version": "3.1",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2019-17657",
+      "matched_keywords": [
+        "slow HTTP denial of service"
+      ],
+      "text": "CVE-2019-17657 (CVSS 3.1 base score 7.5, high). An Uncontrolled Resource Consumption vulnerability in Fortinet FortiSwitch below 3.6.11, 6.0.6 and 6.2.2, FortiAnalyzer below 6.2.3, FortiManager below 6.2.3 and FortiAP-S/W2 below 6.2.2 may allow an attacker to cause admin webUI denial of service (DoS) via handling special crafted HTTP requests/responses in pieces slowly, as demonstrated by Slow HTTP DoS Attacks."
+    },
+    {
+      "id": "CVE-2021-34697",
+      "published": "2021-09-23",
+      "cvss_score": 8.6,
+      "cvss_version": "3.1",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-34697",
+      "matched_keywords": [
+        "SYN flood"
+      ],
+      "text": "CVE-2021-34697 (CVSS 3.1 base score 8.6, high). A vulnerability in the Protection Against Distributed Denial of Service Attacks feature of Cisco IOS XE Software could allow an unauthenticated, remote attacker to conduct denial of service (DoS) attacks to or through the affected device. This vulnerability is due to incorrect programming of the half-opened connections limit, TCP SYN flood limit, or TCP SYN cookie features when the features are configured in vulnerable releases of Cisco IOS XE Software."
+    },
+    {
+      "id": "CVE-2021-44320",
+      "published": "2026-09-04",
+      "cvss_score": 7.5,
+      "cvss_version": "3.1",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-44320",
+      "matched_keywords": [
+        "UDP flood"
+      ],
+      "text": "CVE-2021-44320 (CVSS 3.1 base score 7.5, high). Parrot AR.Drone version 1 and 2 does not employ a suitable mechanism to prevent denial-of-service (DoS) attacks. An attacker can harm the device availability (i.e., video streaming and control) by using tool to perform an IPv4 flood attack. Verified attacks includes SYN flooding and UDP flooding."
+    },
+    {
+      "id": "CVE-2022-42982",
+      "published": "2022-11-17",
+      "cvss_score": 7.5,
+      "cvss_version": "3.1",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-42982",
+      "matched_keywords": [
+        "amplification attack"
+      ],
+      "text": "CVE-2022-42982 (CVSS 3.1 base score 7.5, high). BKG Professional NtripCaster 2.0.39 allows querying information over the UDP protocol without authentication. The NTRIP sourcetable is typically quite long (tens of kBs) and can be requested with a packet of only 30 bytes. This presents a vector that can be used for UDP amplification attacks. Normally, only authenticated streaming data will be provided over UDP and not the sourcetable."
+    },
+    {
+      "id": "CVE-2023-7304",
+      "published": "2025-10-15",
+      "cvss_score": 9.3,
+      "cvss_version": "4.0",
+      "severity": "CRITICAL",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-7304",
+      "matched_keywords": [
+        "botnet"
+      ],
+      "text": "CVE-2023-7304 (CVSS 4.0 base score 9.3, critical). Ruijie RG-UAC Application Management Gateway contains a command injection vulnerability via the 'nmc_sync.php' interface. An unauthenticated attacker able to reach the affected endpoint can inject shell commands via crafted request data, causing the application to execute arbitrary commands on the host. Successful exploitation can yield full control of the application process and may lead to system-level access depending on the service privileges."
+    },
+    {
+      "id": "CVE-2023-7311",
+      "published": "2025-10-15",
+      "cvss_score": 9.3,
+      "cvss_version": "4.0",
+      "severity": "CRITICAL",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-7311",
+      "matched_keywords": [
+        "botnet"
+      ],
+      "text": "CVE-2023-7311 (CVSS 4.0 base score 9.3, critical). BYTEVALUE Intelligent Flow Control Router contains a command injection vulnerability via the /goform/webRead/open endpoint. The `path` parameter is not properly validated and is echoed into a shell context, allowing an attacker to inject and execute arbitrary shell commands on the device. Successful exploitation can lead to writing backdoors, privilege escalation on the host, and full compromise of the router and its management functions."
+    },
+    {
+      "id": "CVE-2023-26249",
+      "published": "2023-02-21",
+      "cvss_score": 7.5,
+      "cvss_version": "3.1",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-26249",
+      "matched_keywords": [
+        "amplification attack"
+      ],
+      "text": "CVE-2023-26249 (CVSS 3.1 base score 7.5, high). Knot Resolver before 5.6.0 enables attackers to consume its resources, launching amplification attacks and potentially causing a denial of service. Specifically, a single client query may lead to a hundred TCP connection attempts if a DNS server closes connections without providing a response."
+    },
+    {
+      "id": "CVE-2023-28455",
+      "published": "2024-09-18",
+      "cvss_score": 7.5,
+      "cvss_version": "3.1",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-28455",
+      "matched_keywords": [
+        "amplification attack"
+      ],
+      "text": "CVE-2023-28455 (CVSS 3.1 base score 7.5, high). An issue was discovered in Technitium through 11.0.2. The forwarding mode enables attackers to create a query loop using Technitium resolvers, launching amplification attacks and causing potential DoS."
+    },
+    {
+      "id": "CVE-2023-28456",
+      "published": "2024-09-18",
+      "cvss_score": 7.5,
+      "cvss_version": "3.1",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-28456",
+      "matched_keywords": [
+        "amplification attack"
+      ],
+      "text": "CVE-2023-28456 (CVSS 3.1 base score 7.5, high). An issue was discovered in Technitium through 11.0.2. It enables attackers to launch amplification attacks (3 times more than other \"golden model\" software like BIND) and cause potential DoS."
+    },
+    {
+      "id": "CVE-2024-25039",
+      "published": "2026-07-30",
+      "cvss_score": 7.5,
+      "cvss_version": "3.1",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-25039",
+      "matched_keywords": [
+        "slowloris"
+      ],
+      "text": "CVE-2024-25039 (CVSS 3.1 base score 7.5, high). IBM Engineering Requirements Management DOORS and DOORS Web Access 9.7.2.1 through 9.7.2.11, and 9.6.1.1 through 9.6.1.13 do not limit the length of a connection which could allow for a Slowloris HTTP denial of service attack to take place. This can cause the web server to become unresponsive."
+    },
+    {
+      "id": "CVE-2024-45163",
+      "published": "2024-08-22",
+      "cvss_score": 9.1,
+      "cvss_version": "3.1",
+      "severity": "CRITICAL",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-45163",
+      "matched_keywords": [
+        "botnet"
+      ],
+      "text": "CVE-2024-45163 (CVSS 3.1 base score 9.1, critical). The Mirai botnet through 2024-08-19 mishandles simultaneous TCP connections to the CNC (command and control) server. Unauthenticated sessions remain open, causing resource consumption. For example, an attacker can send a recognized username (such as root), or can send arbitrary data."
+    },
+    {
+      "id": "CVE-2024-45256",
+      "published": "2024-08-26",
+      "cvss_score": 9.8,
+      "cvss_version": "3.1",
+      "severity": "CRITICAL",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-45256",
+      "matched_keywords": [
+        "botnet"
+      ],
+      "text": "CVE-2024-45256 (CVSS 3.1 base score 9.8, critical). An arbitrary file write issue in the exfiltration endpoint in BYOB (Build Your Own Botnet) 2.0 allows attackers to overwrite SQLite databases and bypass authentication via an unauthenticated HTTP request with a crafted parameter. This occurs in file_add in api/files/routes.py."
+    },
+    {
+      "id": "CVE-2024-47850",
+      "published": "2024-10-04",
+      "cvss_score": 7.5,
+      "cvss_version": "3.1",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-47850",
+      "matched_keywords": [
+        "amplification attack"
+      ],
+      "text": "CVE-2024-47850 (CVSS 3.1 base score 7.5, high). CUPS cups-browsed before 2.5b1 will send an HTTP POST request to an arbitrary destination and port in response to a single IPP UDP packet requesting a printer to be added, a different vulnerability than CVE-2024-47176. (The request is meant to probe the new printer but can be used to create DDoS amplification attacks.)"
+    },
+    {
+      "id": "CVE-2025-2828",
+      "published": "2025-06-23",
+      "cvss_score": 10.0,
+      "cvss_version": "3.1",
+      "severity": "CRITICAL",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-2828",
+      "matched_keywords": [
+        "port scan"
+      ],
+      "text": "CVE-2025-2828 (CVSS 3.1 base score 10.0, critical). A Server-Side Request Forgery (SSRF) vulnerability exists in the RequestsToolkit component of the langchain-community package (specifically, langchain_community.agent_toolkits.openapi.toolkit.RequestsToolkit) in langchain-ai/langchain version 0.0.27. This vulnerability occurs because the toolkit does not enforce restrictions on requests to remote internet addresses, allowing it to also access local addresses."
+    },
+    {
+      "id": "CVE-2025-6599",
+      "published": "2025-11-18",
+      "cvss_score": 7.5,
+      "cvss_version": "3.1",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-6599",
+      "matched_keywords": [
+        "slowloris"
+      ],
+      "text": "CVE-2025-6599 (CVSS 3.1 base score 7.5, high). An uncontrolled resource consumption vulnerability in the web server of Zyxel DX3301-T0 firmware version 5.50(ABVY.6.3)C0 and earlier could allow an attacker to perform Slowloris‑style denial‑of‑service (DoS) attacks. Such attacks may temporarily block legitimate HTTP requests and partially disrupt access to the web management interface, while other networking services remain unaffected."
+    },
+    {
+      "id": "CVE-2025-12601",
+      "published": "2025-11-01",
+      "cvss_score": 7.5,
+      "cvss_version": "3.1",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-12601",
+      "matched_keywords": [
+        "slowloris"
+      ],
+      "text": "CVE-2025-12601 (CVSS 3.1 base score 7.5, high). Denial of Service Due to SlowLoris.This issue affects BLU-IC2: through 1.19.5; BLU-IC4: through 1.19.5."
+    },
+    {
+      "id": "CVE-2025-61919",
+      "published": "2025-10-10",
+      "cvss_score": 7.5,
+      "cvss_version": "3.1",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-61919",
+      "matched_keywords": [
+        "nginx denial of service"
+      ],
+      "text": "CVE-2025-61919 (CVSS 3.1 base score 7.5, high). Rack is a modular Ruby web server interface. Prior to versions 2.2.20, 3.1.18, and 3.2.3, `Rack::Request#POST` reads the entire request body into memory for `Content-Type: application/x-www-form-urlencoded`, calling `rack.input.read(nil)` without enforcing a length or cap. Large request bodies can therefore be buffered completely into process memory before parsing, leading to denial of service (DoS) through memory exhaustion."
+    },
+    {
+      "id": "CVE-2025-67731",
+      "published": "2025-12-12",
+      "cvss_score": 7.5,
+      "cvss_version": "3.1",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-67731",
+      "matched_keywords": [
+        "nginx denial of service"
+      ],
+      "text": "CVE-2025-67731 (CVSS 3.1 base score 7.5, high). Servify Express is a Node.js package to start an Express server and log the port it's running on. Prior to 1.2, the Express server used express.json() without a size limit, which could allow attackers to send extremely large request bodies. This can cause excessive memory usage, degraded performance, or process crashes, resulting in a Denial of Service (DoS). Any application using the JSON parser without limits and exposed to untrusted clients is affected."
+    },
+    {
+      "id": "CVE-2026-20082",
+      "published": "2026-03-04",
+      "cvss_score": 8.6,
+      "cvss_version": "3.1",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-20082",
+      "matched_keywords": [
+        "SYN flood"
+      ],
+      "text": "CVE-2026-20082 (CVSS 3.1 base score 8.6, high). A vulnerability in the handling of the embryonic connection limits in Cisco Secure Firewall Adaptive Security Appliance (ASA) Software could allow an unauthenticated, remote attacker to cause incoming TCP SYN packets to be dropped incorrectly. This vulnerability is due to improper handling of new, incoming TCP connections that are destined to management or data interfaces when the device is under a TCP SYN flood attack."
+    },
+    {
+      "id": "CVE-2026-25791",
+      "published": "2026-02-09",
+      "cvss_score": 7.5,
+      "cvss_version": "3.1",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-25791",
+      "matched_keywords": [
+        "command and control server"
+      ],
+      "text": "CVE-2026-25791 (CVSS 3.1 base score 7.5, high). Sliver is a command and control framework that uses a custom Wireguard netstack. Prior to 1.7.0, the DNS C2 listener accepts unauthenticated TOTP bootstrap messages and allocates server-side DNS sessions without validating OTP values, even when EnforceOTP is enabled. Because sessions are stored without a cleanup/expiry path in this flow, an unauthenticated remote actor can repeatedly create sessions and drive memory exhaustion. This vulnerability is fixed in 1.7.0."
+    },
+    {
+      "id": "CVE-2026-27630",
+      "published": "2026-02-26",
+      "cvss_score": 7.5,
+      "cvss_version": "3.1",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-27630",
+      "matched_keywords": [
+        "slowloris",
+        "nginx denial of service"
+      ],
+      "text": "CVE-2026-27630 (CVSS 3.1 base score 7.5, high). TinyWeb is a web server (HTTP, HTTPS) written in Delphi for Win32. Versions prior to version 2.02 are vulnerable to a Denial of Service (DoS) attack known as Slowloris. The server spawns a new OS thread for every incoming connection without enforcing a maximum concurrency limit or an appropriate request timeout. An unauthenticated remote attacker can exhaust server concurrency limits and memory by opening numerous connections and sending data exceptionally slowly (e.g. 1 byte every few minutes)."
+    },
+    {
+      "id": "CVE-2026-27633",
+      "published": "2026-02-26",
+      "cvss_score": 7.5,
+      "cvss_version": "3.1",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-27633",
+      "matched_keywords": [
+        "nginx denial of service"
+      ],
+      "text": "CVE-2026-27633 (CVSS 3.1 base score 7.5, high). TinyWeb is a web server (HTTP, HTTPS) written in Delphi for Win32. Versions prior to version 2.02 have a Denial of Service (DoS) vulnerability via memory exhaustion. Unauthenticated remote attackers can send an HTTP POST request to the server with an exceptionally large `Content-Length` header (e.g., `2147483647`)."
+    },
+    {
+      "id": "CVE-2026-29781",
+      "published": "2026-03-07",
+      "cvss_score": 6.5,
+      "cvss_version": "3.1",
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-29781",
+      "matched_keywords": [
+        "command and control server"
+      ],
+      "text": "CVE-2026-29781 (CVSS 3.1 base score 6.5, medium). Sliver is a command and control framework that uses a custom Wireguard netstack. In versions from 1.7.3 and prior, a vulnerability exists in the Sliver C2 server's Protobuf unmarshalling logic due to a systemic lack of nil-pointer validation. By extracting valid implant credentials and omitting nested fields in a signed message, an authenticated actor can trigger an unhandled runtime panic."
+    },
+    {
+      "id": "CVE-2026-30923",
+      "published": "2026-05-05",
+      "cvss_score": 7.5,
+      "cvss_version": "3.1",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-30923",
+      "matched_keywords": [
+        "nginx denial of service"
+      ],
+      "text": "CVE-2026-30923 (CVSS 3.1 base score 7.5, high). ModSecurity is an open source, cross platform web application firewall (WAF) engine for Apache, IIS and Nginx. Libmodsecurity is one component of the ModSecurity v3 project. A segmentation fault occurs when a rule using the t:hexDecode transformation inspects a query string parameter containing a single character. An attacker can exploit this to crash worker processes, causing a denial of service. Service resumes once the attack stops as worker processes recover from the segfault."
+    },
+    {
+      "id": "CVE-2026-32941",
+      "published": "2026-03-20",
+      "cvss_score": 6.5,
+      "cvss_version": "3.1",
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-32941",
+      "matched_keywords": [
+        "command and control server"
+      ],
+      "text": "CVE-2026-32941 (CVSS 3.1 base score 6.5, medium). Sliver is a command and control framework that uses a custom Wireguard netstack. Versions 1.7.3 and below contain a Remote OOM (Out-of-Memory) vulnerability in the Sliver C2 server's mTLS and WireGuard C2 transport layer. The socketReadEnvelope and socketWGReadEnvelope functions trust an attacker-controlled 4-byte length prefix to allocate memory, with ServerMaxMessageSize allowing single allocations of up to ~2 GiB."
+    },
+    {
+      "id": "CVE-2026-39806",
+      "published": "2026-05-13",
+      "cvss_score": 7.5,
+      "cvss_version": "3.1",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-39806",
+      "matched_keywords": [
+        "nginx denial of service"
+      ],
+      "text": "CVE-2026-39806 (CVSS 3.1 base score 7.5, high). Loop with Unreachable Exit Condition ('Infinite Loop') vulnerability in mtrudel bandit allows unauthenticated remote denial of service via worker process exhaustion. Bandit.HTTP1.Socket.do_read_chunked_data!/5 in lib/bandit/http1/socket.ex terminates only when the last-chunk line 0\\r\\n is followed immediately by the empty trailer line \\r\\n. RFC 9112 §7.1.2 permits zero or more trailer fields between them."
+    },
+    {
+      "id": "CVE-2026-54340",
+      "published": "2026-07-17",
+      "cvss_score": 7.5,
+      "cvss_version": "3.1",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-54340",
+      "matched_keywords": [
+        "slowloris"
+      ],
+      "text": "CVE-2026-54340 (CVSS 3.1 base score 7.5, high). h2o is an HTTP server with support for HTTP/1.x, HTTP/2 and HTTP/3. Prior to commit 9265bdd, there is an HTTP/2 state amplification issue that combines HPACK decompression amplification with Slowloris-style stream stalling. Amplified decoded header state can be retained by stalled HTTP/2 streams, and depending on the configuration, additional limits are needed to bound decoded header state and prevent attack. This issue has been fixed by commit 9265bdd."
+    },
+    {
+      "id": "CVE-2026-54556",
+      "published": "2026-08-26",
+      "cvss_score": 8.2,
+      "cvss_version": "4.0",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-54556",
+      "matched_keywords": [
+        "HTTP/2 denial of service"
+      ],
+      "text": "CVE-2026-54556 (CVSS 4.0 base score 8.2, high). Http4s is a Scala interface for HTTP services. Prior to 0.23.35 and 1.0.0-M47, an unauthenticated HTTP/2 peer can cause an out-of-memory denial of service in the Ember backend with HTTP/2 enabled. The Hpack wrapper in ember-core/shared/src/main/scala/org/http4s/ember/core/h2/Hpack.scala concatenates HEADERS and CONTINUATION frame fragments and decodes them into a single List, but maxHeaderSize accounting does not include indexed headers or HPACK per-header overhead."
+    },
+    {
+      "id": "CVE-2026-59248",
+      "published": "2026-07-28",
+      "cvss_score": 8.7,
+      "cvss_version": "4.0",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-59248",
+      "matched_keywords": [
+        "HTTP/2 denial of service"
+      ],
+      "text": "CVE-2026-59248 (CVSS 4.0 base score 8.7, high). Allocation of resources without limits vulnerability in ninenines cowlib allows an unauthenticated remote HTTP/2 or HTTP/3 peer to exhaust memory on the vulnerable server (or client) and cause a denial of service."
+    },
+    {
+      "id": "CVE-2026-60000",
+      "published": "2026-07-08",
+      "cvss_score": 7.5,
+      "cvss_version": "3.1",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-60000",
+      "matched_keywords": [
+        "OpenSSH denial of service"
+      ],
+      "text": "CVE-2026-60000 (CVSS 3.1 base score 7.5, high). sshd in OpenSSH before 10.4 allows remote attackers to cause a denial of service (resource consumption from excessive authentication attempts) because MaxAuthTries was mishandled for GSSAPIAuthentication."
+    },
+    {
+      "id": "CVE-2026-77622",
+      "published": "2026-11-05",
+      "cvss_score": 8.2,
+      "cvss_version": "4.0",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-77622",
+      "matched_keywords": [
+        "command and control server"
+      ],
+      "text": "CVE-2026-77622 (CVSS 4.0 base score 8.2, high). Sliver is a command and control framework. Prior to 1.7.6, an HTTP(S) listener using the PNG encoder accepts attacker-controlled PNG dimensions without an effective decoded-size or pixel limit in util/encoders/images.go, while the listener nonce space implemented in server/encoders/encoders.go is small enough to search remotely."
+    },
+    {
+      "id": "CVE-2026-81191",
+      "published": "2026-12-09",
+      "cvss_score": 7.5,
+      "cvss_version": "3.1",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-81191",
+      "matched_keywords": [
+        "HTTP proxy denial of service"
+      ],
+      "text": "CVE-2026-81191 (CVSS 3.1 base score 7.5, high). Micronaut gRPC provides integration between Micronaut and gRPC. From 4.11.0 to before 4.13.0 and 5.0.1, the JSON-to-gRPC proxy in the protobuff-json-support module collects server-streaming responses in memory without any limit on message count or size before returning the HTTP response. GrpcProxyController exposes POST /{serviceName}/{methodName} under the configurable grpc-json path and forwards the caller-selected service, method, and JSON body to GrpcProxyService."
+    },
+    {
+      "id": "CVE-2026-82210",
+      "published": "2026-10-21",
+      "cvss_score": 7.5,
+      "cvss_version": "3.1",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-82210",
+      "matched_keywords": [
+        "Apache HTTP Server denial of service"
+      ],
+      "text": "CVE-2026-82210 (CVSS 3.1 base score 7.5, high). Enforceable assertion in the streaming feature of Apache bRPC (version < 1.18.0) on all platforms allows a remote attacker to crash the server process by sending a malformed stream feedback frame. Root Cause: When handling FRAME_TYPE_FEEDBACK frames, bRPC calls Stream::SetRemoteConsumed() which contains CHECK(_cur_buf_size > 0) and unconditionally asserts CHECK(buf.IsEmpty()) on the frame payload."
+    },
+    {
+      "id": "CVE-2026-83536",
+      "published": "2026-10-12",
+      "cvss_score": 5.3,
+      "cvss_version": "3.1",
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-83536",
+      "matched_keywords": [
+        "slow HTTP denial of service"
+      ],
+      "text": "CVE-2026-83536 (CVSS 3.1 base score 5.3, medium). A flaw was found in openstack-network-exporter. The HTTP server within the component is configured without essential timeout settings, such as ReadHeaderTimeout. This vulnerability allows an unauthenticated, remote attacker to initiate multiple slow HTTP header connections. By trickling header bytes, the attacker can exhaust server resources, specifically file descriptors, leading to a Denial of Service (DoS) that prevents legitimate Prometheus metric scraping and alerting."
+    },
+    {
+      "id": "CVE-2026-84786",
+      "published": "2026-11-18",
+      "cvss_score": 7.5,
+      "cvss_version": "3.1",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-84786",
+      "matched_keywords": [
+        "SMTP server denial of service"
+      ],
+      "text": "CVE-2026-84786 (CVSS 3.1 base score 7.5, high). Issue summary: A DANE-enabled TLS client may crash by dereferencing a NULL pointer when processing an unusual combination of certificate and TLSA records. Impact summary: The impact is limited to a client crash (potential Denial of Service)."
+    },
+    {
+      "id": "CVE-2026-85729",
+      "published": "2026-12-10",
+      "cvss_score": 7.5,
+      "cvss_version": "3.1",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-85729",
+      "matched_keywords": [
+        "slowloris"
+      ],
+      "text": "CVE-2026-85729 (CVSS 3.1 base score 7.5, high). TinyWeb is a web server for Windows written in Delphi. Prior to 2.05, TinyWeb's TSocket.Destroy method decrements the global SocksCount value for sockets that were never counted after startup or CMaxConnections rejection, causing the counter to drift below the true number of live connections."
+    },
+    {
+      "id": "CVE-2026-87827",
+      "published": "2026-09-09",
+      "cvss_score": 10.0,
+      "cvss_version": "4.0",
+      "severity": "CRITICAL",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-87827",
+      "matched_keywords": [
+        "botnet"
+      ],
+      "text": "CVE-2026-87827 (CVSS 4.0 base score 10.0, critical). Certain KGUARD DVR devices running vulnerable firmware expose a system command execution service on all network interfaces without requiring authentication. A remote unauthenticated attacker with network access to the affected service can execute arbitrary system commands on the device, potentially resulting in complete compromise of the DVR."
+    },
+    {
+      "id": "CVE-2026-91043",
+      "published": "2026-09-28",
+      "cvss_score": 8.2,
+      "cvss_version": "4.0",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-91043",
+      "matched_keywords": [
+        "HTTP/2 denial of service"
+      ],
+      "text": "CVE-2026-91043 (CVSS 4.0 base score 8.2, high). Allocation of Resources Without Limits or Throttling vulnerability in elixir-mint mint allows a malicious HTTP/2 server to exhaust memory on the client host and cause a denial of service. Mint.HTTP2 enforces the client's max_header_list_size setting only on the compressed size of an inbound header block, while RFC 9113 section 6.5.2 defines the limit on the decoded header list."
+    },
+    {
+      "id": "CVE-2026-101901",
+      "published": "2026-09-28",
+      "cvss_score": 8.2,
+      "cvss_version": "4.0",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-101901",
+      "matched_keywords": [
+        "HTTP/2 denial of service"
+      ],
+      "text": "CVE-2026-101901 (CVSS 4.0 base score 8.2, high). Axios is a promise-based HTTP client for the browser and Node.js. From 1.13.0 until 1.20.0, Http2Sessions does not install adequate error handling for a ClientHttp2Session during Axios HTTP/2 session initialization or reuse. A request uses httpVersion: 2 and the ClientHttp2Session emits an error during session initialization or reuse. The unhandled session error escapes normal Promise rejection handling. The uncaught error can terminate the Node.js process and cause denial of service."
+    },
+    {
+      "id": "CVE-2026-102509",
+      "published": "2026-09-30",
+      "cvss_score": 8.7,
+      "cvss_version": "4.0",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-102509",
+      "matched_keywords": [
+        "Apache HTTP Server denial of service"
+      ],
+      "text": "CVE-2026-102509 (CVSS 4.0 base score 8.7, high). Memory Allocation with Excessive Size Value, Allocation of Resources Without Limits, and Uncontrolled Recursion in the Java implementation of Apache PLC4X (PLC4J) allow a malicious or impersonated device to exhaust the memory or stack of the client application, causing a denial of service."
+    },
+    {
+      "id": "CVE-2026-105103",
+      "published": "2026-12-04",
+      "cvss_score": 9.8,
+      "cvss_version": "3.1",
+      "severity": "CRITICAL",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-105103",
+      "matched_keywords": [
+        "command and control server"
+      ],
+      "text": "CVE-2026-105103 (CVSS 3.1 base score 9.8, critical). A backdoor in Elinktek UZ801 4G LTE USB Dongle firmware UFI003S_V03_ZX_DD_250226 and earlier allows the manufacturer to maintain persistent remote control over all sold devices via a Command and Control server (imei.elinktek.cn:8090). The device automatically connects to the C2 server every 24 hours and transmits device telemetry including IMEI, ICCID, MAC address, serial number, firmware version, and WiFi SSID."
+    },
+    {
+      "id": "CVE-2026-115482",
+      "published": "2026-10-22",
+      "cvss_score": 7.5,
+      "cvss_version": "3.1",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-115482",
+      "matched_keywords": [
+        "amplification attack"
+      ],
+      "text": "CVE-2026-115482 (CVSS 3.1 base score 7.5, high). In lsquic before 4.9.0, the HTTP/3 implementation can use an excessive amount of memory because the number of buffered header sets is not limited, as demonstrated by a QPACK amplification attack. This is related to header_out_dynamic_entry and es_max_header_list_size."
+    },
+    {
+      "id": "CVE-2026-119235",
+      "published": "2026-11-11",
+      "cvss_score": 7.5,
+      "cvss_version": "3.1",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-119235",
+      "matched_keywords": [
+        "HTTP proxy denial of service"
+      ],
+      "text": "CVE-2026-119235 (CVSS 3.1 base score 7.5, high). proxygen's QPACK decoder enforced its size limit on a string literal in an encoder-stream instruction only after the entire literal had been received. A remote, unauthenticated HTTP/3 peer could send an insert instruction on the QPACK encoder stream that declares an arbitrarily large literal and then keep sending data, causing the decoder to buffer it without bound for the lifetime of the connection and exhaust memory, leading to denial of service."
+    },
+    {
+      "id": "CVE-2026-119237",
+      "published": "2026-11-11",
+      "cvss_score": 7.5,
+      "cvss_version": "3.1",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-119237",
+      "matched_keywords": [
+        "HTTP proxy denial of service"
+      ],
+      "text": "CVE-2026-119237 (CVSS 3.1 base score 7.5, high). In proxygen's HTTP/3 session, when a HEADERS block referenced QPACK dynamic table entries that had not yet been received, header decoding for that stream was paused, but the session continued to read the stream from the QUIC transport. The unread data bypassed the session's ingress buffer limit, returned flow-control credit to the peer, and was re-scanned in full on every read."
+    },
+    {
+      "id": "CVE-2026-119762",
+      "published": "2026-10-30",
+      "cvss_score": 7.5,
+      "cvss_version": "3.1",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-119762",
+      "matched_keywords": [
+        "SMTP server denial of service"
+      ],
+      "text": "CVE-2026-119762 (CVSS 3.1 base score 7.5, high). Axigen Mail Server before 10.5.69, 10.6.x before 10.6.40, and 10.7.x before 10.7.2 contains an unauthenticated denial of service vulnerability caused by unbounded nesting depth when parsing SOAP/XML and JSON request bodies before authentication. Attackers can send a single deeply nested request to WebMail, WebAdmin, or WebMail Proxy listeners to exhaust the stack and crash SMTP, IMAP, POP3, and web services repeatedly."
+    },
+    {
+      "id": "CVE-2026-120667",
+      "published": "2026-12-01",
+      "cvss_score": 7.5,
+      "cvss_version": "3.1",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120667",
+      "matched_keywords": [
+        "OpenSSL denial of service"
+      ],
+      "text": "CVE-2026-120667 (CVSS 3.1 base score 7.5, high). Issue summary: An application that parses a maliciously crafted DER CRL, certificate or CSR from a buffer larger than 4 GiB may trigger a heap buffer overflow when OpenSSL re-encodes the item's cached encoding. Impact summary: An attacker who supplies a crafted CRL, certificate or CSR to an application that parses untrusted DER from a buffer larger than 4 GiB causes a heap out-of-bounds write of attacker-controlled data, crashing the process: Denial of Service."
+    },
+    {
+      "id": "CVE-2026-121737",
+      "published": "2026-11-11",
+      "cvss_score": 7.5,
+      "cvss_version": "3.1",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-121737",
+      "matched_keywords": [
+        "HTTP proxy denial of service"
+      ],
+      "text": "CVE-2026-121737 (CVSS 3.1 base score 7.5, high). When a remote, unauthenticated HTTP/1.1 client pipelined the start of a second request and then stopped reading, proxygen's coroutine-based HTTP session could free that pipelined stream while resetting the connection's streams on the resulting write timeout, then go on to use it. This can crash the server, leading to denial of service, and may allow memory corruption with further impact. This issue affects proxygen versions prior to v2026.11.09.00."
+    },
+    {
+      "id": "CVE-2026-123577",
+      "published": "2026-11-08",
+      "cvss_score": 7.5,
+      "cvss_version": "3.1",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-123577",
+      "matched_keywords": [
+        "DNS server denial of service"
+      ],
+      "text": "CVE-2026-123577 (CVSS 3.1 base score 7.5, high). Hickory DNS from 0.24.0 before 0.26.2 contains a resource exhaustion vulnerability that allows remote attackers to consume server memory via unbounded DoH request bodies. Attackers can send large request bodies over HTTP/2 or HTTP/3 to a DNS over HTTP server, causing memory exhaustion and denial of service."
+    },
+    {
+      "id": "CVE-2026-123780",
+      "published": "2026-12-01",
+      "cvss_score": 7.5,
+      "cvss_version": "3.1",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-123780",
+      "matched_keywords": [
+        "OpenSSL denial of service"
+      ],
+      "text": "CVE-2026-123780 (CVSS 3.1 base score 7.5, high). Issue summary: A peer that can make an OpenSSL TLS or DTLS server process repeated ClientHellos on the same connection, causes the server to append every message to a per-connection buffer without any limit. This happens even if the server does not use ECH (Encrypted Client Hello) support. Impact summary: An unauthenticated peer can exhaust a server's memory by sending ClientHellos that the server retains, causing Denial of Service."
+    },
+    {
+      "id": "CVE-2026-127218",
+      "published": "2026-11-16",
+      "cvss_score": 7.5,
+      "cvss_version": "3.1",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-127218",
+      "matched_keywords": [
+        "SMTP server denial of service"
+      ],
+      "text": "CVE-2026-127218 (CVSS 3.1 base score 7.5, high). Axigen Mail Server 10.3.3.67 through 10.3.3.x, 10.4.42 through 10.4.x, 10.5.29 through 10.5.x, 10.6.x before 10.6.41, and 10.7.x before 10.7.3 contains an unauthenticated denial of service vulnerability caused by uncontrolled recursion when validating query parameter and cookie values with a recursive regular expression engine before authentication in the WebAdmin and WebMail services."
+    },
+    {
+      "id": "CVE-2026-138713",
+      "published": "2026-12-02",
+      "cvss_score": 8.7,
+      "cvss_version": "4.0",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138713",
+      "matched_keywords": [
+        "SYN flood"
+      ],
+      "text": "CVE-2026-138713 (CVSS 4.0 base score 8.7, high). An algorithmic complexity vulnerability in WatchGuard Endpoint Security's SYN flood protection driver allows a remote, unauthenticated attacker to degrade or crash the system by sending specially crafted SYN packets whose source address and port values are engineered to force excessive hash collisions in the connection-tracking table."
+    },
+    {
+      "id": "CVE-2026-138782",
+      "published": "2026-12-10",
+      "cvss_score": 7.5,
+      "cvss_version": "3.1",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138782",
+      "matched_keywords": [
+        "Apache HTTP Server denial of service"
+      ],
+      "text": "CVE-2026-138782 (CVSS 3.1 base score 7.5, high). NULL pointer dereference in mod_http2 in Apache HTTP Server 2.4.47 through 2.4.71 allows an unauthenticated client to cause a denial of service (child process crash) via an HTTP/2 request whose :method pseudo-header field exceeds LimitRequestLine and is not the first field of the header block. GitHub releases of mod_http2 from v1.15.17 through v2.0.42 are vulnerable to this issue. Users are recommended to upgrade to version 2.4.72, which fixes this issue."
+    },
+    {
+      "id": "CVE-2026-140329",
+      "published": "2026-12-12",
+      "cvss_score": 8.2,
+      "cvss_version": "4.0",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140329",
+      "matched_keywords": [
+        "HTTP/2 denial of service"
+      ],
+      "text": "CVE-2026-140329 (CVSS 4.0 base score 8.2, high). Allocation of resources without limits vulnerability in elixir-mint mint allows a malicious HTTP/2 server to exhaust memory on the client host and cause a denial of service. Mint.HTTP2 bounds a pending header block by counting the bytes of its HEADERS and CONTINUATION fragments against max_header_list_size. Each fragment is a sub-binary of the socket read it arrived in, and a sub-binary longer than 64 bytes keeps that whole read alive."
+    },
+    {
+      "id": "CVE-2026-141404",
+      "published": "2026-12-10",
+      "cvss_score": 7.5,
+      "cvss_version": "3.1",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-141404",
+      "matched_keywords": [
+        "Apache HTTP Server denial of service"
+      ],
+      "text": "CVE-2026-141404 (CVSS 3.1 base score 7.5, high). Reachable assertion in mod_http2 in Apache HTTP Server 2.4.55 through 2.4.71 allows an unauthenticated client to cause a denial of service (child process abort, dropping concurrent connections) via a crafted HTTP/2 connection that sends DATA for a stream reset after the client's own GOAWAY. GitHub releases of mod_http2 from v2.0.8 through v2.0.42 are vulnerable to this issue. Users are recommended to upgrade to version 2.4.72, which fixes this issue."
+    },
+    {
+      "id": "CVE-2026-143948",
+      "published": "2026-12-09",
+      "cvss_score": 7.5,
+      "cvss_version": "3.0",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143948",
+      "matched_keywords": [
+        "OpenSSL denial of service"
+      ],
+      "text": "CVE-2026-143948 (CVSS 3.0 base score 7.5, high). A denial of service in Node.js crypto lets a remote attacker block the event loop by supplying a PEM public key that carries Proc-Type: 4,ENCRYPTED and DEK-Info headers. When parsing PUBLIC KEY, RSA PUBLIC KEY and CERTIFICATE PEM data, TryParsePublicKeyInner() in deps/ncrypto passed no password callback to OpenSSL, so OpenSSL fell back to PEM_def_callback(), which prints a pass phrase prompt and synchronously reads from the terminal or stdin."
+    },
+    {
+      "id": "CVE-2026-154030",
+      "published": "2026-12-16",
+      "cvss_score": 8.7,
+      "cvss_version": "4.0",
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154030",
+      "matched_keywords": [
+        "HTTP/2 denial of service"
+      ],
+      "text": "CVE-2026-154030 (CVSS 4.0 base score 8.7, high). In Eclipse Grizzly versions before 5.0.4, the HTTP/2 server limits neither the number of CONTINUATION frames in a header block nor the rate of control frames such as PING, SETTINGS and PRIORITY or of frames without payload."
+    }
+  ]
+}

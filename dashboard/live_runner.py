@@ -1,5 +1,8 @@
 """
 dashboard/live_runner.py
+SUPERSEDED. The dashboard does not use this file any more, see graph_demo.py. It stays because the leak tests in
+tests/test_core.py and scripts/run_rag_evaluation.py import it.
+
 Ephemeral in-memory execution pipeline for Live Demo Mode.
 Runs live inference calls against config.MODEL_NAME (Groq API) or a local Ollama model.
 CRITICAL: NEVER writes to results/ or disk. Results are logged to demo/logs/live_audit.json only.
