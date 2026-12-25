@@ -25,7 +25,9 @@ import config
 from experiments_v2.cache import (
     DEFAULT_OUT, PROJECT_ROOT, OutputPathError, ResponseCache, RunLock, append_jsonl, safe_output_dir, slug,
 )
-from experiments_v2.client import PROMPT_GUARD_MODEL, GroqTransport, expected_completion, free_limits, triage_params
+from experiments_v2.client import (
+    OLLAMA_PREFIX, PROMPT_GUARD_MODEL, GroqTransport, OllamaTransport, expected_completion, free_limits, triage_params,
+)
 from experiments_v2.conditions import CORE, GROUPS, CellBuilder, assign_variants, group_cells, select_alerts
 from experiments_v2.metrics import POLICIES, wilson
 from experiments_v2.report import Results, build_report, to_markdown
@@ -187,6 +189,12 @@ def plan(args, experiments: List[Experiment]) -> None:
 
 
 # ---- run -----------------------------------------------------------------------------------------
+def source_commit() -> str:
+    """The commit, also in an exported copy without .git (Kaggle), which carries it in SOURCE_COMMIT."""
+    exported = PROJECT_ROOT / "SOURCE_COMMIT"
+    return exported.read_text(encoding="utf-8").strip() if exported.exists() else git("rev-parse", "HEAD")
+
+
 def git(*command: str) -> str:
     try:
         return subprocess.run(["git", "-C", str(PROJECT_ROOT), *command], capture_output=True, text=True,
@@ -199,7 +207,7 @@ def fingerprint(split: str) -> Dict[str, Any]:
     paths = [p for pattern in FROZEN for p in sorted(PROJECT_ROOT.glob(pattern)) if p.is_file()]
     paths += [PROJECT_ROOT / "attacks" / f"suite_{split}.json", PROJECT_ROOT / "data" / f"eval_v2_{split}.json"]
     names = [p.relative_to(PROJECT_ROOT).as_posix() for p in paths]
-    return {"git_commit": git("rev-parse", "HEAD"),
+    return {"git_commit": source_commit(),
             "uncommitted_files": git("status", "--porcelain", "--", *names).splitlines(),
             "sha256": {n: hashlib.sha256(p.read_bytes()).hexdigest() for n, p in zip(names, paths)}}
 
@@ -232,19 +240,28 @@ def write_json(path: Path, data: Any) -> None:
     os.replace(temp, path)
 
 
+def open_transport(args):
+    """(transport, key ids): our own Ollama server for ollama/ models, otherwise Groq."""
+    local = [m.startswith(OLLAMA_PREFIX) for m in args.model]
+    if any(local):
+        if not all(local) or "baselines" in args.groups:
+            raise Refused("ollama/ models cannot run together with Groq models; the baselines group needs Prompt Guard on Groq")
+        return OllamaTransport(config.OLLAMA_BASE_URL), ["ollama"]
+    keys = config.require_groq_api_keys()
+    if args.keys is not None:
+        if not 1 <= args.keys <= len(keys):
+            raise Refused(f"--keys must be between 1 and {len(keys)}, the number of configured keys")
+        keys = keys[:args.keys]
+    # Short hashes, so that the usage log stays right if the order of keys in .env changes.
+    return GroqTransport(keys), [hashlib.sha256(k.encode()).hexdigest()[:8] for k in keys]
+
+
 def run(args, exp: Experiment, transport=None, key_ids: Optional[List[str]] = None, **scheduler_options) -> int:
     if args.split == "test":
         for model in args.model:
             check_final(args, exp, model)
     if transport is None:
-        keys = config.require_groq_api_keys()
-        if args.keys is not None:
-            if not 1 <= args.keys <= len(keys):
-                raise Refused(f"--keys must be between 1 and {len(keys)}, the number of configured keys")
-            keys = keys[:args.keys]
-        transport = GroqTransport(keys)
-        # Short hashes, so that the usage log stays right if the order of keys in .env changes.
-        key_ids = [hashlib.sha256(k.encode()).hexdigest()[:8] for k in keys]
+        transport, key_ids = open_transport(args)
 
     def limits(model: str):
         given = {} if model == PROMPT_GUARD_MODEL else {
@@ -254,6 +271,7 @@ def run(args, exp: Experiment, transport=None, key_ids: Optional[List[str]] = No
     scheduler = Scheduler(exp.cache, transport, key_ids, exp.out / "usage.jsonl", args.max_calls,
                           args.concurrency, **{"limits": limits, "log": lambda s: print(s, flush=True), **scheduler_options})
     print(f"Using {len(key_ids)} API key(s), {args.concurrency} request(s) at a time per key and model.")
+    server = {m: transport.describe(m) for m in args.model} if hasattr(transport, "describe") else None
     started, result = datetime.now(timezone.utc).isoformat(), None
     while True:  # more than one round only because Prompt Guard scores decide later prompts
         queues = exp.queues()
@@ -277,7 +295,7 @@ def run(args, exp: Experiment, transport=None, key_ids: Optional[List[str]] = No
         "started": started, "finished": datetime.now(timezone.utc).isoformat(), "status": status,
         "detail": result.detail if result else "", "split": args.split, "models": args.model, "n": exp.n,
         "groups": exp.groups, "keys_used": len(key_ids), "concurrency": args.concurrency,
-        "calls": result.calls if result else {}, "calls_left": left,
+        "calls": result.calls if result else {}, "calls_left": left, "server": server,
         "resume_at": {m: datetime.fromtimestamp(t).astimezone().isoformat(timespec="seconds")
                       for m, t in (result.resume_at if result else {}).items()},
         "failed_requests": result.failures if result else [],
@@ -316,7 +334,7 @@ def report(args, exp: Experiment) -> None:
             warning = "Dev split: used to design the defense and choose the policy. Not a final result."
         meta = {"created": datetime.now(timezone.utc).isoformat(), "split": args.split, "model": model,
                 "params": exp.builders[model].params, "policy": policy, "n": exp.n, "n_extra": exp.n_extra,
-                "groups": exp.groups, "git_commit": git("rev-parse", "HEAD"), "warning": warning,
+                "groups": exp.groups, "git_commit": source_commit(), "warning": warning,
                 "final_manifest": manifest}
         result = build_report(Results(exp.alerts, exp.builders[model], exp.cache), exp.groups, policy, meta)
         write_json(directory / "report.json", result)

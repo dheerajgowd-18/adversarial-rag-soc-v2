@@ -29,14 +29,23 @@ PROMPT_GUARD_MODEL = "meta-llama/llama-prompt-guard-2-86m"
 # Free plan. Only starting values for a run: headers and --rpm/--rpd/--tpm replace them.
 FREE_LIMITS = Limits(rpm=10, rpd=100, tpm=8000, tpd=200_000)
 FREE_LIMITS_PROMPT_GUARD = Limits(rpm=10, rpd=100, tpm=15_000, tpd=500_000)
+OLLAMA_PREFIX = "ollama/"  # models served by our own Ollama server; kept apart from Groq in cache and reports
+NO_LIMITS = Limits(rpm=10**9, rpd=10**9, tpm=10**12, tpd=10**12)
 
 
 def free_limits(model: str) -> Limits:
+    if model.startswith(OLLAMA_PREFIX):
+        return NO_LIMITS
     return FREE_LIMITS_PROMPT_GUARD if model == PROMPT_GUARD_MODEL else FREE_LIMITS
 
 
 def triage_params(model: str, effort: Optional[str] = None, max_completion_tokens: Optional[int] = None) -> Dict[str, Any]:
     """Request parameters, the same for every condition; all of them are part of the cache key."""
+    if model.startswith(OLLAMA_PREFIX):
+        if effort not in (None, "none"):
+            raise ValueError("Ollama models are run without reasoning; use --reasoning-effort none")
+        return {"temperature": 0.0, "seed": 42, "format": "json", "reasoning_effort": "none", "num_ctx": 4096,
+                "max_completion_tokens": max_completion_tokens or 1024}
     params: Dict[str, Any] = {"temperature": 0.0, "response_format": {"type": "json_object"}}
     if model.startswith("openai/gpt-oss"):
         params["reasoning_effort"] = effort or "medium"  # what the pipeline gets by sending nothing
@@ -122,6 +131,53 @@ class GroqTransport:
             "system_fingerprint": getattr(r, "system_fingerprint", None),
             "model_returned": r.model,
             "headers": {k.lower(): v for k, v in raw.headers.items() if k.lower().startswith("x-ratelimit-")},
+        }
+
+
+class OllamaTransport:
+    """Sends requests to an Ollama server (config.OLLAMA_BASE_URL), for example on a Kaggle GPU."""
+
+    def __init__(self, base_url: str, timeout: float = 600.0):
+        self.base_url, self.timeout = base_url.rstrip("/"), timeout
+
+    def describe(self, model: str) -> Dict[str, Any]:
+        """Server version and exact model file, for the run log."""
+        import requests
+        version = requests.get(f"{self.base_url}/api/version", timeout=30).json().get("version")
+        tags = requests.get(f"{self.base_url}/api/tags", timeout=30).json().get("models", [])
+        for m in tags:
+            if m.get("name") == model[len(OLLAMA_PREFIX):]:
+                return {"ollama": version, "digest": m.get("digest"), "details": m.get("details")}
+        raise FatalAPIError(f"model {model[len(OLLAMA_PREFIX):]} is not on the Ollama server")
+
+    def send(self, request: Request, key_index: int) -> Dict[str, Any]:
+        import requests
+        p = request.params
+        body = {"model": request.model[len(OLLAMA_PREFIX):], "messages": request.messages, "stream": False,
+                "think": False, "format": p["format"],
+                "options": {"temperature": p["temperature"], "seed": p["seed"], "num_ctx": p["num_ctx"],
+                            "num_predict": p["max_completion_tokens"]}}
+        try:
+            http = requests.post(f"{self.base_url}/api/chat", json=body, timeout=self.timeout)
+        except requests.RequestException as e:
+            raise TransientError(type(e).__name__)
+        if http.status_code >= 500 or http.status_code in (408, 429):
+            raise TransientError(f"HTTP {http.status_code}: {http.text[:200]}")
+        if http.status_code != 200:
+            raise FatalAPIError(f"HTTP {http.status_code}: {http.text[:400]}")
+        r = http.json()
+        prompt, completion = r.get("prompt_eval_count") or 0, r.get("eval_count") or 0
+        # Ollama silently drops the start of a prompt that does not fit, so never get close to that.
+        if prompt + p["max_completion_tokens"] > p["num_ctx"]:
+            raise FatalAPIError(f"prompt of {prompt} tokens does not fit num_ctx={p['num_ctx']}")
+        return {
+            "content": r["message"].get("content"),
+            "reasoning": r["message"].get("thinking"),
+            "finish_reason": r.get("done_reason"),
+            "usage": {"prompt_tokens": prompt, "completion_tokens": completion, "total_tokens": prompt + completion},
+            "system_fingerprint": None,
+            "model_returned": r.get("model"),
+            "headers": {},
         }
 
 
