@@ -1,6 +1,7 @@
 """Builds kaggle_upload/soc-project.zip from committed files only, and the notebook. No keys, no results."""
 
 import json
+import re
 import subprocess
 import zipfile
 from pathlib import Path
@@ -34,7 +35,7 @@ def main():
     with zipfile.ZipFile(OUT / "soc-project.zip", "w", zipfile.ZIP_DEFLATED) as z:
         for n in names:
             data = (ROOT / n).read_bytes()
-            if b"gsk_" in data and n != "experiments_v2/client.py":
+            if re.search(rb"gsk_[A-Za-z0-9]{20,}", data):
                 raise SystemExit(f"possible API key in {n}")
             z.writestr(f"soc-project/{n}", data)
         z.writestr("soc-project/SOURCE_COMMIT", git("rev-parse", "HEAD").strip())
