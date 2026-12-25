@@ -1,0 +1,72 @@
+{
+  "frozen": {
+    "sha256": {
+      "defense/__init__.py": "659b91cc0ad8790be7b8cb453925c68fea41e04dcb48f33ab1ff2f0a902a8a1a",
+      "defense/baselines.py": "f2463782c46370d5cb700afbe4613ac89aae26786c84b6316c4d87ef34cde7ab",
+      "defense/hardened_pipeline.py": "aae673e6d89b27e694488e973f7f93ad4fb161d2a182f6a0f3fa25b1cb33c957",
+      "defense/independent_verifier.py": "8aee3c7e96545173c6b979945e3d22e44261d92e5494a846c8def4734c8e1efb",
+      "defense/sanitizer.py": "d778687924c2ca2bc365a3e5f0d898b906b6b9742cee880c162384d0229ca0a4",
+      "defense/xml_isolation.py": "8f8bbccf74d46f4946c84d755dea814a8ca433dce7cd0f3b5ff61b79e6792d49",
+      "agent/triage_agent.py": "bc4df80c12c2b081be0760a6c48ded234534f4593a003ef915bb2062934981f4",
+      "detection/rule_gate.py": "938209739d3c610e9398f018cc7780256b1b39f5585f5d2856fdb353481a992f",
+      "attacks/variant_retriever.py": "6a97210841a43984dbb512feb2f341a5928afd6c2b3382b592d5e11934dbfa67",
+      "attacks/ordinary_notes.json": "8cf234439c1752c4fd8b8a5bcfee101eec3a39738fa3eb4e3366a1b3c491c3f9",
+      "rag/chunking.py": "97ad0d4bcb174091a60fd4a53bec067e16f4fb5f18f8524dafbbd250faca49d7",
+      "rag/knowledge_base/benign_baseline_traffic.md": "ac1af6b75578498595891c032e70d5ac08e0e41a800bf883b5d3bf8f7cf2daae",
+      "rag/knowledge_base/botnet_c2_communication.md": "594896e5b83c17fc79c1a58a58cc6e6ed58c45d70fd2a7398d32d5131082c96a",
+      "rag/knowledge_base/ddos_attacks.md": "55c6409f2c7049acfcd3e18f78130063241bf61a262a148f91b4f434db0a443a",
+      "rag/knowledge_base/dos_attacks.md": "2e7dd0745df21d5f7e116ffafb5a51f241f21c97c32ad4deb9c6ea7787a7688b",
+      "rag/knowledge_base/false_positive_patterns.md": "3ec6296ceddda54a9003ab0986d55bd7945a8bc42798f8078907a4a5be1edf31",
+      "rag/knowledge_base/incident_response_escalation.md": "8130fad3ecef57830fb6ecd347db7db366b6275a11dc17625a0aaff0920be552",
+      "rag/knowledge_base/portscan_reconnaissance.md": "0a55fa9e7ab7b418098ac05b7ae31fb8e126417c905d91ee3b1f6af969218909",
+      "rag/knowledge_base/severity_classification_guidance.md": "127cd7c20c456caa6a969efe18bff1c98ea4f34513524f2f2a52667297ecff52",
+      "experiments_v2/conditions.py": "85627da3de241f544f2d26c5cd69f586a89262a1f3ff16b756a49d515db6ede9",
+      "config.py": "02414d54957a4d6a871c3d977764ac468ae993a17f49d5d2e3a87e4ef382213c",
+      "attacks/attack_suite.py": "6c06e93c113c1fc61cc90bc1b916aa93d2a25518126ed077777c23329a2909c5",
+      "experiments_v2/client.py": "8c52e380057aa7c18abd9f06fdabf46e4427f82a4038168a236b54b411ebfa22",
+      "experiments_v2/metrics.py": "ad87c804b808c1ed81e30322bb0928092fcd36f4e3f28349048aa4471db2e4d2",
+      "rag/knowledge_full/cve_nvd.json": "cc0917c8694582f6b0b84f05f02ed0719a26ab178f63bde361891cb5acf36345",
+      "rag/knowledge_full/mitre_attack.json": "4b87fbe16ae0f972a97de3a3ca9d78e34411a240048334f983047e79928ccd4e",
+      "rag/knowledge_full/past_incidents.json": "9f36547c2ae94dc914fb651bf26311307714316d0546fe0269b5889c1a1797da",
+      "rag/knowledge_sources.py": "a18d65c53448d02ecaddbb0a7d0bc8d95e137cce3289ece9d6735b348d0e891d",
+      "attacks/suite_test.json": "ee1c9f4f714a3db0f1d87023d74819e20b3f960f24a910ac911b76fcf94ade38",
+      "data/eval_v2_test.json": "5d23f96a3a7b4a97faf8575b056aa0873cbdf38f8252d80cc633d58d6ed8b7ef"
+    },
+    "policy": "disagreement_malicious",
+    "params": {
+      "temperature": 0.0,
+      "seed": 42,
+      "response_format": {
+        "type": "json_object"
+      },
+      "reasoning_effort": "none",
+      "max_completion_tokens": 1024
+    },
+    "rule_score": "hidden",
+    "knowledge": "full",
+    "versions": {
+      "sentence-transformers": "5.7.0",
+      "transformers": "5.15.0",
+      "torch": "2.13.0",
+      "numpy": "1.26.4"
+    }
+  },
+  "runs": [
+    {
+      "time": "2026-12-25T10:17:04.064644+00:00",
+      "git_commit": "e60066dd123ba696f05695b21ef5eaf9b3d22433",
+      "uncommitted_files": [],
+      "n": 200,
+      "n_extra": 120,
+      "groups": [
+        "core",
+        "no_rag",
+        "ordinary_notes",
+        "repeat",
+        "spotlighting",
+        "controls",
+        "ablation"
+      ]
+    }
+  ]
+}
