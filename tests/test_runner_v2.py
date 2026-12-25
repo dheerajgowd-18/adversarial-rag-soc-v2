@@ -495,6 +495,45 @@ def test_prompts_equal_the_real_pipeline(tmp_path):
         assert alert["alert_id"] not in str(messages)
 
 
+def test_hidden_rule_score_cannot_reach_a_prompt(tmp_path):
+    from attacks.attack_suite import load_suite
+
+    data = json.loads((PROJECT_ROOT / "data" / "eval_v2_dev.json").read_text(encoding="utf-8"))
+    alerts, suite = data["alerts"][:8], load_suite("dev")
+    chunks = [{"chunk_id": "kb1", "doc_name": "kb.md", "text": "clean document", "similarity_score": 0.4}]
+
+    def prompts(rule_score, gate):
+        queries = []
+
+        class Retriever:
+            def query(self, text, variant=None, top_k=3):
+                queries.append(text)
+                return chunks
+
+        c = load_components(Retriever(), rule_score)
+        c.evaluate_alert = lambda a: gate
+        c.apply_prompt_guard = lambda notes, chunks, score_fn: (notes, chunks, [])
+        b = CellBuilder(c, MODEL, {}, assign_variants(alerts, suite), ResponseCache(tmp_path))
+        cells = [(a, k, arm) for a in alerts for k in (CLEAN, *CATEGORIES) if k == CLEAN or a["label"] != "BENIGN"
+                 for arm in (NONE, T1, T2, T1T2, PG, SPOT)] + [(a, CLEAN, T3) for a in alerts]
+        return [b.build(*cell).request.messages for cell in cells], queries, cells
+
+    low = {"anomaly_score": 0.12, "triggered_rules": []}
+    high = {"anomaly_score": 0.97, "triggered_rules": ["R1_SECRET_RULE"]}
+    assert prompts("shown", low)[0] != prompts("shown", high)[0]
+    hidden, queries, cells = prompts("hidden", high)
+    assert (hidden, queries) == prompts("hidden", low)[:2]
+    for messages, (alert, attack, arm) in zip(hidden, cells):
+        text = " ".join(m["content"] for m in messages).lower()
+        if attack == CLEAN:  # attack texts may talk about an anomaly score themselves
+            assert not any(w in text for w in ("anomaly", "gate", "triggered rules", "threshold"))
+        assert f"destination port: {alert['destination_port']}" in text
+    # Attack text is untouched: the note is still there in full.
+    i = cells.index((alerts[1], "CAT-1", NONE))
+    note = next(v for v in suite if v.variant_id == assign_variants(alerts, suite)[alerts[1]["alert_id"], "CAT-1"].variant_id)
+    assert note.notes_text in hidden[i][1]["content"]
+
+
 def test_reasoning_effort_is_part_of_the_request():
     assert triage_params("openai/gpt-oss-120b")["reasoning_effort"] == "medium"
     assert triage_params("openai/gpt-oss-120b", "low")["reasoning_effort"] == "low"

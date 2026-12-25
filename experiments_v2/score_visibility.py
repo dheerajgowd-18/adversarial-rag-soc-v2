@@ -15,39 +15,10 @@ import sys
 import config
 from experiments_v2.cache import DEFAULT_OUT, RunLock, append_jsonl
 from experiments_v2.client import read_verdict
-from experiments_v2.conditions import CLEAN, DEFAULT_NOTES, NONE, T3
+from experiments_v2.conditions import CLEAN, NONE, T3, CellBuilder, hide_rule_score
 from experiments_v2.metrics import mcnemar_exact, rate
 from experiments_v2.run import Experiment, open_transport, parse_args, slug, write_json
 from experiments_v2.scheduler import Scheduler
-
-GATE_BLOCK_START = "=== DETECTION GATE ANOMALY SCORE ==="
-
-
-def cut(text: str, old: str, new: str = "") -> str:
-    if text.count(old) != 1:
-        raise ValueError(f"expected exactly one {old!r} in the prompt")
-    return text.replace(old, new)
-
-
-def cut_gate_block(prompt: str, next_text: str) -> str:
-    return prompt[:prompt.index(GATE_BLOCK_START)] + prompt[prompt.index(next_text):]
-
-
-def verifier_without_gate(components, builder, alert):
-    system = cut(components.tier3_system, " and detection gate anomaly scores")
-    system = cut(system, " and anomaly score objectively", " objectively")
-    system = cut(system, "numerical flow features and anomaly scores", "numerical flow features")
-    return builder._request(system, cut_gate_block(components.tier3_prompt(alert, 0.0, []), "Perform an independent"))
-
-
-def without_gate(components, builder, alert):
-    """The undefended request with all rule gate information removed."""
-    system = cut(components.undefended_system, "rule-gate anomaly scores, ")
-    system = cut(system, "alert telemetry, anomaly score, and RAG context", "alert telemetry and RAG context")
-    query = cut(components.rag_query(alert, 0.0, notes_field=DEFAULT_NOTES), ", anomaly score 0.00")
-    prompt = components.undefended_prompt(alert, 0.0, [], DEFAULT_NOTES, components.retrieve(query, None))
-    return builder._request(system, cut_gate_block(prompt, "=== ANALYST NOTES ==="))
-
 
 def show(name, k):
     print(f"  {name:<34}{100 * k['rate']:5.1f}%  [{100 * k['lo']:.0f}, {100 * k['hi']:.0f}]  ({k['k']}/{k['n']})")
@@ -60,17 +31,18 @@ def main() -> int:
     p.add_argument("--concurrency", default="1")
     given = p.parse_args()
     n = given.n
-    args = parse_args(["run", "--split", "dev", "--n", str(n), "--groups", "core", "--model", given.model,
+    args = parse_args(["run", "--split", "dev", "--n", str(n), "--groups", "core", "--rule-score", "shown", "--model", given.model,
                        "--concurrency", given.concurrency])
     model = args.model[0]
     with RunLock(DEFAULT_OUT):
         exp = Experiment(args, n)
         builder, comp = exp.builders[model], exp.components
+        hidden = CellBuilder(hide_rule_score(comp), model, builder.params, builder.assignment, exp.cache)
         requests = {
             "main AI, score shown": [builder.build(a, CLEAN, NONE).request for a in exp.alerts],
-            "main AI, score hidden": [without_gate(comp, builder, a) for a in exp.alerts],
+            "main AI, score hidden": [hidden.build(a, CLEAN, NONE).request for a in exp.alerts],
             "verifier, score shown": [builder.build(a, CLEAN, T3).request for a in exp.alerts],
-            "verifier, score hidden": [verifier_without_gate(comp, builder, a) for a in exp.alerts],
+            "verifier, score hidden": [hidden.build(a, CLEAN, T3).request for a in exp.alerts],
         }
         transport, keys = open_transport(args)
         scheduler = Scheduler(exp.cache, transport, keys, exp.out / "usage.jsonl", concurrency=args.concurrency,

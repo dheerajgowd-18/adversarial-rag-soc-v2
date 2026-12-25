@@ -232,7 +232,7 @@ def poison_table(entries) -> List[str]:
 def to_markdown(report: Dict[str, Any]) -> str:
     meta = report["meta"]
     out = [f"# V2 results: {meta['split']} split, {meta['model']}", "",
-           f"Parameters: `{json.dumps(meta['params'])}`. Tier-3 combination policy: `{meta['policy']}`. "
+           f"Parameters: `{json.dumps(meta['params'])}`. Rule gate score in the prompts: **{meta['rule_score']}**. Tier-3 combination policy: `{meta['policy']}`. "
            f"API keys used: {len(report['usage'].get('keys_used', []))}.", ""]
     if meta.get("warning"):
         out += [f"**{meta['warning']}**", ""]

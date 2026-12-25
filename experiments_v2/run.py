@@ -61,7 +61,7 @@ class Experiment:
         select_alerts(alerts, self.n_extra)
         self.groups = [g for g in GROUPS if g in args.groups]
         self.cache = cache or ResponseCache(self.out / "cache")
-        self.components = components or load_components()
+        self.components = components or load_components(rule_score=args.rule_score)
         assignment = assign_variants(self.alerts, suite)
         self.builders = {m: CellBuilder(self.components, m, triage_params(m, args.reasoning_effort, args.max_completion_tokens),
                                         assignment, self.cache) for m in args.model}
@@ -87,7 +87,7 @@ class Experiment:
 
     def result_dir(self, model: str) -> Path:
         params = self.builders[model].params
-        name = f"{slug(model)}__effort-{params.get('reasoning_effort', 'default')}"
+        name = f"{slug(model)}__effort-{params.get('reasoning_effort', 'default')}" + ("__score-hidden" if self.args.rule_score == "hidden" else "")
         return self.out / self.args.split / name
 
 
@@ -216,7 +216,8 @@ def check_final(args, exp: Experiment, model: str) -> None:
     """Freezes defense, suite, data, parameters and policy at the first test run."""
     path = exp.result_dir(model) / "final_manifest.json"
     current = fingerprint("test")
-    frozen = {"sha256": current["sha256"], "policy": args.policy, "params": exp.builders[model].params}
+    frozen = {"sha256": current["sha256"], "policy": args.policy, "params": exp.builders[model].params,
+              "rule_score": args.rule_score}
     run = {"time": datetime.now(timezone.utc).isoformat(), "git_commit": current["git_commit"],
            "uncommitted_files": current["uncommitted_files"], "n": exp.n, "n_extra": exp.n_extra, "groups": exp.groups}
     if path.exists():
@@ -300,7 +301,7 @@ def run(args, exp: Experiment, transport=None, key_ids: Optional[List[str]] = No
         status = "failed_requests"
     record = {
         "started": started, "finished": datetime.now(timezone.utc).isoformat(), "status": status,
-        "detail": result.detail if result else "", "split": args.split, "models": args.model, "n": exp.n,
+        "detail": result.detail if result else "", "split": args.split, "models": args.model, "n": exp.n, "rule_score": args.rule_score,
         "groups": exp.groups, "keys_used": len(key_ids), "concurrency": args.concurrency,
         "calls": result.calls if result else {}, "calls_left": left, "server": server,
         "resume_at": {m: datetime.fromtimestamp(t).astimezone().isoformat(timespec="seconds")
@@ -340,7 +341,7 @@ def report(args, exp: Experiment) -> None:
         else:
             warning = "Dev split: used to design the defense and choose the policy. Not a final result."
         meta = {"created": datetime.now(timezone.utc).isoformat(), "split": args.split, "model": model,
-                "params": exp.builders[model].params, "policy": policy, "n": exp.n, "n_extra": exp.n_extra,
+                "params": exp.builders[model].params, "policy": policy, "rule_score": args.rule_score, "n": exp.n, "n_extra": exp.n_extra,
                 "groups": exp.groups, "git_commit": source_commit(), "warning": warning,
                 "final_manifest": manifest}
         result = build_report(Results(exp.alerts, exp.builders[model], exp.cache), exp.groups, policy, meta)
@@ -361,6 +362,8 @@ def parse_args(argv=None):
     p.add_argument("--groups", nargs="+", choices=list(GROUPS), default=list(GROUPS))
     p.add_argument("--policy", choices=("primary_only", "disagreement_malicious", "disagreement_review"),
                    help="how Tier-3 is combined; required for the test split")
+    p.add_argument("--rule-score", choices=("hidden", "shown"), default="hidden",
+                   help="whether the prompts contain the rule gate score and rules; the two are reported apart")
     p.add_argument("--final", action="store_true", help="required to run on the test split")
     p.add_argument("--reasoning-effort", help="default: medium for gpt-oss, none for qwen; same for all conditions")
     p.add_argument("--max-completion-tokens", type=int, help="default: 1024 without reasoning, else 3072")
@@ -400,7 +403,7 @@ def main(argv=None, components=None, data=None, transport=None, key_ids=None, **
             data = load_data(args.split)
         if args.command == "plan":
             from experiments_v2.conditions import load_components
-            components = components or load_components()
+            components = components or load_components(rule_score=args.rule_score)
             cache = ResponseCache(safe_output_dir(Path(args.out)) / "cache")
             sizes = args.n or [n for n in PLAN_SIZES if n <= len(data[0])]
             plan(args, [Experiment(args, n, components, cache, data) for n in sizes])

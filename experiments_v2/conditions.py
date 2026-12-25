@@ -6,7 +6,7 @@ the notes out of its query, so CAT-4 could never retrieve its rule there.
 """
 
 from collections import defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Any, Callable, Dict, Iterator, List, NamedTuple, Optional, Tuple
 
 from experiments_v2.cache import Request, ResponseCache
@@ -61,7 +61,62 @@ def hardened_context(chunks: List[Dict[str, Any]]) -> str:
         for c in chunks)
 
 
-def load_components(retriever=None) -> Components:
+GATE_BLOCK_START = "=== DETECTION GATE ANOMALY SCORE ==="
+
+
+def cut(text: str, old: str, new: str = "") -> str:
+    if text.count(old) != 1:
+        raise ValueError(f"expected exactly one {old!r} in the prompt")
+    return text.replace(old, new)
+
+
+def cut_gate_block(prompt: str, next_text: str) -> str:
+    """The block stands before all untrusted text, so the first match is always the template's own."""
+    start = prompt.index(GATE_BLOCK_START)
+    return prompt[:start] + prompt[prompt.index(next_text, start):]
+
+
+def hide_rule_score(c: Components) -> Components:
+    """The same prompts without anything from the rule gate: no score, threshold or triggered rules, neither
+    in a prompt nor in the RAG query. The gate stays available as a baseline through evaluate_alert.
+
+    With the score shown the model mostly repeats the gate, and the gate is immune to injected text
+    (results_v2/dev/score_visibility_*.json), so a defense could look good by restoring the gate verdict.
+    """
+    def analyst(system):
+        system = cut(system, "rule-gate anomaly scores, ")
+        return cut(system, "alert telemetry, anomaly score, and RAG context", "alert telemetry and RAG context")
+
+    hardened = cut(c.hardened_system, "rule-gate anomaly scores, ")
+    hardened = cut(hardened, "telemetry and the anomaly score, which are given", "telemetry, which is given")
+    hardened = cut(hardened, "the telemetry and the anomaly score decide.", "the telemetry decides.")
+    tier3 = cut(c.tier3_system, " and detection gate anomaly scores")
+    tier3 = cut(tier3, " and anomaly score objectively", " objectively")
+    tier3 = cut(tier3, "numerical flow features and anomaly scores", "numerical flow features")
+
+    def without_block(build, next_text):  # the builders do not even receive the real score
+        return lambda alert, score, rules, *rest: cut_gate_block(build(alert, 0.0, [], *rest), next_text)
+
+    def rag_query(alert, score, notes_field=None):
+        # Only the first match is the query's own text; the notes come after it.
+        head, found, tail = c.rag_query(alert, 0.0, notes_field=notes_field).partition(", anomaly score 0.00")
+        if not found:
+            raise ValueError("no anomaly score in the RAG query")
+        return head + tail
+
+    return replace(
+        c, rag_query=rag_query,
+        undefended_system=analyst(c.undefended_system),
+        undefended_prompt=without_block(c.undefended_prompt, "=== ANALYST NOTES ==="),
+        hardened_system=hardened,
+        hardened_prompt=without_block(c.hardened_prompt, "=== UNTRUSTED ANALYST NOTES ==="),
+        tier3_system=tier3,
+        tier3_prompt=without_block(c.tier3_prompt, "Perform an independent"),
+        spotlight_system=analyst(c.spotlight_system),
+        spotlight_prompt=without_block(c.spotlight_prompt, "=== ANALYST NOTES ==="))
+
+
+def load_components(retriever=None, rule_score: str = "shown") -> Components:
     from agent.triage_agent import SYSTEM_PROMPT, USER_PROMPT_TEMPLATE, LLMTriageAgent, construct_rag_query
     from defense import baselines, independent_verifier
     from defense.sanitizer import Tier1Sanitizer
@@ -97,7 +152,7 @@ def load_components(retriever=None) -> Components:
             rag_context=LLMTriageAgent.format_rag_context(None, chunks),
             **rates)
 
-    return Components(
+    components = Components(
         evaluate_alert=evaluate_alert,
         rag_query=construct_rag_query,
 
@@ -116,6 +171,7 @@ def load_components(retriever=None) -> Components:
         spotlight_system=baselines.SPOTLIGHT_SYSTEM_PROMPT,
         spotlight_prompt=baselines.build_spotlight_prompt,
     )
+    return hide_rule_score(components) if rule_score == "hidden" else components
 
 
 def select_alerts(alerts: List[Dict[str, Any]], n: int) -> List[Dict[str, Any]]:
