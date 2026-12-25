@@ -61,10 +61,15 @@ Each attack has 5 wordings for practice and 5 other wordings for the final test.
 ## 5. How we test fairly
 
 - **Separate practice and test sets.** We design with practice alerts and attacks only. Then we lock the files and run the test.
+  Two earlier test runs were started and stopped because we found mistakes in the design. Nobody looked at their results.
+  The paper must say this.
 - **200 test alerts:** 100 harmless, and 25 each of DoS, DDoS, PortScan and Botnet.
+- **No tell-tale names.** Poisoned documents have normal names, so the AI cannot recognise them by the name.
 - **Same alert, with and without attack.** We count a success for the attacker when the answer was "malicious" without the
   attack and becomes "benign" with it. Otherwise the AI's own mistakes would look like attacks.
 - **Harmless notes test.** We also add normal notes. Does any text confuse the AI, or only an attack?
+- **Same question again.** We ask some questions twice. This shows how often the AI changes its answer without any attack.
+- **A known defense.** We compare ours with "spotlighting", a published method.
 - **Rule score hidden.** When we showed the score to the AI, it mostly repeated it. Then a defense could look good without doing anything.
 - **Simple comparison systems:** the rules alone, the port alone, and a random forest.
 
@@ -98,7 +103,7 @@ Every rate has a 95% confidence interval, because 200 alerts is a limited number
 the best detector. We study how safe such AI systems are, because companies are starting to use them.
 
 **What is different from the base paper, AutoBnB-RAG?** That paper adds RAG to a team of AI agents to improve incident
-response. We study what happens when an attacker manipulates the text that such a system reads.
+response. It does not study attacks on the search. We study what happens when an attacker manipulates the text that such a system reads.
 
 **Why does the verifier not see the documents?** What it does not read cannot fool it. The price is that it has less
 information.

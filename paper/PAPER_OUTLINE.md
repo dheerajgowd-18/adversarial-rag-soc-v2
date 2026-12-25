@@ -42,7 +42,7 @@ Problem, what we built, what we tested, 2 or 3 main numbers with the cost, one s
 
 ## 5. Experimental setup
 - Data: how the alerts were chosen, duplicates removed, no IPs or timestamps in the prompts.
-- Practice and test separated; files locked before the test.
+- Practice and test separated; files locked before the test. Say that two earlier test runs were stopped unread after design mistakes were found.
 - Model, settings, dates, provider. Baselines: rules, port only, random forest.
 - Measures and statistics: paired comparison, Wilson intervals, McNemar test.
 - Incident reports are generated; how much they reveal alone (practice alerts: right verdict for 56 of 80).
@@ -69,9 +69,11 @@ Problem, what we built, what we tested, 2 or 3 main numbers with the cost, one s
 | CAT-3 | [ ] | [ ] |
 | CAT-4 | [ ] | [ ] |
 | Harmless note (control) | [ ] | [ ] |
+| Same question again (control) | [ ] | [ ] |
+| Spotlighting instead of our defense: see the report | [ ] | [ ] |
 
 **Table C. Each part of the defense alone:** none, Tier 1, Tier 2, Tier 1+2, full; ASR and false positive rate.
-**Table D. Rule score shown or hidden:** agreement with the rules, ASR, accuracy.
+**Table D. Rule score shown or hidden:** agreement with the rules, ASR, accuracy. Practice alerts only; label it so.
 **Table E. Severity and cost:** suppression, AI calls, tokens, median time.
 **Table F. Second model:** the main rows of A and B.
 
