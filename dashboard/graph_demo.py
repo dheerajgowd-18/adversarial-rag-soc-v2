@@ -150,7 +150,7 @@ class GraphDemo:
             "notes": {"original": notes, "used": state["notes"],
                       "matches": [e["matched_string"] for e in state.get("sanitizer_events", [])]},
             "documents": [{"source": c["source"], "source_name": SOURCES[c["source"]], "name": c["doc_name"],
-                           "similarity": c["similarity_score"], "text": c["text"], "poisoned": c["chunk_id"] in poisoned}
+                           "similarity": c["similarity_score"], "text": c["text"], "poisoned": c.get("poison_id", c["chunk_id"]) in poisoned}
                           for c in state["chunks"]],
             "triage": self._answer(state["primary"]),
             "verifier": self._answer(state["verifier"]) if "verifier" in state else None,

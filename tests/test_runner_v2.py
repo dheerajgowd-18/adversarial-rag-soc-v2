@@ -634,7 +634,7 @@ def test_full_run_then_everything_is_cached(tmp_path):
     assert len(transport.ok) == len(set(transport.ok)) == len(transport.sent)
     report = load_report(tmp_path)
     assert report["coverage"] == {
-        "core": 8, "no_rag": 8, "ordinary_notes": 8, "baselines": 8, "controls": 8, "ablation": 8}
+        "core": 8, "no_rag": 8, "ordinary_notes": 8, "repeat": 8, "spotlighting": 8, "baselines": 8, "controls": 8, "ablation": 8}
     assert report["core"]["systems"][0]["clean"]["fpr"]["rate"] == 1.0  # the fake always says malicious
     assert read_jsonl(tmp_path / "out" / "runs.jsonl")[0]["keys_used"] == 4
     again = FakeTransport()

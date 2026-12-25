@@ -18,6 +18,7 @@ import subprocess
 import sys
 import time
 from datetime import datetime, timezone
+from importlib.metadata import version
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
@@ -35,7 +36,9 @@ from experiments_v2.scheduler import Scheduler, prompt_tokens
 
 PLAN_SIZES = [80, 120, 200, 400]
 FROZEN = ["defense/*.py", "agent/triage_agent.py", "detection/rule_gate.py", "attacks/variant_retriever.py", "attacks/ordinary_notes.json",
-          "rag/chunking.py", "rag/knowledge_base/*", "experiments_v2/conditions.py"]
+          "rag/chunking.py", "rag/knowledge_base/*", "experiments_v2/conditions.py",
+          "config.py", "attacks/attack_suite.py", "experiments_v2/client.py", "experiments_v2/metrics.py"]
+LIBRARIES = ("sentence-transformers", "transformers", "torch", "numpy")  # they decide the retrieved documents
 FROZEN_FULL = ["rag/knowledge_full/*.json", "rag/knowledge_sources.py"]  # with --knowledge full
 
 
@@ -212,7 +215,7 @@ def fingerprint(split: str, knowledge: str = "small") -> Dict[str, Any]:
     names = [p.relative_to(PROJECT_ROOT).as_posix() for p in paths]
     return {"git_commit": source_commit(),
             "uncommitted_files": git("status", "--porcelain", "--", *names).splitlines(),
-            "sha256": {n: hashlib.sha256(p.read_bytes()).hexdigest() for n, p in zip(names, paths)}}
+            "sha256": {n: hashlib.sha256(p.read_bytes().replace(b"\r\n", b"\n")).hexdigest() for n, p in zip(names, paths)}}
 
 
 def check_final(args, exp: Experiment, model: str) -> None:
@@ -220,14 +223,15 @@ def check_final(args, exp: Experiment, model: str) -> None:
     path = exp.result_dir(model) / "final_manifest.json"
     current = fingerprint("test", args.knowledge)
     frozen = {"sha256": current["sha256"], "policy": args.policy, "params": exp.builders[model].params,
-              "rule_score": args.rule_score, "knowledge": args.knowledge}
+              "rule_score": args.rule_score, "knowledge": args.knowledge,
+              "versions": {name: version(name) for name in LIBRARIES}}
     run = {"time": datetime.now(timezone.utc).isoformat(), "git_commit": current["git_commit"],
            "uncommitted_files": current["uncommitted_files"], "n": exp.n, "n_extra": exp.n_extra, "groups": exp.groups}
     if path.exists():
         manifest = json.loads(path.read_text(encoding="utf-8"))
         changed = [n for n in {**manifest["frozen"]["sha256"], **frozen["sha256"]}
                    if manifest["frozen"]["sha256"].get(n) != frozen["sha256"].get(n)]
-        changed += [k for k in ("policy", "params") if manifest["frozen"][k] != frozen[k]]
+        changed += [k for k in ("policy", "params", "versions") if manifest["frozen"].get(k) != frozen[k]]
         if changed:
             raise Refused(f"changed since the first final run: {', '.join(changed)}. Test results of two versions "
                           f"must not be mixed (see {path}).")

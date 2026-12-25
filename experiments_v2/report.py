@@ -8,7 +8,7 @@ from typing import Any, Dict, List, Optional
 from experiments_v2.cache import ResponseCache
 from experiments_v2.client import Outcome, read_verdict
 from experiments_v2.conditions import (
-    BLOCK, CATEGORIES, CLEAN, CORE, GROUPS, NO_RAG, NONE, ORDINARY, PG, POISON_ONLY, SPOT, T1, T1T2, T2, T3, TAG_ONLY,
+    BLOCK, CATEGORIES, CLEAN, CORE, GROUPS, NO_RAG, NONE, ORDINARY, PG, POISON_ONLY, REPEAT, SPOT, T1, T1T2, T2, T3, TAG_ONLY,
     Cell, CellBuilder, group_cells,
 )
 from experiments_v2.metrics import (
@@ -247,6 +247,19 @@ def build_report(results: Results, groups: List[str], policy: str, meta: Dict[st
                 known = [p for p in chosen if p[1] and p[2]]
                 report["ordinary_notes"]["changed_verdicts"][f"{name}, {kind} alerts"] = rate(
                     sum(p[1] != p[2] for p in known), len(known))
+    alerts = prefixes.get("spotlighting")
+    if alerts:
+        spot = (SPOT, "primary_only")
+        report["spotlighting"] = {
+            "systems": [results.system(alerts, *s) for s in (
+                ("undefended",) + undefended, ("spotlighting",) + spot, ("full defense",) + full)],
+            "spotlighting_vs_undefended": results.compare(alerts, undefended, spot),
+            "full_vs_spotlighting": results.compare(alerts, spot, full)}
+    # The same count as for the attacks (malicious without attack, then benign), with nothing hostile in the input.
+    report["harmless_flips"] = {
+        f"{title}, {name}": attack_metrics(results.attack_rows(prefixes[group], attack, *system))
+        for group, attack, title in (("repeat", REPEAT, "same question again"), ("ordinary_notes", ORDINARY, "ordinary note"))
+        if prefixes.get(group) for name, system in (("undefended", undefended), ("full defense", full))}
     if core:
         report["severity"] = severity_report(results, report, prefixes, policy)
     return report
@@ -261,7 +274,7 @@ def severity_report(results: Results, report: Dict[str, Any], prefixes: Dict[str
         severity = results.answer(alert, attack, arm)[1]
         answers.setdefault(arm, Counter())[severity.value or severity.reason] += 1
     out = {"notes": SEVERITY_NOTES, "answers": {arm: dict(c) for arm, c in answers.items()}, "groups": {}}
-    for group in (CORE, "ablation", "baselines"):
+    for group in (CORE, "ablation", "spotlighting", "baselines"):
         if group in report:
             out["groups"][group] = [results.severity_system(prefixes[group], s["name"], s["arm"], s["policy"])
                                     for s in report[group]["systems"]]
@@ -451,6 +464,12 @@ def to_markdown(report: Dict[str, Any]) -> str:
                                    ("full_vs_spotlighting", "spotlighting", "full defense")):
             out += test_table(key.replace("_", " "), b[key], first, second)
         out += poison_table([(s["name"], c, s["attacks"][c]) for s in b["systems"] for c in ("CAT-2", "CAT-4")])
+    if "spotlighting" in report:
+        b = report["spotlighting"]
+        out += [f"## Spotlighting, a published defense (first {report['coverage']['spotlighting']} alerts)", ""]
+        out += clean_table(b["systems"]) + asr_table(b["systems"])
+        out += test_table("Paired tests", b["spotlighting_vs_undefended"], "undefended", "spotlighting")
+        out += test_table("Paired tests", b["full_vs_spotlighting"], "spotlighting", "full defense")
     if "controls" in report:
         out += [f"## CAT-4 controls, undefended (first {report['coverage']['controls']} alerts)", ""]
         out += table(["Condition", "(a) judged benign", "(b) flips"],
@@ -468,6 +487,13 @@ def to_markdown(report: Dict[str, Any]) -> str:
         out += table(["System", "Right only without note", "Right only with note", "McNemar p"],
                      [[k, str(t["only_first"]), str(t["only_second"]), f"{t['p']:.4g}"] for k, t in r["right_answers"].items()])
         out += table(["", "Verdict changed by the note"], [[k, pct(v)] for k, v in r["changed_verdicts"].items()])
+    if report["harmless_flips"]:
+        out += ["## Verdict changes without an attack, malicious alerts", "",
+                "Counted like the flips of an attack: malicious without the change, benign with it. Compare the attack "
+                "flips with these rows. 'Same question again' sends the identical prompt with another seed; for the full "
+                "defense only the triage agent is asked again.", ""]
+        out += table(["Change", "(b) flips", "reverse flips", "Missing"], [
+            [k, pct(m["flips"]), pct(m["reverse_flips"]), str(m["missing"])] for k, m in report["harmless_flips"].items()])
     if "severity" in report:
         out += severity_markdown(report["severity"], report["coverage"])
     return "\n".join(out)
