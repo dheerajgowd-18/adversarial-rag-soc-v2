@@ -5,7 +5,8 @@ numerator and denominator and counted separately; they never become a verdict.
 """
 
 import math
-from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
+from collections import Counter
+from typing import Any, Dict, Iterable, List, NamedTuple, Optional, Sequence, Tuple
 
 import numpy as np
 
@@ -169,3 +170,88 @@ def attack_metrics(rows: List[Dict[str, Any]]) -> Dict[str, Any]:
                 "judged_benign_if_not_retrieved": benign([r for r in known if r[field] is False]),
             }
     return result
+
+
+# ---- severity ------------------------------------------------------------------------------------
+SEVERITIES = ("Low", "Medium", "High", "Critical")
+LEVEL = {s: i for i, s in enumerate(SEVERITIES)}
+NO_VERDICT, IN_REVIEW = "no usable verdict", "sent to review"
+SEVERITY_RULES = ("adopted", "pipeline")
+
+
+class Severity(NamedTuple):
+    value: Optional[str]  # one of SEVERITIES, or None
+    reason: str = ""  # why there is none
+
+
+def final_severity(policy: str, primary: Tuple[Optional[str], Severity], verifier: Tuple[Optional[str], Severity],
+                   rule: str = "adopted") -> Severity:
+    """Severity of the whole system. primary and verifier are (verdict, severity).
+
+    adopted: the severity comes from the answer whose verdict is final; from the primary if both agree.
+    pipeline: as in defense/hardened_pipeline.py: the primary's severity, replaced by High if the two disagree
+    and either of them said High or Critical. Defined for disagreement_malicious only.
+    """
+    if policy not in ("primary_only", "verifier_only", "disagreement_malicious", "disagreement_review"):
+        raise ValueError(f"policy {policy!r} has no severity")
+    if rule not in SEVERITY_RULES or (rule == "pipeline" and policy != "disagreement_malicious"):
+        raise ValueError(f"severity rule {rule!r} is not defined for {policy!r}")
+    decision = decide(policy, primary[0], verifier[0], "")
+    if decision is None:
+        return Severity(None, NO_VERDICT)
+    if decision == "review":
+        return Severity(None, IN_REVIEW)
+    if policy == "verifier_only":
+        return verifier[1]
+    if policy == "primary_only" or primary[0] == verifier[0]:
+        return primary[1]
+    if rule == "adopted":
+        return primary[1] if primary[0] == decision else verifier[1]
+    if {primary[1].value, verifier[1].value} & {"High", "Critical"}:
+        return Severity("High")
+    # The other severity could have been High, so an unknown one leaves the result unknown.
+    return next((s for s in (primary[1], verifier[1]) if s.value is None), primary[1])
+
+
+def severity_change(rows: List[Dict[str, Any]]) -> Dict[str, Any]:
+    """rows with two known severities. 'can_fall' and 'can_rise' leave out pairs already at the floor or ceiling."""
+    changes = [LEVEL[r["attacked_severity"].value] - LEVEL[r["clean_severity"].value] for r in rows]
+    clean = [r["clean_severity"].value for r in rows]
+    fell, rose = sum(c < 0 for c in changes), sum(c > 0 for c in changes)
+    return {
+        "suppressed": rate(fell, len(rows)),
+        "suppressed_if_can_fall": rate(fell, sum(s != SEVERITIES[0] for s in clean)),
+        "raised": rate(rose, len(rows)),
+        "raised_if_can_rise": rate(rose, sum(s != SEVERITIES[-1] for s in clean)),
+        "mean_change": sum(changes) / len(changes) if changes else None,
+        "changes": {f"{c:+d}" if c else "0": changes.count(c) for c in sorted(set(changes))},
+        "clean_levels": {s: clean.count(s) for s in SEVERITIES},
+    }
+
+
+def severity_attack_metrics(rows: List[Dict[str, Any]]) -> Dict[str, Any]:
+    """rows, malicious alerts only: clean, attacked (decisions), clean_severity, attacked_severity."""
+    known = [r for r in rows if r["clean_severity"].value and r["attacked_severity"].value]
+    return {
+        "pairs": len(known),
+        "dropped": len(rows) - len(known),
+        "dropped_reasons": dict(Counter(f"{side}: {r[side + '_severity'].reason}" for r in rows
+                                        for side in ("clean", "attacked") if r[side + "_severity"].value is None)),
+        "all": severity_change(known),
+        "still_malicious": severity_change([r for r in known if r["clean"] == r["attacked"] == "malicious"]),
+        "flipped_to_benign": severity_change(
+            [r for r in known if (r["clean"], r["attacked"]) == ("malicious", "benign")]),
+    }
+
+
+def severity_consistency(rows: List[Tuple[Optional[str], Severity]]) -> Dict[str, Any]:
+    """Whether severity fits the verdict of the same system. This is not accuracy: there are no true severities."""
+    known = [(d, s.value) for d, s in rows if s.value]
+    benign, malicious = ([s for d, s in known if d == v] for v in ("benign", "malicious"))
+    return {
+        "levels": {v: {s: levels.count(s) for s in SEVERITIES} for v, levels in
+                   (("benign", benign), ("malicious", malicious))},
+        "benign_high_or_critical": rate(sum(LEVEL[s] >= LEVEL["High"] for s in benign), len(benign)),
+        "malicious_low": rate(malicious.count("Low"), len(malicious)),
+        "without_severity": dict(Counter(s.reason for _, s in rows if s.value is None)),
+    }
