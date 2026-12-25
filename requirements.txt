@@ -1,5 +1,6 @@
 # Direct dependencies, pinned to the versions the project was run with (Python 3.10).
 groq==1.6.0
+langgraph==1.2.12
 python-dotenv==1.2.2
 pydantic==2.13.4
 numpy==1.26.4
