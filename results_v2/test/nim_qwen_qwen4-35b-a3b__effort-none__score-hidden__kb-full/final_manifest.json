@@ -67,6 +67,22 @@
         "controls",
         "ablation"
       ]
+    },
+    {
+      "time": "2026-12-25T12:13:34.572644+00:00",
+      "git_commit": "49bb11be2ee05a7f6c23dda6a4c1a49ca9084641",
+      "uncommitted_files": [],
+      "n": 200,
+      "n_extra": 120,
+      "groups": [
+        "core",
+        "no_rag",
+        "ordinary_notes",
+        "repeat",
+        "spotlighting",
+        "controls",
+        "ablation"
+      ]
     }
   ]
 }
