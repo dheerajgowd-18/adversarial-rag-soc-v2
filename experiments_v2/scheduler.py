@@ -17,6 +17,7 @@ from experiments_v2.cache import Request, ResponseCache, append_jsonl, read_json
 from experiments_v2.client import (
     Limits, ModelOutputError, RateLimited, TransientError, expected_completion, free_limits, parse_duration,
 )
+from experiments_v2.progress import write_plan
 
 DAY = 86400.0
 LONG_WAIT = 120.0  # a longer retry-after can only come from a daily limit
@@ -184,6 +185,7 @@ class Scheduler:
     def run(self, queues: Dict[str, List[Request]]) -> RunResult:
         """Sends every request that is not cached. Each queue holds the requests of one model, in order."""
         self._stop, self._tries, self.failures, self._queues = None, {}, {}, {}
+        write_plan(self.usage_log.parent, queues)
         for model, requests in queues.items():
             unique = {r.key: r for r in requests if self.cache.get(r.key) is None}
             if unique:
