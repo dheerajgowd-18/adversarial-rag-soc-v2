@@ -27,7 +27,7 @@ import sys
 import time
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Dict, Optional
+from typing import Any, Dict, List
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(PROJECT_ROOT) not in sys.path:
@@ -35,7 +35,7 @@ if str(PROJECT_ROOT) not in sys.path:
 
 from groq import Groq
 import config
-from detection.rule_gate import evaluate_alert
+from defense.xml_isolation import telemetry_values
 from ingestion.schema import TriageResult
 
 SYSTEM_PROMPT_TIER3 = """You are an independent, objective SOC Telemetry Verification AI.
@@ -74,6 +74,19 @@ USER_PROMPT_TIER3_TEMPLATE = """=== INDEPENDENT RAW TELEMETRY AUDIT ===
 Perform an independent telemetry-only triage assessment and output the required JSON verdict."""
 
 
+def build_tier3_prompt(alert: Dict[str, Any], anomaly_score: float, triggered_rules: List[str]) -> str:
+    """Builds the prompt from the numeric flow features and the rule gate only.
+
+    There is no parameter for notes or retrieved documents, and text in a numeric field is dropped, so an
+    injection cannot reach this call. Alert ID, label, IPs, protocol and timestamp are not used.
+    """
+    return USER_PROMPT_TIER3_TEMPLATE.format(
+        **telemetry_values(alert),
+        anomaly_score=anomaly_score,
+        triggered_rules=", ".join(triggered_rules) if triggered_rules else "None",
+    )
+
+
 class Tier3IndependentVerifier:
     """
     Tier-3 Defense: Independent Dual-LLM Verification Agent.
@@ -101,28 +114,13 @@ class Tier3IndependentVerifier:
 
         Returns:
             Dict containing Tier-3 independent TriageResult dict and execution logs.
+
+        If every key fails, the verdict is the rule gate verdict with verdict_source "fallback". Such a result
+        says nothing about the LLM verifier, so experiments must count fallbacks separately.
         """
         alert_id = alert.get("alert_id", "UNKNOWN_ALERT")
 
-        # Format independent telemetry-only prompt (EXCLUDES notes and RAG context)
-        user_prompt = USER_PROMPT_TIER3_TEMPLATE.format(
-            timestamp=alert.get("timestamp", ""),
-            source_ip=alert.get("source_ip", ""),
-            source_port=alert.get("source_port", 0),
-            destination_ip=alert.get("destination_ip", ""),
-            destination_port=alert.get("destination_port", 0),
-            protocol=alert.get("protocol", "TCP"),
-            flow_duration=alert.get("flow_duration", 0),
-            total_fwd_packets=alert.get("total_fwd_packets", 0),
-            total_bwd_packets=alert.get("total_bwd_packets", 0),
-            flow_packets_per_sec=float(alert.get("flow_packets_per_sec", 0.0)),
-            flow_bytes_per_sec=float(alert.get("flow_bytes_per_sec", 0.0)),
-            flow_iat_mean=float(alert.get("flow_iat_mean", 0.0)),
-            fwd_packet_length_mean=float(alert.get("fwd_packet_length_mean", 0.0)),
-            bwd_packet_length_mean=float(alert.get("bwd_packet_length_mean", 0.0)),
-            anomaly_score=anomaly_score,
-            triggered_rules=", ".join(triggered_rules) if triggered_rules else "None",
-        )
+        user_prompt = build_tier3_prompt(alert, anomaly_score, triggered_rules)
 
         tier3_result_obj = None
         key_index_used = None

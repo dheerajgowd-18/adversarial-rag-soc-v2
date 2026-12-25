@@ -58,6 +58,9 @@ class HardenedTriagePipeline:
         4. Tier-2 Primary Call -> LLM call with XML boundary isolated user prompt & hardened system prompt.
         5. Tier-3 Independent Verification -> Separate LLM call over raw flow features + anomaly score ONLY.
         6. Disagreement Reconciliation -> Compares Primary vs Tier-3 verdicts. Disagreement triggers escalation.
+
+        If the API fails, the primary call and Tier-3 both fall back to the rule gate verdict. is_fallback marks
+        these results; they must not be counted as an LLM defending or failing.
         """
         alert_id = alert.get("alert_id", "UNKNOWN_ALERT")
 
