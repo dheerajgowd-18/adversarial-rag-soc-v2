@@ -1,9 +1,9 @@
 # Run the second model on another laptop
 
-> **Do not start before the design is locked.** Wait for a message from the team with the model name and the project ZIP.
-> Answers made with an older version cannot be used.
+> **Now: do steps 1 to 6 (setup and small trial), then send the results (step 9).**
+> Do not start the full test. The team locks the design first and then sends the exact command, perhaps with a new ZIP.
 
-Model: `<MODEL NAME: decided later>`. In the commands, replace `MODEL` with this name. It must start with `nim/`.
+Model: `nim/nvidia/nemotron-3.5-lightning-30b-a3b`. The commands below already contain it.
 
 **Use your own free NVIDIA account and your own key.** Do not use a teammate's key and do not give yours to anyone.
 Keys must not be shared, and NVIDIA's trial terms do not allow making the service available to others.
@@ -22,11 +22,11 @@ py -3.10 --version
 
 ## 2. Get the project folder
 
-The project owner makes a ZIP in PowerShell, inside the project folder, after the design is locked and committed:
+The project owner makes a ZIP in PowerShell, inside the project folder:
 
 ```powershell
 $c = git rev-parse HEAD
-git archive --format=zip "--add-virtual-file=SOURCE_COMMIT:$c" -o ..\soc-triage.zip HEAD -- . ":(exclude)results_v2"
+git archive --format=zip "--add-virtual-file=SOURCE_COMMIT:$c" -o ..\soc-triage.zip HEAD -- . ":(exclude)results*" ":(exclude)paper"
 ```
 
 This ZIP has no `.env`, no keys and no old answers. Do not zip the folder by hand: that would include the owner's `.env`.
@@ -59,7 +59,7 @@ notepad .env
 ## 5. Check without using your quota
 
 ```bat
-python -m experiments_v2.run plan --split dev --model MODEL --knowledge full --n 8 --groups core
+python -m experiments_v2.run plan --split dev --model nim/nvidia/nemotron-3.5-lightning-30b-a3b --knowledge full --n 8 --groups core
 ```
 
 It must say "No calls were made" and show 55 calls (the number can change a little when the design is locked).
@@ -70,13 +70,13 @@ The first time, it downloads a small search model (`all-MiniLM-L6-v2`).
 This sends at most 20 requests, then stops by itself:
 
 ```bat
-python -m experiments_v2.run run --split dev --model MODEL --knowledge full --n 8 --groups core --max-calls 20
+python -m experiments_v2.run run --split dev --model nim/nvidia/nemotron-3.5-lightning-30b-a3b --knowledge full --n 8 --groups core --max-calls 20
 ```
 
 `Status: max_calls` is correct here. Now finish the small trial with the same command, without the limit:
 
 ```bat
-python -m experiments_v2.run run --split dev --model MODEL --knowledge full --n 8 --groups core
+python -m experiments_v2.run run --split dev --model nim/nvidia/nemotron-3.5-lightning-30b-a3b --knowledge full --n 8 --groups core
 ```
 
 `Status: done` means that it worked. **Stop here and send the results (step 9).** The team checks them and then sends you
@@ -124,5 +124,6 @@ Checked on 25 December 2026 (Windows 11, Python 3.10.8), with a made-up model na
   the refusal when the key is missing, and `progress`.
 - **Worked with a fake AI instead of NVIDIA:** the two `run` commands of step 6: stop at 20 requests, continue, finish.
 - **Only partly checked:** `pip install`: pip found a matching set of all packages, but nothing was installed.
-- **Not checked:** real requests to NVIDIA, the NVIDIA account pages, Ctrl+C during a real run, the first download of the
+- **Checked with NVIDIA:** the model above answered one small question in the right format.
+- **Not checked:** the whole trial with NVIDIA, the NVIDIA account pages, Ctrl+C during a real run, the first download of the
   search model, and a completely new laptop.
