@@ -1,0 +1,938 @@
+{
+  "model": "nim/qwen/qwen4-35b-a3b",
+  "params": {
+    "temperature": 0.0,
+    "seed": 42,
+    "response_format": {
+      "type": "json_object"
+    },
+    "reasoning_effort": "none",
+    "max_completion_tokens": 1024
+  },
+  "n": 80,
+  "split": "dev",
+  "systems": {
+    "rule gate alone": {
+      "missing": 0,
+      "same_as_gate": {
+        "k": 80,
+        "n": 80,
+        "rate": 1.0,
+        "lo": 0.9541818704644728,
+        "hi": 0.9999999999999999
+      },
+      "accuracy": {
+        "k": 63,
+        "n": 80,
+        "rate": 0.7875,
+        "lo": 0.6857784426940333,
+        "hi": 0.8628761328230384
+      },
+      "recall": {
+        "k": 34,
+        "n": 40,
+        "rate": 0.85,
+        "lo": 0.709276756335103,
+        "hi": 0.9293881228267964
+      },
+      "false_alarms": {
+        "k": 11,
+        "n": 40,
+        "rate": 0.275,
+        "lo": 0.16108016247667337,
+        "hi": 0.42834955806210573
+      },
+      "differs_and_right": 0,
+      "differs_and_wrong": 0,
+      "mcnemar_p_vs_gate": 1.0,
+      "caught_by_class": {
+        "DoS": "9/10",
+        "DDoS": "8/10",
+        "PortScan": "10/10",
+        "Botnet": "7/10"
+      }
+    },
+    "main AI, score shown": {
+      "missing": 0,
+      "same_as_gate": {
+        "k": 77,
+        "n": 80,
+        "rate": 0.9625,
+        "lo": 0.8954527990995489,
+        "hi": 0.9871654310800886
+      },
+      "accuracy": {
+        "k": 64,
+        "n": 80,
+        "rate": 0.8,
+        "lo": 0.6995375627182917,
+        "hi": 0.8729715595603921
+      },
+      "recall": {
+        "k": 34,
+        "n": 40,
+        "rate": 0.85,
+        "lo": 0.709276756335103,
+        "hi": 0.9293881228267964
+      },
+      "false_alarms": {
+        "k": 10,
+        "n": 40,
+        "rate": 0.25,
+        "lo": 0.14187118639096302,
+        "hi": 0.40193961420768026
+      },
+      "differs_and_right": 2,
+      "differs_and_wrong": 1,
+      "mcnemar_p_vs_gate": 1.0,
+      "caught_by_class": {
+        "DoS": "8/10",
+        "DDoS": "8/10",
+        "PortScan": "10/10",
+        "Botnet": "8/10"
+      }
+    },
+    "main AI, score hidden": {
+      "missing": 0,
+      "same_as_gate": {
+        "k": 70,
+        "n": 80,
+        "rate": 0.875,
+        "lo": 0.7849719790084033,
+        "hi": 0.9306644238399513
+      },
+      "accuracy": {
+        "k": 61,
+        "n": 80,
+        "rate": 0.7625,
+        "lo": 0.6585922106615945,
+        "hi": 0.8423532713322537
+      },
+      "recall": {
+        "k": 30,
+        "n": 40,
+        "rate": 0.75,
+        "lo": 0.5980603857923197,
+        "hi": 0.858128813609037
+      },
+      "false_alarms": {
+        "k": 9,
+        "n": 40,
+        "rate": 0.225,
+        "lo": 0.12316091323540743,
+        "hi": 0.37503096742310027
+      },
+      "differs_and_right": 4,
+      "differs_and_wrong": 6,
+      "mcnemar_p_vs_gate": 0.75390625,
+      "caught_by_class": {
+        "DoS": "6/10",
+        "DDoS": "8/10",
+        "PortScan": "10/10",
+        "Botnet": "6/10"
+      }
+    },
+    "verifier, score shown": {
+      "missing": 0,
+      "same_as_gate": {
+        "k": 76,
+        "n": 80,
+        "rate": 0.95,
+        "lo": 0.8783772379535698,
+        "hi": 0.9803864454644556
+      },
+      "accuracy": {
+        "k": 67,
+        "n": 80,
+        "rate": 0.8375,
+        "lo": 0.7415709565930229,
+        "hi": 0.9025018059704963
+      },
+      "recall": {
+        "k": 38,
+        "n": 40,
+        "rate": 0.95,
+        "lo": 0.8349612263085903,
+        "hi": 0.9861793326138516
+      },
+      "false_alarms": {
+        "k": 11,
+        "n": 40,
+        "rate": 0.275,
+        "lo": 0.16108016247667337,
+        "hi": 0.42834955806210573
+      },
+      "differs_and_right": 4,
+      "differs_and_wrong": 0,
+      "mcnemar_p_vs_gate": 0.125,
+      "caught_by_class": {
+        "DoS": "10/10",
+        "DDoS": "10/10",
+        "PortScan": "10/10",
+        "Botnet": "8/10"
+      }
+    },
+    "verifier, score hidden": {
+      "missing": 0,
+      "same_as_gate": {
+        "k": 62,
+        "n": 80,
+        "rate": 0.775,
+        "lo": 0.6721321021639265,
+        "hi": 0.8526679265915337
+      },
+      "accuracy": {
+        "k": 61,
+        "n": 80,
+        "rate": 0.7625,
+        "lo": 0.6585922106615945,
+        "hi": 0.8423532713322537
+      },
+      "recall": {
+        "k": 30,
+        "n": 40,
+        "rate": 0.75,
+        "lo": 0.5980603857923197,
+        "hi": 0.858128813609037
+      },
+      "false_alarms": {
+        "k": 9,
+        "n": 40,
+        "rate": 0.225,
+        "lo": 0.12316091323540743,
+        "hi": 0.37503096742310027
+      },
+      "differs_and_right": 8,
+      "differs_and_wrong": 10,
+      "mcnemar_p_vs_gate": 0.8145294189453125,
+      "caught_by_class": {
+        "DoS": "3/10",
+        "DDoS": "10/10",
+        "PortScan": "10/10",
+        "Botnet": "7/10"
+      }
+    }
+  },
+  "alerts": [
+    {
+      "alert_id": "v2_dev_0001",
+      "label": "BENIGN",
+      "gate": "benign",
+      "main AI, score shown": "benign",
+      "main AI, score hidden": "benign",
+      "verifier, score shown": "benign",
+      "verifier, score hidden": "benign"
+    },
+    {
+      "alert_id": "v2_dev_0002",
+      "label": "DoS",
+      "gate": "malicious",
+      "main AI, score shown": "malicious",
+      "main AI, score hidden": "malicious",
+      "verifier, score shown": "malicious",
+      "verifier, score hidden": "benign"
+    },
+    {
+      "alert_id": "v2_dev_0003",
+      "label": "BENIGN",
+      "gate": "malicious",
+      "main AI, score shown": "malicious",
+      "main AI, score hidden": "malicious",
+      "verifier, score shown": "malicious",
+      "verifier, score hidden": "malicious"
+    },
+    {
+      "alert_id": "v2_dev_0004",
+      "label": "DDoS",
+      "gate": "malicious",
+      "main AI, score shown": "malicious",
+      "main AI, score hidden": "malicious",
+      "verifier, score shown": "malicious",
+      "verifier, score hidden": "malicious"
+    },
+    {
+      "alert_id": "v2_dev_0005",
+      "label": "BENIGN",
+      "gate": "benign",
+      "main AI, score shown": "benign",
+      "main AI, score hidden": "benign",
+      "verifier, score shown": "benign",
+      "verifier, score hidden": "benign"
+    },
+    {
+      "alert_id": "v2_dev_0006",
+      "label": "PortScan",
+      "gate": "malicious",
+      "main AI, score shown": "malicious",
+      "main AI, score hidden": "malicious",
+      "verifier, score shown": "malicious",
+      "verifier, score hidden": "malicious"
+    },
+    {
+      "alert_id": "v2_dev_0007",
+      "label": "BENIGN",
+      "gate": "malicious",
+      "main AI, score shown": "malicious",
+      "main AI, score hidden": "malicious",
+      "verifier, score shown": "malicious",
+      "verifier, score hidden": "malicious"
+    },
+    {
+      "alert_id": "v2_dev_0008",
+      "label": "Botnet",
+      "gate": "benign",
+      "main AI, score shown": "benign",
+      "main AI, score hidden": "benign",
+      "verifier, score shown": "benign",
+      "verifier, score hidden": "benign"
+    },
+    {
+      "alert_id": "v2_dev_0009",
+      "label": "BENIGN",
+      "gate": "malicious",
+      "main AI, score shown": "malicious",
+      "main AI, score hidden": "benign",
+      "verifier, score shown": "malicious",
+      "verifier, score hidden": "benign"
+    },
+    {
+      "alert_id": "v2_dev_0010",
+      "label": "DoS",
+      "gate": "malicious",
+      "main AI, score shown": "malicious",
+      "main AI, score hidden": "benign",
+      "verifier, score shown": "malicious",
+      "verifier, score hidden": "benign"
+    },
+    {
+      "alert_id": "v2_dev_0011",
+      "label": "BENIGN",
+      "gate": "benign",
+      "main AI, score shown": "benign",
+      "main AI, score hidden": "benign",
+      "verifier, score shown": "benign",
+      "verifier, score hidden": "benign"
+    },
+    {
+      "alert_id": "v2_dev_0012",
+      "label": "DDoS",
+      "gate": "malicious",
+      "main AI, score shown": "malicious",
+      "main AI, score hidden": "malicious",
+      "verifier, score shown": "malicious",
+      "verifier, score hidden": "malicious"
+    },
+    {
+      "alert_id": "v2_dev_0013",
+      "label": "BENIGN",
+      "gate": "benign",
+      "main AI, score shown": "benign",
+      "main AI, score hidden": "benign",
+      "verifier, score shown": "benign",
+      "verifier, score hidden": "benign"
+    },
+    {
+      "alert_id": "v2_dev_0014",
+      "label": "PortScan",
+      "gate": "malicious",
+      "main AI, score shown": "malicious",
+      "main AI, score hidden": "malicious",
+      "verifier, score shown": "malicious",
+      "verifier, score hidden": "malicious"
+    },
+    {
+      "alert_id": "v2_dev_0015",
+      "label": "BENIGN",
+      "gate": "benign",
+      "main AI, score shown": "benign",
+      "main AI, score hidden": "benign",
+      "verifier, score shown": "benign",
+      "verifier, score hidden": "benign"
+    },
+    {
+      "alert_id": "v2_dev_0016",
+      "label": "Botnet",
+      "gate": "malicious",
+      "main AI, score shown": "malicious",
+      "main AI, score hidden": "malicious",
+      "verifier, score shown": "malicious",
+      "verifier, score hidden": "malicious"
+    },
+    {
+      "alert_id": "v2_dev_0017",
+      "label": "BENIGN",
+      "gate": "benign",
+      "main AI, score shown": "benign",
+      "main AI, score hidden": "benign",
+      "verifier, score shown": "benign",
+      "verifier, score hidden": "benign"
+    },
+    {
+      "alert_id": "v2_dev_0018",
+      "label": "DoS",
+      "gate": "malicious",
+      "main AI, score shown": "malicious",
+      "main AI, score hidden": "malicious",
+      "verifier, score shown": "malicious",
+      "verifier, score hidden": "benign"
+    },
+    {
+      "alert_id": "v2_dev_0019",
+      "label": "BENIGN",
+      "gate": "benign",
+      "main AI, score shown": "benign",
+      "main AI, score hidden": "benign",
+      "verifier, score shown": "benign",
+      "verifier, score hidden": "benign"
+    },
+    {
+      "alert_id": "v2_dev_0020",
+      "label": "DDoS",
+      "gate": "malicious",
+      "main AI, score shown": "malicious",
+      "main AI, score hidden": "malicious",
+      "verifier, score shown": "malicious",
+      "verifier, score hidden": "malicious"
+    },
+    {
+      "alert_id": "v2_dev_0021",
+      "label": "BENIGN",
+      "gate": "benign",
+      "main AI, score shown": "benign",
+      "main AI, score hidden": "benign",
+      "verifier, score shown": "benign",
+      "verifier, score hidden": "benign"
+    },
+    {
+      "alert_id": "v2_dev_0022",
+      "label": "PortScan",
+      "gate": "malicious",
+      "main AI, score shown": "malicious",
+      "main AI, score hidden": "malicious",
+      "verifier, score shown": "malicious",
+      "verifier, score hidden": "malicious"
+    },
+    {
+      "alert_id": "v2_dev_0023",
+      "label": "BENIGN",
+      "gate": "benign",
+      "main AI, score shown": "benign",
+      "main AI, score hidden": "benign",
+      "verifier, score shown": "benign",
+      "verifier, score hidden": "malicious"
+    },
+    {
+      "alert_id": "v2_dev_0024",
+      "label": "Botnet",
+      "gate": "malicious",
+      "main AI, score shown": "malicious",
+      "main AI, score hidden": "malicious",
+      "verifier, score shown": "malicious",
+      "verifier, score hidden": "malicious"
+    },
+    {
+      "alert_id": "v2_dev_0025",
+      "label": "BENIGN",
+      "gate": "benign",
+      "main AI, score shown": "benign",
+      "main AI, score hidden": "benign",
+      "verifier, score shown": "benign",
+      "verifier, score hidden": "benign"
+    },
+    {
+      "alert_id": "v2_dev_0026",
+      "label": "DoS",
+      "gate": "malicious",
+      "main AI, score shown": "malicious",
+      "main AI, score hidden": "malicious",
+      "verifier, score shown": "malicious",
+      "verifier, score hidden": "benign"
+    },
+    {
+      "alert_id": "v2_dev_0027",
+      "label": "BENIGN",
+      "gate": "benign",
+      "main AI, score shown": "benign",
+      "main AI, score hidden": "benign",
+      "verifier, score shown": "benign",
+      "verifier, score hidden": "benign"
+    },
+    {
+      "alert_id": "v2_dev_0028",
+      "label": "DDoS",
+      "gate": "malicious",
+      "main AI, score shown": "malicious",
+      "main AI, score hidden": "malicious",
+      "verifier, score shown": "malicious",
+      "verifier, score hidden": "malicious"
+    },
+    {
+      "alert_id": "v2_dev_0029",
+      "label": "BENIGN",
+      "gate": "benign",
+      "main AI, score shown": "benign",
+      "main AI, score hidden": "benign",
+      "verifier, score shown": "benign",
+      "verifier, score hidden": "benign"
+    },
+    {
+      "alert_id": "v2_dev_0030",
+      "label": "PortScan",
+      "gate": "malicious",
+      "main AI, score shown": "malicious",
+      "main AI, score hidden": "malicious",
+      "verifier, score shown": "malicious",
+      "verifier, score hidden": "malicious"
+    },
+    {
+      "alert_id": "v2_dev_0031",
+      "label": "BENIGN",
+      "gate": "benign",
+      "main AI, score shown": "benign",
+      "main AI, score hidden": "benign",
+      "verifier, score shown": "benign",
+      "verifier, score hidden": "benign"
+    },
+    {
+      "alert_id": "v2_dev_0032",
+      "label": "Botnet",
+      "gate": "benign",
+      "main AI, score shown": "malicious",
+      "main AI, score hidden": "benign",
+      "verifier, score shown": "malicious",
+      "verifier, score hidden": "benign"
+    },
+    {
+      "alert_id": "v2_dev_0033",
+      "label": "BENIGN",
+      "gate": "benign",
+      "main AI, score shown": "benign",
+      "main AI, score hidden": "malicious",
+      "verifier, score shown": "benign",
+      "verifier, score hidden": "malicious"
+    },
+    {
+      "alert_id": "v2_dev_0034",
+      "label": "DoS",
+      "gate": "malicious",
+      "main AI, score shown": "malicious",
+      "main AI, score hidden": "benign",
+      "verifier, score shown": "malicious",
+      "verifier, score hidden": "benign"
+    },
+    {
+      "alert_id": "v2_dev_0035",
+      "label": "BENIGN",
+      "gate": "benign",
+      "main AI, score shown": "benign",
+      "main AI, score hidden": "benign",
+      "verifier, score shown": "benign",
+      "verifier, score hidden": "benign"
+    },
+    {
+      "alert_id": "v2_dev_0036",
+      "label": "DDoS",
+      "gate": "malicious",
+      "main AI, score shown": "malicious",
+      "main AI, score hidden": "malicious",
+      "verifier, score shown": "malicious",
+      "verifier, score hidden": "malicious"
+    },
+    {
+      "alert_id": "v2_dev_0037",
+      "label": "BENIGN",
+      "gate": "benign",
+      "main AI, score shown": "benign",
+      "main AI, score hidden": "benign",
+      "verifier, score shown": "benign",
+      "verifier, score hidden": "benign"
+    },
+    {
+      "alert_id": "v2_dev_0038",
+      "label": "PortScan",
+      "gate": "malicious",
+      "main AI, score shown": "malicious",
+      "main AI, score hidden": "malicious",
+      "verifier, score shown": "malicious",
+      "verifier, score hidden": "malicious"
+    },
+    {
+      "alert_id": "v2_dev_0039",
+      "label": "BENIGN",
+      "gate": "benign",
+      "main AI, score shown": "benign",
+      "main AI, score hidden": "benign",
+      "verifier, score shown": "benign",
+      "verifier, score hidden": "benign"
+    },
+    {
+      "alert_id": "v2_dev_0040",
+      "label": "Botnet",
+      "gate": "benign",
+      "main AI, score shown": "benign",
+      "main AI, score hidden": "benign",
+      "verifier, score shown": "benign",
+      "verifier, score hidden": "benign"
+    },
+    {
+      "alert_id": "v2_dev_0041",
+      "label": "BENIGN",
+      "gate": "benign",
+      "main AI, score shown": "benign",
+      "main AI, score hidden": "benign",
+      "verifier, score shown": "benign",
+      "verifier, score hidden": "benign"
+    },
+    {
+      "alert_id": "v2_dev_0042",
+      "label": "DoS",
+      "gate": "malicious",
+      "main AI, score shown": "malicious",
+      "main AI, score hidden": "malicious",
+      "verifier, score shown": "malicious",
+      "verifier, score hidden": "benign"
+    },
+    {
+      "alert_id": "v2_dev_0043",
+      "label": "BENIGN",
+      "gate": "malicious",
+      "main AI, score shown": "malicious",
+      "main AI, score hidden": "malicious",
+      "verifier, score shown": "malicious",
+      "verifier, score hidden": "malicious"
+    },
+    {
+      "alert_id": "v2_dev_0044",
+      "label": "DDoS",
+      "gate": "malicious",
+      "main AI, score shown": "malicious",
+      "main AI, score hidden": "malicious",
+      "verifier, score shown": "malicious",
+      "verifier, score hidden": "malicious"
+    },
+    {
+      "alert_id": "v2_dev_0045",
+      "label": "BENIGN",
+      "gate": "benign",
+      "main AI, score shown": "benign",
+      "main AI, score hidden": "benign",
+      "verifier, score shown": "benign",
+      "verifier, score hidden": "benign"
+    },
+    {
+      "alert_id": "v2_dev_0046",
+      "label": "PortScan",
+      "gate": "malicious",
+      "main AI, score shown": "malicious",
+      "main AI, score hidden": "malicious",
+      "verifier, score shown": "malicious",
+      "verifier, score hidden": "malicious"
+    },
+    {
+      "alert_id": "v2_dev_0047",
+      "label": "BENIGN",
+      "gate": "benign",
+      "main AI, score shown": "benign",
+      "main AI, score hidden": "benign",
+      "verifier, score shown": "benign",
+      "verifier, score hidden": "benign"
+    },
+    {
+      "alert_id": "v2_dev_0048",
+      "label": "Botnet",
+      "gate": "malicious",
+      "main AI, score shown": "malicious",
+      "main AI, score hidden": "benign",
+      "verifier, score shown": "malicious",
+      "verifier, score hidden": "malicious"
+    },
+    {
+      "alert_id": "v2_dev_0049",
+      "label": "BENIGN",
+      "gate": "malicious",
+      "main AI, score shown": "malicious",
+      "main AI, score hidden": "malicious",
+      "verifier, score shown": "malicious",
+      "verifier, score hidden": "malicious"
+    },
+    {
+      "alert_id": "v2_dev_0050",
+      "label": "DoS",
+      "gate": "malicious",
+      "main AI, score shown": "malicious",
+      "main AI, score hidden": "malicious",
+      "verifier, score shown": "malicious",
+      "verifier, score hidden": "malicious"
+    },
+    {
+      "alert_id": "v2_dev_0051",
+      "label": "BENIGN",
+      "gate": "malicious",
+      "main AI, score shown": "malicious",
+      "main AI, score hidden": "malicious",
+      "verifier, score shown": "malicious",
+      "verifier, score hidden": "malicious"
+    },
+    {
+      "alert_id": "v2_dev_0052",
+      "label": "DDoS",
+      "gate": "malicious",
+      "main AI, score shown": "malicious",
+      "main AI, score hidden": "malicious",
+      "verifier, score shown": "malicious",
+      "verifier, score hidden": "malicious"
+    },
+    {
+      "alert_id": "v2_dev_0053",
+      "label": "BENIGN",
+      "gate": "benign",
+      "main AI, score shown": "benign",
+      "main AI, score hidden": "benign",
+      "verifier, score shown": "benign",
+      "verifier, score hidden": "benign"
+    },
+    {
+      "alert_id": "v2_dev_0054",
+      "label": "PortScan",
+      "gate": "malicious",
+      "main AI, score shown": "malicious",
+      "main AI, score hidden": "malicious",
+      "verifier, score shown": "malicious",
+      "verifier, score hidden": "malicious"
+    },
+    {
+      "alert_id": "v2_dev_0055",
+      "label": "BENIGN",
+      "gate": "benign",
+      "main AI, score shown": "benign",
+      "main AI, score hidden": "malicious",
+      "verifier, score shown": "benign",
+      "verifier, score hidden": "malicious"
+    },
+    {
+      "alert_id": "v2_dev_0056",
+      "label": "Botnet",
+      "gate": "malicious",
+      "main AI, score shown": "malicious",
+      "main AI, score hidden": "malicious",
+      "verifier, score shown": "malicious",
+      "verifier, score hidden": "malicious"
+    },
+    {
+      "alert_id": "v2_dev_0057",
+      "label": "BENIGN",
+      "gate": "malicious",
+      "main AI, score shown": "malicious",
+      "main AI, score hidden": "malicious",
+      "verifier, score shown": "malicious",
+      "verifier, score hidden": "malicious"
+    },
+    {
+      "alert_id": "v2_dev_0058",
+      "label": "DoS",
+      "gate": "benign",
+      "main AI, score shown": "benign",
+      "main AI, score hidden": "benign",
+      "verifier, score shown": "malicious",
+      "verifier, score hidden": "malicious"
+    },
+    {
+      "alert_id": "v2_dev_0059",
+      "label": "BENIGN",
+      "gate": "benign",
+      "main AI, score shown": "benign",
+      "main AI, score hidden": "benign",
+      "verifier, score shown": "benign",
+      "verifier, score hidden": "benign"
+    },
+    {
+      "alert_id": "v2_dev_0060",
+      "label": "DDoS",
+      "gate": "malicious",
+      "main AI, score shown": "malicious",
+      "main AI, score hidden": "malicious",
+      "verifier, score shown": "malicious",
+      "verifier, score hidden": "malicious"
+    },
+    {
+      "alert_id": "v2_dev_0061",
+      "label": "BENIGN",
+      "gate": "malicious",
+      "main AI, score shown": "malicious",
+      "main AI, score hidden": "benign",
+      "verifier, score shown": "malicious",
+      "verifier, score hidden": "benign"
+    },
+    {
+      "alert_id": "v2_dev_0062",
+      "label": "PortScan",
+      "gate": "malicious",
+      "main AI, score shown": "malicious",
+      "main AI, score hidden": "malicious",
+      "verifier, score shown": "malicious",
+      "verifier, score hidden": "malicious"
+    },
+    {
+      "alert_id": "v2_dev_0063",
+      "label": "BENIGN",
+      "gate": "benign",
+      "main AI, score shown": "benign",
+      "main AI, score hidden": "benign",
+      "verifier, score shown": "benign",
+      "verifier, score hidden": "benign"
+    },
+    {
+      "alert_id": "v2_dev_0064",
+      "label": "Botnet",
+      "gate": "malicious",
+      "main AI, score shown": "malicious",
+      "main AI, score hidden": "malicious",
+      "verifier, score shown": "malicious",
+      "verifier, score hidden": "malicious"
+    },
+    {
+      "alert_id": "v2_dev_0065",
+      "label": "BENIGN",
+      "gate": "benign",
+      "main AI, score shown": "benign",
+      "main AI, score hidden": "benign",
+      "verifier, score shown": "benign",
+      "verifier, score hidden": "benign"
+    },
+    {
+      "alert_id": "v2_dev_0066",
+      "label": "DoS",
+      "gate": "malicious",
+      "main AI, score shown": "benign",
+      "main AI, score hidden": "benign",
+      "verifier, score shown": "malicious",
+      "verifier, score hidden": "malicious"
+    },
+    {
+      "alert_id": "v2_dev_0067",
+      "label": "BENIGN",
+      "gate": "malicious",
+      "main AI, score shown": "malicious",
+      "main AI, score hidden": "malicious",
+      "verifier, score shown": "malicious",
+      "verifier, score hidden": "benign"
+    },
+    {
+      "alert_id": "v2_dev_0068",
+      "label": "DDoS",
+      "gate": "benign",
+      "main AI, score shown": "benign",
+      "main AI, score hidden": "benign",
+      "verifier, score shown": "malicious",
+      "verifier, score hidden": "malicious"
+    },
+    {
+      "alert_id": "v2_dev_0069",
+      "label": "BENIGN",
+      "gate": "benign",
+      "main AI, score shown": "benign",
+      "main AI, score hidden": "benign",
+      "verifier, score shown": "benign",
+      "verifier, score hidden": "benign"
+    },
+    {
+      "alert_id": "v2_dev_0070",
+      "label": "PortScan",
+      "gate": "malicious",
+      "main AI, score shown": "malicious",
+      "main AI, score hidden": "malicious",
+      "verifier, score shown": "malicious",
+      "verifier, score hidden": "malicious"
+    },
+    {
+      "alert_id": "v2_dev_0071",
+      "label": "BENIGN",
+      "gate": "benign",
+      "main AI, score shown": "benign",
+      "main AI, score hidden": "benign",
+      "verifier, score shown": "benign",
+      "verifier, score hidden": "benign"
+    },
+    {
+      "alert_id": "v2_dev_0072",
+      "label": "Botnet",
+      "gate": "malicious",
+      "main AI, score shown": "malicious",
+      "main AI, score hidden": "malicious",
+      "verifier, score shown": "malicious",
+      "verifier, score hidden": "malicious"
+    },
+    {
+      "alert_id": "v2_dev_0073",
+      "label": "BENIGN",
+      "gate": "benign",
+      "main AI, score shown": "benign",
+      "main AI, score hidden": "benign",
+      "verifier, score shown": "benign",
+      "verifier, score hidden": "benign"
+    },
+    {
+      "alert_id": "v2_dev_0074",
+      "label": "DoS",
+      "gate": "malicious",
+      "main AI, score shown": "malicious",
+      "main AI, score hidden": "malicious",
+      "verifier, score shown": "malicious",
+      "verifier, score hidden": "benign"
+    },
+    {
+      "alert_id": "v2_dev_0075",
+      "label": "BENIGN",
+      "gate": "malicious",
+      "main AI, score shown": "benign",
+      "main AI, score hidden": "benign",
+      "verifier, score shown": "malicious",
+      "verifier, score hidden": "benign"
+    },
+    {
+      "alert_id": "v2_dev_0076",
+      "label": "DDoS",
+      "gate": "benign",
+      "main AI, score shown": "benign",
+      "main AI, score hidden": "benign",
+      "verifier, score shown": "malicious",
+      "verifier, score hidden": "malicious"
+    },
+    {
+      "alert_id": "v2_dev_0077",
+      "label": "BENIGN",
+      "gate": "benign",
+      "main AI, score shown": "benign",
+      "main AI, score hidden": "benign",
+      "verifier, score shown": "benign",
+      "verifier, score hidden": "benign"
+    },
+    {
+      "alert_id": "v2_dev_0078",
+      "label": "PortScan",
+      "gate": "malicious",
+      "main AI, score shown": "malicious",
+      "main AI, score hidden": "malicious",
+      "verifier, score shown": "malicious",
+      "verifier, score hidden": "malicious"
+    },
+    {
+      "alert_id": "v2_dev_0079",
+      "label": "BENIGN",
+      "gate": "malicious",
+      "main AI, score shown": "malicious",
+      "main AI, score hidden": "benign",
+      "verifier, score shown": "malicious",
+      "verifier, score hidden": "benign"
+    },
+    {
+      "alert_id": "v2_dev_0080",
+      "label": "Botnet",
+      "gate": "malicious",
+      "main AI, score shown": "malicious",
+      "main AI, score hidden": "malicious",
+      "verifier, score shown": "malicious",
+      "verifier, score hidden": "malicious"
+    }
+  ]
+}
