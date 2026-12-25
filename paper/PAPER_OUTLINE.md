@@ -42,14 +42,14 @@ Problem, what we built, what we tested, 2 or 3 main numbers with the cost, one s
 
 ## 5. Experimental setup
 - Data: how the alerts were chosen, duplicates removed, no IPs or timestamps in the prompts.
-- Practice and test separated; files locked before the test. Say that two earlier test runs were stopped unread after design mistakes were found.
+- Practice and test separated; files locked before the test. Say that two earlier test runs were stopped after design mistakes were found, that one of them was found with a search check on the test alerts, and that their verdicts were not used. Say which comparisons were added after the lock (the report lists them).
 - Model, settings, dates, provider. Baselines: rules, port only, random forest.
 - Measures and statistics: paired comparison, Wilson intervals, McNemar test.
 - Incident reports are generated; how much they reveal alone (practice alerts: right verdict for 56 of 80).
 
 ## 6. Results (tables to fill from the final report)
 
-**Table A. Without attack (200 alerts)**
+**Table A. Without attack (200 alerts; the row without documents has 120, so give n in every row and compare it with the same 120)**
 
 | System | Accuracy | Recall | False positive rate |
 |---|---|---|---|
@@ -60,7 +60,7 @@ Problem, what we built, what we tested, 2 or 3 main numbers with the cost, one s
 | LLM with documents, no defense | [ ] | [ ] | [ ] |
 | Full defense | [ ] | [ ] | [ ] |
 
-**Table B. Verdicts changed by the attack**
+**Table B. Verdicts changed by the attack** (attacks: 200 alerts; harmless note, same question and spotlighting: 120. The report also compares attack and control on the same 120.)
 
 | Attack | No defense, n of N [95% CI] | Full defense, n of N [95% CI] |
 |---|---|---|
@@ -72,8 +72,8 @@ Problem, what we built, what we tested, 2 or 3 main numbers with the cost, one s
 | Same question again (control) | [ ] | [ ] |
 | Spotlighting instead of our defense: see the report | [ ] | [ ] |
 
-**Table C. Each part of the defense alone:** none, Tier 1, Tier 2, Tier 1+2, full; ASR and false positive rate.
-**Table D. Rule score shown or hidden:** agreement with the rules, ASR, accuracy. Practice alerts only; label it so.
+**Table C. Each part of the defense alone** (120 alerts): none, Tier 1, Tier 2, Tier 1+2, full, and the rules instead of AI 2; ASR and false positive rate.
+**Table D. Rule score shown or hidden:** agreement with the rules and accuracy without attack. 80 practice alerts, Qwen, older search; label it so. No ASR here: the attack trial with the score shown had another design.
 **Table E. Severity and cost:** suppression, AI calls, tokens, median time.
 **Table F. Second model:** the main rows of A and B.
 

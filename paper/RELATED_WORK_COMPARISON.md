@@ -125,7 +125,7 @@ Z. Liu and A. Anwar, ICDM Workshops 2025, pp. 1190-1199, [DOI](https://doi.org/1
 - **Shah, LogJack** ([2604.15368](https://arxiv.org/abs/2604.15368)): 10 harmless logs as a control. One model ran dangerous commands on 44% of them, without any attack.
 - **Sun et al.** ([2605.09314](https://arxiv.org/abs/2605.09314)): replaces the persuasive text by a neutral sentence in the clean prompt.
 - **Zhang et al.** ([2609.26176](https://arxiv.org/abs/2609.26176)): argues in general that attack tests need the harmless arm.
-- **Canale** ([2611.33470](https://arxiv.org/abs/2611.33470)): SOC triage, paired runs with and without injection. The verdict changed in about 10% of cases as background noise. **We need the same number:** repeat the clean run and report how often the verdict changes with no change in the input.
+- **Canale** ([2611.33470](https://arxiv.org/abs/2611.33470)): SOC triage, paired runs with and without injection. The verdict changed in about 10% of cases as background noise. Our final test has the same number: the question asked again with another seed.
 
 Our control differs because the note is ordinary analyst text, it says nothing about the flow, and it stands in the same field as the attack.
 
@@ -157,7 +157,7 @@ One point we did not find elsewhere: when the prompt shows a rule score that inj
 
 Say "to our knowledge", and only if the final results support it:
 
-> We bring two controls from recent work on LLM code review to the triage of network alerts: ordinary analyst notes in the same field as the attack, and the rule score shown or hidden. We use them to separate the effect of an attack from the effect of any added text, and real robustness from repeating a rule score.
+> We bring two controls from recent work on LLM code review to the triage of network alerts: ordinary analyst notes in the same field as the attack, and (on practice alerts) the rule score shown or hidden. We use them to separate the effect of an attack from the effect of any added text, and real robustness from repeating a rule score.
 
 > The verifier decides again from flow numbers only. It never receives notes, documents or the rule score.
 
@@ -171,16 +171,16 @@ The strength is the **combination** on the same alerts, not any single part.
 |---|---|---|
 | Direct commands | B: 0% on classification. C: about 87% (all simple attacks). Canale: fixed commands almost never work, believable cover stories do. I: explicit attacks are the strongest | our CAT-1. The papers disagree |
 | False authority | B: 68%, 15% with tags. E: particularly effective | our CAT-3 |
-| Poisoned documents | A: 1-2 documents of 2,000 had no effect with 5 retrieved. G: small effect | our CAT-2 may be much stronger: small knowledge base, 3 retrieved, and documents written to match the alerts. Say so openly |
+| Poisoned documents | A: 1-2 documents of 2,000 had no effect with 5 retrieved. G: small effect | our CAT-2 may be much stronger: 239 entries, 3 places for guidance documents, and poisoned documents written to match the alerts. Say so openly |
 | Keyword filter | C: only about 10% reduction. I: removing text alone made triage worse | our Tier 1 |
-| Simple ML against LLM | A: XGBoost far better than RAG + LLM | our random forest is also better |
+| Simple ML against LLM | A: XGBoost far better than RAG + LLM | our random forest: compare when the final results exist |
 | Cost of a defense | F: lower accuracy, also on clean data | our false alarms |
 
 ## Weak points compared with them
 
-- C, E, I, J, K and L test several models; we test one so far.
-- C, E, I and A have more attack texts or repeated seeds; we have 20 test attacks and one run.
-- A uses 2,000 documents; our small knowledge base has 8 documents, the larger one 239 entries. The paper must say which one each result uses.
+- C, E, I, J, K and L test several models; we test two.
+- C, E, I and A have more attack texts or repeated seeds; we have 20 test attacks and one run; only the clean question is repeated.
+- A uses 2,000 documents; our final test uses 239 entries.
 - Our attack texts are fixed. Canale and ALIBI use attackers that adapt to the answers, and these are much stronger.
 
 ## Limits of this check

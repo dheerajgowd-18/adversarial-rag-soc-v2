@@ -15,7 +15,8 @@ text hidden in the notes or documents, and how much a three-tier defense helps.
 5. The **verifier agent** (AI 2, **Tier 3**) decides again from the flow numbers only.
 6. If the two disagree, the result is "malicious". A fixed table then suggests the next action.
 
-The steps are a LangGraph graph with a fixed order. "Agentic" means several agents with separate jobs; they do not choose
+In the dashboard the steps are a LangGraph graph with a fixed order. The experiment runner sends the same prompts without
+the graph; a test checks that they are equal. "Agentic" means several agents with separate jobs; they do not choose
 tools or make plans. More: [docs/PROJECT_EXPLANATION.md](docs/PROJECT_EXPLANATION.md).
 
 ## Install and test
@@ -60,7 +61,7 @@ python -m experiments_v2.run report --split dev --model nim/qwen/qwen4-35b-a3b -
 - `--split dev` is for practice. `--split test` is for the final run only, after the design is locked. It needs `--final`
   and `--policy`, and it refuses to continue if the locked files change.
 - All options: `python -m experiments_v2.run --help`.
-- Second model on another laptop: [docs/RUN_SECOND_MODEL.md](docs/RUN_SECOND_MODEL.md).
+- Final test and second model: [docs/RUN_SECOND_MODEL.md](docs/RUN_SECOND_MODEL.md).
 
 **Dashboard:** `python -m dashboard.app`, then open http://127.0.0.1:8000. It uses the model in `TRIAGE_MODEL`. With
 `--fake-model` it gives fixed answers and needs no key. Guide: [docs/UI_EXPLANATION.md](docs/UI_EXPLANATION.md).
@@ -83,6 +84,14 @@ They are kept as a record only. Do not cite them, because:
 - **Truncated documents:** the AI saw only the first 250 characters of each document, so document attacks were not tested properly.
 - **Label leaks:** the prompts had fields, such as IP addresses and time, that could give away the right answer.
 - **Visible rule score:** the prompts showed the rule score. The AI mostly repeats it, so a defense can look good without doing anything.
+
+Also old, used only by old scripts and their tests: `defense/hardened_pipeline.py`, `rag/vectorstore.py`, `guardrails/`,
+`dashboard/live_runner.py` and `demo/`. Old plans and logs are in `docs/history/`.
+
+## What is sent to the AI service
+
+Nine flow numbers with the port, the analyst note (written for this project) and the five retrieved texts. No IP addresses, times, labels,
+rule scores or personal data. The final tests use NVIDIA's API, so do not put real company data into this system.
 
 ## Limits
 

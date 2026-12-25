@@ -27,7 +27,7 @@ def arrow(*points, color=INK, style="-"):
 
 
 box(2, 59, 24, 12, "Alert", "flow numbers from\nCICIDS2017", DATA)
-box(33, 59, 24, 12, "Detection agent", "11 fixed rules; its score\nis not shown to the AIs", STEP)
+box(33, 59, 24, 12, "Detection agent", "11 fixed rules (baseline);\nits score goes to no AI", STEP)
 box(2, 38, 24, 12, "Analyst notes", "free text that comes\nwith the alert", DATA)
 box(33, 38, 24, 12, "Tier 1: clean notes", "removes sentences that\nlook like attack text", GUARD)
 box(64, 38, 40, 12, "Search (RAG)", "3 guidance documents + 1 MITRE or CVE\nentry + 1 past incident", STEP)
@@ -42,7 +42,7 @@ arrow((26.2, 44), (32.8, 44))
 arrow((57.2, 44), (63.8, 44))
 arrow((87, 58.8), (87, 50.2))
 arrow((84, 37.8), (84, 31.2))
-arrow((60.5, 65), (60.5, 53.8), (75, 53.8), (75, 50.2)); ax.plot([57.2, 60.5], [65, 65], color=INK, lw=1.5)
+arrow((29.5, 65), (29.5, 55), (75, 55), (75, 50.2))  # the search uses the alert, not the rule score
 arrow((1.8, 65), (-1.5, 65), (-1.5, 24.5), (1.7, 24.5))
 arrow((22, 17.8), (22, 7.2), (32.8, 7.2))
 arrow((84, 17.8), (84, 15.3), (45, 15.3), (45, 13.2))

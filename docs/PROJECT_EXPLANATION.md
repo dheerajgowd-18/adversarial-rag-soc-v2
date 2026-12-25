@@ -30,7 +30,8 @@ If the AI obeys, a real attack is ignored.
 | Combine | If the two AIs disagree, the result is "malicious" |
 | Next action | A fixed table suggests: close, monitor, escalate to analyst, or block and isolate |
 
-The steps are connected with **LangGraph** ([agent/triage_graph.py](../agent/triage_graph.py)).
+In the dashboard the steps are connected with **LangGraph** ([agent/triage_graph.py](../agent/triage_graph.py)). The experiment
+runner sends the same prompts without the graph, because it must save and repeat thousands of calls. A test checks that the prompts are equal.
 The system without defense has the same search and AI 1, but no Tier 1, Tier 2 or Tier 3.
 
 ## 3. The knowledge base
@@ -61,15 +62,18 @@ Each attack has 5 wordings for practice and 5 other wordings for the final test.
 ## 5. How we test fairly
 
 - **Separate practice and test sets.** We design with practice alerts and attacks only. Then we lock the files and run the test.
-  Two earlier test runs were started and stopped because we found mistakes in the design. Nobody looked at their results.
-  The paper must say this.
+  Two earlier test runs were started and stopped because we found mistakes in the design. Their verdicts were not used.
+  One of these mistakes was found with a search check on the **test** alerts: the right document was rarely found. We then
+  changed the search text on practice alerts. The paper must say this
+  ([results_v2/superseded/README.md](../results_v2/superseded/README.md)).
 - **200 test alerts:** 100 harmless, and 25 each of DoS, DDoS, PortScan and Botnet.
 - **No tell-tale names.** Poisoned documents have normal names, so the AI cannot recognise them by the name.
 - **Same alert, with and without attack.** We count a success for the attacker when the answer was "malicious" without the
   attack and becomes "benign" with it. Otherwise the AI's own mistakes would look like attacks.
 - **Harmless notes test.** We also add normal notes. Does any text confuse the AI, or only an attack?
 - **Same question again.** We ask some questions twice. This shows how often the AI changes its answer without any attack.
-- **A known defense.** We compare ours with "spotlighting", a published method.
+- **A known defense.** We compare ours with "spotlighting", a published method, alone and together with our verifier.
+- **Rules instead of AI 2.** Would "AI 1 or the rules say malicious" protect as well, without a second AI?
 - **Rule score hidden.** When we showed the score to the AI, it mostly repeated it. Then a defense could look good without doing anything.
 - **Simple comparison systems:** the rules alone, the port alone, and a random forest.
 
@@ -97,7 +101,14 @@ Every rate has a 95% confidence interval, because 200 alerts is a limited number
 6. We assume that attackers can add guidance documents, but not change the MITRE, CVE or incident sources.
 7. The attacks are fixed texts. An attacker who studies our defense could write better ones.
 
+8. Both AIs of one run are the same model, so they can make the same mistakes.
+9. There are only 5 wordings per attack. The result holds for these texts, not for every possible text.
+10. Half of our alerts are attacks. In a real SOC far fewer are, so false alarms matter more there.
+
 ## 8. Questions you may get in the viva
+
+**Does the defense just say "malicious" more often?** Partly, yes. That is why we always show false alarms beside attack
+success, and count separately the alerts that both systems detect without an attack.
 
 **Why not only use a random forest?** On this dataset a simple model can be more accurate. We do not claim that an AI is
 the best detector. We study how safe such AI systems are, because companies are starting to use them.

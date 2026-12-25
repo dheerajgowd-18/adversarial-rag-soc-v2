@@ -113,15 +113,15 @@ Checked on 25 December 2026. IEEE style. Names, titles, pages and DOIs come from
 - Use for: poisoned documents that act only when a trigger word appears (close to our chained attack).
 
 [25] MITRE, "MITRE ATT&CK," version 20.2, Oct. 2026. [Online]. Available: https://attack.mitre.org/
-- Status: page and current version VERIFIED, [version list](https://attack.mitre.org/resources/versions/). **Check:** write the version you really downloaded, and the access date.
+- Status: page and current version VERIFIED, [version list](https://attack.mitre.org/resources/versions/). Our copy: version 20.2, downloaded 25 Dec. 2026; its data header gives 2026-12-23 as date of the last change. **Check** the release month on the version list.
 - Use for: source of technique descriptions in the knowledge base.
 
 [26] National Institute of Standards and Technology, "National Vulnerability Database." [Online]. Available: https://nvd.nist.gov/
-- Status: page opens. **Missing: date of your download.** A preferred citation form was not found.
+- Status: page opens. Our download: 25 Dec. 2026. A preferred citation form was not found.
 - Use for: source of the CVE entries.
 
 [27] LangChain, "LangGraph," software. [Online]. Available: https://github.com/langchain-ai/langgraph
-- Status: page opens. **Missing: version and year.** Take the version from your installed package. We know of no official paper.
+- Status: page opens. We use version 1.2.12 (2026). We know of no official paper.
 - Use for: the tool that runs the agents.
 
 ## Data set quality
@@ -135,6 +135,12 @@ For Engelen et al. (2021), see [11].
 [29] M. Lanvin, P.-F. Gimenez, Y. Han, F. Majorczyk, L. Mé, and É. Totel, "Errors in the CICIDS2017 dataset and the significant differences in detection performances it makes," in *Risks and Security of Internet and Systems*, LNCS, 2023, pp. 18-33, doi: 10.1007/978-3-031-31108-6_2.
 - Status: VERIFIED, [Crossref](https://doi.org/10.1007/978-3-031-31108-6_2). **Missing: LNCS volume number.**
 - Use for: data errors change detection results.
+
+## Still missing in this list
+
+- The model pages of Qwen4-35B-A3B and Nemotron-3.5-Lightning-30B-A3B, with provider (NVIDIA API) and dates of use.
+- Six papers named in `RELATED_WORK_COMPARISON.md`, if the paper cites them: arXiv 2505.15392, 2511.05766, 2605.09314,
+  2609.26176, 2610.10608, 2607.24964. Check authors and titles first.
 
 ## New papers that limit our claims (must be cited)
 

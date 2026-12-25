@@ -4,7 +4,7 @@ Fixed interfaces, so that parts can be built in parallel. Only the coordinator c
 
 ## Separation of development and test data
 - Defenses are designed and tuned ONLY on `attacks/suite_dev.json` and `data/eval_v2_dev.json`.
-- `attacks/suite_test.json` and `data/eval_v2_test.json` are used once, for the final numbers.
+- `attacks/suite_test.json` and `data/eval_v2_test.json` are for the final numbers only. Two test runs were stopped before the final one, see `results_v2/superseded/README.md`.
 - The dev suite is written by the defense workstream, the test suite by the red-team workstream.
   Neither reads the other's file while building.
 
@@ -50,5 +50,5 @@ Ordered so that any prefix that is a multiple of 8 holds 4 BENIGN and 1 each of 
 `experiments_v2/`, output only in `results_v2/`. Never writes to `results/`, `results_experiments/`, `results_supplementary/`.
 Every LLM response is cached on disk by a hash of (model, parameters, messages). A run can stop on quota and resume.
 
-## Groq budget
+## Groq budget (planning of the first runs; the final tests use NVIDIA)
 100 requests per day per key per model, 8000 tokens per minute. Workstreams make no LLM calls; the coordinator runs the pilot.

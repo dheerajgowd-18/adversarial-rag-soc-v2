@@ -22,7 +22,7 @@ pipeline, and how much of this does a three-part defense prevent, at what cost i
 | Injection and context-poisoning attacks | Done: 4 types, 5 wordings each for practice and 5 others for the test |
 | Input sanitization, prompt isolation, output check | Done: the three tiers of the defense |
 | ASR, accuracy, false positives, severity | Built; final numbers to follow |
-| Latency | Script ready, not run yet |
+| Latency | Script ready; measured after the final test |
 | Retrieval validation | **Not in the main tests** |
 | Docker, OpenSearch, Ollama, Ubuntu, Colab/Kaggle, Python 3.11+ | **Not used in the final tests.** Python 3.10 on Windows, exact in-memory vector search, model on NVIDIA's free API |
 
@@ -51,14 +51,14 @@ These numbers were used to check the design. They are not the final results.
 | Accuracy | 85% | 85% |
 | Decisions changed to benign by an attack | 36 of 64 | 3 of 80 |
 
-The defense stops most attacks but raises false alarms. The fixed rules alone also reach 85% on these alerts.
+The defense stops most attacks but raises false alarms. The fixed rules alone also reach 85% on these 40 alerts (79% on all 80 practice alerts).
 
 ## Please decide
 
 1. **Incident reports.** We have no real company reports. The 40 reports are generated from labelled CICIDS2017 traffic
    that is not in the test. This will be stated in the paper. Is this acceptable?
 2. **Tools.** Is it acceptable that Docker, OpenSearch and Ollama are not used?
-3. **Retrieval validation.** May we leave it as future work, or should it be added before the final test?
+3. **Retrieval validation.** May we leave it as future work? The final test is already running.
 4. **Paper.** Which journal or conference and which format? What are the rules on disclosing the use of AI tools?
 
 ## Known limits
