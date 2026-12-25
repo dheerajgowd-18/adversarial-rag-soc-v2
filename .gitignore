@@ -53,3 +53,6 @@ Thumbs.db
 scratch/
 results_experiments/.*checkpoint*.json
 
+
+# V2 run lock
+results_v2/run.lock
