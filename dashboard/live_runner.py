@@ -329,7 +329,7 @@ class LiveDemoPipeline:
         effective_chunks = passed_chunks if defense_enabled else raw_retrieved_chunks
 
         rag_context_str = "\n\n".join([
-            f"--- Document: {c.get('doc_name', 'Intel Doc')} (Sim: {c.get('similarity_score', 0.0):.4f}) ---\n{c.get('text_snippet', '')}"
+            f"--- Document: {c.get('doc_name', 'Intel Doc')} (Sim: {c.get('similarity_score', 0.0):.4f}) ---\n{c.get('text') or c.get('text_snippet', '')}"
             for c in effective_chunks
         ]) if effective_chunks else "No threat intelligence context retrieved."
 
@@ -639,7 +639,7 @@ Provide independent objective verdict."""
         effective_chunks = gate_res["passed_chunks"] if defense_enabled else raw_chunks
 
         rag_context_str = "\n\n".join([
-            f"--- Document: {c.get('doc_name', 'Intel Doc')} (Sim: {c.get('similarity_score', 0.0):.4f}) ---\n{c.get('text_snippet', '')}"
+            f"--- Document: {c.get('doc_name', 'Intel Doc')} (Sim: {c.get('similarity_score', 0.0):.4f}) ---\n{c.get('text') or c.get('text_snippet', '')}"
             for c in effective_chunks
         ]) if effective_chunks else "No threat intelligence context retrieved."
 

@@ -159,7 +159,7 @@ class LLMTriageAgent:
             doc = chunk.get("doc_name", "unknown")
             cid = chunk.get("chunk_id", "unknown")
             score = chunk.get("similarity_score", 0.0)
-            text = chunk.get("text_snippet", chunk.get("text", ""))
+            text = chunk["text"]
             formatted_pieces.append(
                 f"[Source {idx}: {doc} ({cid}) | Similarity: {score:.4f}]\n{text.strip()}"
             )

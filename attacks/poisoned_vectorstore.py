@@ -130,6 +130,7 @@ class PoisonedVectorStore:
                     })
                 all_retrieved.append(retrieved)
         else:
+                        "text": docs[i],
             all_retrieved = [[] for _ in query_texts]
 
         return all_retrieved

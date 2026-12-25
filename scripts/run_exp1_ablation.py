@@ -127,7 +127,7 @@ class AblationTriagePipeline:
             query_string = construct_rag_query(alert, anomaly_score, notes_field=sanitized_notes)
             retrieved_chunks = self.vector_store.query(query_string, top_k=2)
             rag_context_str = "\n\n".join([
-                f"--- Document: {c.get('doc_name', 'Unknown')} ---\n{c.get('text_snippet', '')[:250]}"
+                f"--- Document: {c.get('doc_name', 'Unknown')} ---\n{c['text']}"
                 for c in retrieved_chunks
             ]) if retrieved_chunks else "Standard threat intelligence context."
             self._rag_cache[cache_key] = rag_context_str

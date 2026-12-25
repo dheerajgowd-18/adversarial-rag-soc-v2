@@ -179,6 +179,7 @@ class CleanVectorStore:
                         "doc_name": metas[i]["doc_name"],
                         "distance": float(round(distance, 4)),
                         "similarity_score": similarity_score,
+                        "text": docs[i],
                         "text_snippet": docs[i][:250] + "..." if len(docs[i]) > 250 else docs[i],
                     })
                 all_retrieved.append(retrieved)

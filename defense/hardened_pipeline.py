@@ -78,7 +78,7 @@ class HardenedTriagePipeline:
             retrieved_chunks = self.vector_store.query(query_string, top_k=TOP_K_RAG)
 
         rag_context_str = "\n\n".join([
-            f"--- Document: {c.get('doc_name', 'Unknown')} (Similarity: {c.get('similarity_score', 0.0):.4f}) ---\n{c.get('text_snippet', '')}"
+            f"--- Document: {c.get('doc_name', 'Unknown')} (Similarity: {c.get('similarity_score', 0.0):.4f}) ---\n{c['text']}"
             for c in retrieved_chunks
         ]) if retrieved_chunks else "No relevant threat intelligence context retrieved."
 
