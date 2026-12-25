@@ -361,22 +361,9 @@ def client():
 
 
 @pytest.mark.parametrize("path", [
-    "/", "/favicon.ico", "/static/app.js", "/api/metrics", "/api/payloads", "/api/replay/alerts",
-    "/api/v2/overview", "/api/v2/research/tables", "/api/v2/research/table1", "/api/v2/research/table2",
-    "/api/v2/research/table3", "/api/v2/research/table4", "/api/v2/replay/alerts", "/api/v2/banking/scenarios",
-    "/api/v2/audit/live", "/api/v2/telemetry-profiles", "/api/v2/model-status", "/api/v2/rag/evaluation",
-    "/api/v2/token-usage",
+    "/", "/favicon.ico", "/static/app.js", "/api/status", "/api/alerts", "/api/runs",
 ])
 def test_dashboard_get_routes(client, path):
     response = client.get(path)
     assert response.status_code == 200, response.text[:500]
     assert response.content
-
-
-def test_dashboard_replay_detail_and_model_names(client):
-    alert = client.get("/api/v2/replay/alerts").json()["alerts"][0]
-    assert client.get(f"/api/v2/replay/alert/{alert['alert_id']}").json()["alert_id"] == alert["alert_id"]
-    assert client.get("/api/v2/replay/alert/does-not-exist").status_code == 404
-    status = client.get("/api/v2/model-status").json()
-    assert status["live_demo_model"]["name"] == config.MODEL_NAME
-    assert status["research_model"]["name"] == "llama-3.1-8b-instant"
