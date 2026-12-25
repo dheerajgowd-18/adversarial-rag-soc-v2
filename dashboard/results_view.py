@@ -61,6 +61,12 @@ def list_runs(root: Path) -> Dict[str, Any]:
     return {"runs": runs, "finals": finals, "has_final": bool(finals)}
 
 
+def final_reports(root: Path) -> List[Dict[str, Any]]:
+    """The full reports of the complete final runs, main model first."""
+    reports = [r["report"] for r in _reports(root).values() if r["run"]["split"] == "test"]
+    return sorted(reports, key=lambda r: ("qwen" not in r["meta"]["model"], r["meta"]["model"]))
+
+
 def run_summary(root: Path, run_id: str) -> Dict[str, Any]:
     """The main tables of one listed run. KeyError if it is not listed. Every number is copied from the report."""
     found = _reports(root)[run_id]

@@ -63,8 +63,8 @@ python -m experiments_v2.run report --split dev --model nim/qwen/qwen4-35b-a3b -
 - All options: `python -m experiments_v2.run --help`.
 - Final test and second model: [docs/RUN_SECOND_MODEL.md](docs/RUN_SECOND_MODEL.md).
 
-**Dashboard:** `python -m dashboard.app`, then open http://127.0.0.1:8000. It uses the model in `TRIAGE_MODEL`. With
-`--fake-model` it gives fixed answers and needs no key. Guide: [docs/UI_EXPLANATION.md](docs/UI_EXPLANATION.md).
+**Dashboard:** `python -m dashboard.app`, then open http://127.0.0.1:8000. The demo shows recorded
+AI answers, so it needs no key and no internet. "Ask the AI live" uses the model in `TRIAGE_MODEL`. Guide: [docs/UI_EXPLANATION.md](docs/UI_EXPLANATION.md).
 
 ## Folders
 

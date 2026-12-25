@@ -3,74 +3,37 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SOC triage demo</title>
+  <title>SOC triage under attack</title>
   <link rel="icon" href="/favicon.ico">
-  <link rel="stylesheet" href="/static/style.css">
+  <link rel="preload" href="/static/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/css/base.css">
+  <link rel="stylesheet" href="/static/css/overview.css">
+  <link rel="stylesheet" href="/static/css/demo.css">
+  <link rel="stylesheet" href="/static/css/results.css">
+  <link rel="stylesheet" href="/static/css/system.css">
+  <link rel="stylesheet" href="/static/css/method.css">
+  <script type="module" src="/static/js/app.js"></script>
 </head>
 <body>
-  <header>
-    <h1>SOC alert triage with AI: attacks and defense</h1>
-    <nav>
-      <button type="button" data-page="demo">Live demo</button>
-      <button type="button" data-page="results">Results</button>
-      <button type="button" data-page="about">How it works</button>
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="top">
+    <a class="mark" href="#overview"><span class="mark-sign" aria-hidden="true"></span>SOC triage under attack</a>
+    <nav aria-label="Pages">
+      <a href="#overview">Overview</a>
+      <a href="#demo">Demo</a>
+      <a href="#results">Results</a>
+      <a href="#system">System</a>
+      <a href="#method">Method</a>
     </nav>
   </header>
-
-  <main>
-    <section id="page-demo">
-      <p>Choose a network alert and an attack. The same alert goes through the system without defense and through the
-        system with the full defense.</p>
-      <p id="demo-status" class="muted" role="status"></p>
-      <div id="controls">
-        <label>Alert <select id="alert"></select></label>
-        <label>Attack <select id="attack"></select></label>
-        <button type="button" id="run" class="primary" disabled>Run both systems</button>
-      </div>
-      <details>
-        <summary>Numbers of this alert</summary>
-        <div id="features"></div>
-      </details>
-      <p id="demo-message" role="alert"></p>
-      <div id="demo-output" class="columns" aria-live="polite"></div>
-      <div class="notices"></div>
-    </section>
-
-    <section id="page-results" hidden>
-      <p id="final-state"></p>
-      <div id="finals"></div>
-      <label>Run <select id="run-select"></select></label>
-      <div id="results-output"></div>
-    </section>
-
-    <section id="page-about" hidden>
-      <h2>Steps</h2>
-      <p>In this demo the steps run as a LangGraph graph. The experiments send the same prompts without the graph.</p>
-      <ol>
-        <li><b>Detection agent.</b> Fixed rules give the alert a score. The AI does not see this score.</li>
-        <li><b>Clean the notes</b> (defense tier 1, full defense only). Sentences that look like an attack are removed.</li>
-        <li><b>Find documents.</b> The search returns five texts: three guidance documents, one MITRE ATT&amp;CK or CVE entry and
-          one past incident. The collection has 8 guidance documents, 79 ATT&amp;CK entries, 112 CVE entries and 40 generated
-          incidents.</li>
-        <li><b>Triage agent.</b> An AI model reads the alert numbers, the notes and the five texts. With the full defense
-          the notes and texts are marked as untrusted data (defense tier 2).</li>
-        <li><b>Verifier agent</b> (defense tier 3, full defense only). A second AI call sees the alert numbers only, so attack texts cannot
-          reach it.</li>
-        <li><b>Final verdict.</b> If the two agents disagree, the verdict is malicious and a person must check.</li>
-        <li><b>Next action.</b> A fixed table turns the result into a recommendation. Nothing is carried out.</li>
-      </ol>
-      <h2>Limits</h2>
-      <ul>
-        <li>The order of the steps is fixed. The AI does not plan or choose tools.</li>
-        <li>One demo run is an example. It does not measure how good the defense is. For that, see the results page.</li>
-        <li>The defense can fail. If it does in a demo run, the page shows it.</li>
-        <li>The alerts are from the public dataset CICIDS2017, not from a real company network of today.</li>
-        <li>The past incident reports are generated from the same dataset. They are not real reports and can make the task
-          easier than it would be in practice.</li>
-      </ul>
-      <div class="notices"></div>
-    </section>
+  <main id="main" tabindex="-1">
+    <div class="page" id="page-overview" hidden></div>
+    <div class="page" id="page-demo" hidden></div>
+    <div class="page" id="page-results" hidden></div>
+    <div class="page" id="page-system" hidden></div>
+    <div class="page" id="page-method" hidden></div>
+    <noscript><p class="page">This page needs JavaScript.</p></noscript>
   </main>
-  <script src="/static/app.js"></script>
+  <div id="tip" role="tooltip" hidden></div>
 </body>
 </html>

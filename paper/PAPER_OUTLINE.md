@@ -51,7 +51,7 @@ Problem, what we built, what we tested, 2 or 3 main numbers with the cost, one s
 
 ## 5. Experimental setup
 - Data: how the alerts were chosen, duplicates removed, no IPs or timestamps in the prompts.
-- Practice and test separated; files locked before the test. Say that two earlier test runs were stopped after design mistakes were found, that one of them was found with a search check on the test alerts, and that their verdicts were not used. Say which comparisons were added after the lock (the report lists them).
+- Practice and test separated; files locked before the test. Say that two earlier test runs were stopped after design mistakes were found, that one of them was found with a search check on the test alerts, and that their verdicts were not used. Before them, a start with another model (Qwen 3.8 on Groq) was stopped after 44 answers because the service was too slow. Say which comparisons were added after the lock (the report lists them).
 - Model, settings, dates, provider. Baselines: rules, port only, random forest.
 - Measures and statistics: paired comparison, Wilson intervals, McNemar test.
 - Incident reports are generated; how much they reveal alone (practice alerts: right verdict for 56 of 80).

@@ -359,7 +359,8 @@ def client():
 
 
 @pytest.mark.parametrize("path", [
-    "/", "/favicon.ico", "/static/app.js", "/api/status", "/api/alerts", "/api/runs",
+    "/", "/favicon.ico", "/static/js/app.js", "/static/css/base.css", "/static/fonts/archivo.woff2", "/api/status", "/api/alerts",
+    "/api/recordings", "/api/final", "/api/facts", "/api/attacks", "/api/knowledge", "/api/runs",
 ])
 def test_dashboard_get_routes(client, path):
     response = client.get(path)

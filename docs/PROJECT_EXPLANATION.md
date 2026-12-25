@@ -63,6 +63,7 @@ Each attack has 5 wordings for practice and 5 other wordings for the final test.
 
 - **Separate practice and test sets.** We design with practice alerts and attacks only. Then we lock the files and run the test.
   Two earlier test runs were started and stopped because we found mistakes in the design. Their verdicts were not used.
+  Before them, a start with another model on Groq was stopped after 44 answers, because the free service was too slow.
   One of these mistakes was found with a search check on the **test** alerts: the right document was rarely found. We then
   changed the search text on practice alerts. The paper must say this
   ([results_v2/superseded/README.md](../results_v2/superseded/README.md)).
