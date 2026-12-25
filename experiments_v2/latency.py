@@ -89,13 +89,15 @@ class Caller:
         raise CallFailed(error)
 
 
-def load_timed_components(rule_score: str) -> Components:
+def load_timed_components(rule_score: str, knowledge: str = "full") -> Components:
     """The components of the experiment, but retrieval is not remembered between the two systems."""
     from attacks.variant_retriever import VariantRetriever
     from experiments_v2.conditions import load_components
-    retriever = VariantRetriever(one_per_document=True)
-    components = load_components(retriever, rule_score)
-    components.retrieve = lambda query, variant: retriever.query(query, variant=variant, top_k=TOP_K)
+    retriever = VariantRetriever(one_per_document=True, **(
+        {"knowledge": "full", "selection": "slots"} if knowledge == "full" else {}))
+    components = load_components(retriever, rule_score, knowledge)
+    # Each search uses new components, which have not stored any result. Building them takes well under 1 ms.
+    components.retrieve = lambda query, variant: load_components(retriever, rule_score, knowledge).retrieve(query, variant)
     return components
 
 
@@ -219,7 +221,7 @@ def run(args, components: Components, alerts: List[Dict[str, Any]], notes: Dict[
     except KeyboardInterrupt:
         status = "stopped early by the user"
     report = {
-        "meta": {"model": args.model, "params": params, "rule_score": args.rule_score, "split": "dev", "n": len(alerts),
+        "meta": {"model": args.model, "params": params, "rule_score": args.rule_score, "knowledge": args.knowledge, "split": "dev", "n": len(alerts),
                  "pause": args.pause, "started": started.isoformat(), "finished": datetime.now(timezone.utc).isoformat(),
                  "status": status, "requests_sent": caller.sent, "retries": caller.retries,
                  "failed_calls": caller.failures},
@@ -238,6 +240,7 @@ def parse_args(argv=None):
     p.add_argument("--model", default=DEFAULT_MODEL)
     p.add_argument("--n", type=int, default=20, help="number of dev alerts, an even number")
     p.add_argument("--rule-score", choices=("hidden", "shown"), default="hidden")
+    p.add_argument("--knowledge", choices=("full", "small"), default="full", help="as in the final test: full")
     p.add_argument("--pause", type=float, default=2.0, help="seconds before every request, not timed")
     p.add_argument("--out", default=str(DEFAULT_OUT))
     args = p.parse_args(argv)
@@ -266,7 +269,7 @@ def main(argv=None, components=None, data=None, transport=None, **run_options) -
         with RunLock(Path(args.out)):
             if transport is None:
                 transport = open_transport(SimpleNamespace(model=[args.model], groups=[], keys=1))[0]
-            path = run(args, components or load_timed_components(args.rule_score), alerts, notes, transport, **run_options)
+            path = run(args, components or load_timed_components(args.rule_score, args.knowledge), alerts, notes, transport, **run_options)
         return 0 if json.loads(path.read_text(encoding="utf-8"))["meta"]["status"] == "done" else 3
     except (Refused, OutputPathError, ValueError, RuntimeError) as e:
         print(f"Refused: {e}", file=sys.stderr)
