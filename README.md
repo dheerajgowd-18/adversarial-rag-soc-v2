@@ -1,6 +1,6 @@
-# Autonomous SOC Triage AI Agent & 3-Tier Hardened Defense Benchmark
+# Adversarial Robustness of Agentic RAG-Based SOC Triage Pipelines
 
-> **An empirical security benchmark evaluating prompt injection vulnerabilities in LLM-assisted Security Operations Center (SOC) incident triage and introducing a 3-tier defense architecture that eliminates direct prompt injection (100% Deflection) at a +1.67% false positive rate trade-off.**
+> An experimental study of prompt injection and knowledge-base poisoning against an LLM pipeline that triages SOC alerts with retrieved documents, and of a three-tier defense. "Agentic" here means a fixed pipeline of retrieval, a triage model and a separate verifier model; the models do not choose tools or steps themselves.
 
 ---
 
@@ -39,13 +39,17 @@ python -m pytest
 python -m experiments_v2.run plan   --split dev --model qwen/qwen3.8-27b --n 8 --keys 1   # show the planned requests
 python -m experiments_v2.run run    --split dev --model qwen/qwen3.8-27b --n 8 --keys 1   # call Groq
 python -m experiments_v2.run report --split dev --model qwen/qwen3.8-27b --n 8 --keys 1   # summarise saved results
+python -m experiments_v2.progress           # live progress of a run
+python -m experiments_v2.simple_baselines   # detection without an LLM, no calls
 ```
 
-Use `--split dev` while developing and `--split test` once, for the final numbers. `TRIAGE_MODEL` in `.env` sets the model for the triage agent and the dashboard (default `qwen/qwen3.8-27b`).
+Use `--split dev` while developing and `--split test` once, for the final numbers. `TRIAGE_MODEL` in `.env` sets the model for the triage agent and the dashboard (default `qwen/qwen3.8-27b`). Models with the prefix `nim/` run on NVIDIA's API (`NVIDIA_API_KEY` in `.env`); the current main run uses `nim/qwen/qwen4-35b-a3b`. Prompts do not contain the rule gate score unless `--rule-score shown` is given.
 
 ---
 
-## 1. Headline Empirical Findings
+## 1. Findings of the first version (superseded)
+
+These numbers come from the first design, whose filter was written from the tested attacks and whose poisoned documents matched only 5 of 100 malicious alerts. Do not cite them as evidence that the defense works. New results: `results_v2/`.
 
 All values below are extracted directly from canonical locked benchmark artifacts in `results/`:
 
@@ -271,12 +275,10 @@ For exhaustive implementation walkthroughs, code symbol mappings, and UI archite
 - **[UI_EXPLANATION.md](file:///d:/FinalProject/soc-triage-rebuild/docs/UI_EXPLANATION.md)** — Comprehensive frontend design system guide, element IDs, event flows, and endpoint mappings.
 
 ```bibtex
-@article{soctriage2026hardening,
-  title   = {Adversarial Robustness and Prompt Injection Deflection in LLM-Assisted SOC Incident Triage: A 3-Tier Defense Architecture},
-  author  = {SOC Triage AI Research Team},
-  journal = {Journal of Information Security and Applications (Under Review)},
-  year    = {2026},
-  month   = {August},
-  note    = {Canonical Benchmark Locked August 15, 2026}
+@misc{soctriage2026,
+  title  = {Adversarial Robustness of Agentic RAG-Based SOC Triage Pipelines},
+  author = {[Author Name]},
+  year   = {2026},
+  note   = {Unpublished student project}
 }
 ```
