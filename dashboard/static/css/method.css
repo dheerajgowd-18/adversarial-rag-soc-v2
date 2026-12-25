@@ -6,6 +6,11 @@
 .me-label { font-size: var(--t-small); font-weight: 580; font-stretch: 100%; letter-spacing: 0; color: var(--ink-3); }
 .me-question { margin-top: var(--s2); font-size: var(--t-h2); line-height: 1.32; font-weight: 480; letter-spacing: -.012em; }
 
+.me-terms { margin-top: var(--s5); }
+.me-terms > div { display: grid; grid-template-columns: 4rem minmax(0, 1fr); gap: var(--s2); padding: var(--s1) 0; }
+.me-terms dt { font-weight: 620; }
+.me-terms dd { margin: 0; color: var(--ink-2); }
+
 /* ---- frame ---- */
 .me-body { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: var(--s7); margin-top: var(--s7); border-top: 1px solid var(--line-2); }
 .me-contents { position: sticky; top: calc(var(--bar) + var(--s5)); align-self: start; padding-top: var(--s5); }
@@ -17,7 +22,6 @@
 .me-section + .me-section { border-top: 1px solid var(--line-2); }
 .me-section > * + * { margin-top: var(--s5); }
 .me-section > h2 + .lead { margin-top: var(--s3); max-width: 60ch; }
-.me-section > h2:focus { outline: 0; }
 .me-section > .me-gap { margin-top: var(--s6); }
 .me-section > .me-gap + * { margin-top: var(--s2); }
 
@@ -36,7 +40,7 @@
 .me-points li::marker { color: var(--ink-3); }
 
 /* ---- squares ---- */
-.me-squares { display: block; max-width: 100%; height: auto; }
+.me-squares { display: block; max-width: 100%; height: auto; overflow: visible; }
 .me-squares rect { stroke-width: 1; }
 .me-squares .open { fill: var(--surface); stroke: var(--line-2); }
 .me-squares .ink { fill: var(--ink); stroke: var(--ink); }
@@ -70,6 +74,7 @@
 .me-count { font-size: 1.375rem; font-weight: 640; }
 .me-count.attack { color: var(--attack-ink); }
 .me-tags { display: inline-flex; align-items: center; gap: var(--s2); }
+.me-turned { background: var(--hatch), var(--attack-wash); border-width: 2px; }
 .me-arrow path { fill: none; stroke: var(--ink-2); stroke-width: 1.4; }
 .me-sum { max-width: none; padding-top: var(--s3); border-top: 1px solid var(--line); }
 
@@ -114,6 +119,8 @@
 .me-questions summary { padding: var(--s3) 0; }
 .me-questions summary:hover { color: var(--guard-ink); }
 .me-questions p { padding: 0 0 var(--s4) 1.1rem; color: var(--ink-2); }
+.me-questions thead th { white-space: normal; }
+.me-questions .scroll { margin: 0 0 var(--s5) 1.1rem; }
 
 /* ---- commands ---- */
 .me-commands { list-style: none; padding: 0; }

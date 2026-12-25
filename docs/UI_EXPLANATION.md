@@ -50,9 +50,15 @@ You can jump to a case directly, for example `http://127.0.0.1:8000/#demo/CAT-2/
 There are 40 alerts for Qwen and 16 for Nemotron. A test checks that they give the same numbers as the practice reports.
 They are examples. The final test used other alerts and other attack texts.
 
-**Ask the AI live:** the alert is sent to the model in `TRIAGE_MODEL` in `.env`. For the main model use
-`TRIAGE_MODEL=nim/qwen/qwen4-35b-a3b` and `NVIDIA_API_KEY`. One run makes three AI calls. The first run also loads the search
-model, so do one before the viva. If the server is slow, go back to the recorded answers.
+**Ask the AI live:** the alert is sent to the model in `TRIAGE_MODEL` in `.env`. One run makes three AI calls. The first run also
+loads the search model, so do one before the viva.
+
+| Setting | Key | Note |
+|---|---|---|
+| `TRIAGE_MODEL=qwen/qwen3.8-27b` | `GROQ_API_KEY` | Fast: 13 s for the first answer, then 1 s (25 December 2026). **Not** one of the two models of the final test; the page says so |
+| `TRIAGE_MODEL=nim/qwen/qwen4-35b-a3b` | `NVIDIA_API_KEY` | The main model of the final test. The free server was very slow on 25 December: no answer within 100 s |
+
+If the live AI is slow or fails, go back to the recorded answers.
 
 `python -m dashboard.app --fake-model` tries the live path without an AI. The answers are fixed texts and the page says so.
 

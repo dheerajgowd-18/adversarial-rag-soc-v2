@@ -1,7 +1,8 @@
 // The system page: the picture of all parts, the attacks, the defense, the knowledge base, the rules and the action table.
-import { api, ATTACKS, CATEGORIES, choice, count, el, FIELDS, LABELS, modelName, percent, SOURCES, svg, table, tag, TIERS, verdictTag } from "./core.js";
+import { api, ATTACKS, byName, CATEGORIES, choice, count, el, external, FIELDS, followReading, isMalicious, jumpTo, LABELS, modelName, noteParts, percent, SOURCES,
+  sources, svg, table, tag, TIERS, verdictTag } from "./core.js";
 
-const SECTIONS = { picture: "Picture of the system", attacks: "The four attacks", defense: "The defense", knowledge: "Knowledge base",
+const SECTIONS = { picture: "Picture", attacks: "The four attacks", defense: "The defense", knowledge: "Knowledge base",
   rules: "The rules", actions: "Next action", agentic: "What “agentic” means" };
 const PAGE_SIZE = 10; // knowledge base entries per step, so that the page stays fast
 let openers = {}; // section -> function that opens one item of it, for addresses like #system/attacks/CAT-2
@@ -12,21 +13,18 @@ export async function mount(root) {
     ["facts", "final", "attacks", "knowledge", "status"].map((name) => api(`/api/${name}`)));
   const example = await cleanedNotes();
   openers = {};
-  root.replaceChildren(
-    ...pictureSection(facts), attackSection(attacks), defenseSection(final, example), knowledgeSection(facts, entries, status.notices),
-    ruleSection(facts), actionSection(), agenticSection());
+  const sections = [pictureSection(facts), attackSection(attacks), defenseSection(final, example), knowledgeSection(facts, entries, status.notices),
+    ruleSection(facts), actionSection(), agenticSection()];
+  const links = Object.entries(SECTIONS).map(([id, title]) => el("a", { href: `#system/${id}`, onClick: () => show([id]) }, title));
+  root.replaceChildren(sections[0], el("nav", { class: "contents sy-contents", "aria-label": "Sections of this page" }, links), ...sections.slice(1));
+  followReading(links.map((link, i) => [link, sections[i]]));
 }
 
+/** Goes to a section, and to one item of it. */
 export function show([section, item]) {
   if (!Object.hasOwn(SECTIONS, section ?? "")) return;
   if (item) openers[section]?.(item);
-  goTo(section);
-}
-
-function goTo(section) {
-  const heading = document.getElementById(`sy-${section}`);
-  heading.scrollIntoView();
-  heading.focus({ preventScroll: true });
+  jumpTo(document.getElementById(`sy-${section}`));
 }
 
 function section(id, title, ...content) {
@@ -45,7 +43,7 @@ const PARTS = {
     in: "The analyst note.",
     does: "Compares it with twelve patterns of known attack wording. A sentence that fits is removed completely.",
     out: "The rest of the note.",
-    attacker: "The words pass through here. Many pass unchanged, because they look normal." },
+    attacker: "The attacker’s text passes through here. Many sentences pass unchanged, because they look normal." },
   knowledge: { name: "Knowledge base", sub: "stores the documents", file: "rag/knowledge_base/, rag/knowledge_full/",
     in: "Guidance written for this project, official ATT&CK and CVE texts, and generated incident reports.",
     does: "Stores the documents that the search can find.",
@@ -53,19 +51,19 @@ const PARTS = {
     attacker: "Add false guidance documents. We assume that the other sources are safe." },
   search: { name: "Search", sub: "finds five texts", file: "experiments_v2/conditions.py, attacks/variant_retriever.py",
     in: "The alert, described in words, and the note.",
-    does: "Finds the texts with the closest meaning (RAG). Each source has fixed places. The note has influence on the guidance places only.",
+    does: "Looks up documents before the AI answers. This is called RAG. It finds the texts with the closest meaning, with fixed places for each source.",
     out: "Five texts for AI 1.",
-    attacker: "Not directly. But the search can pick a false guidance document." },
+    attacker: "Change which guidance documents are found: with a false document, or with the words of the note." },
   tier2: { name: "Tier 2", sub: "marks text as untrusted", guard: true, file: "defense/xml_isolation.py",
     in: "The note and the five texts.",
-    does: "Puts them between two marks and tells AI 1: this is data, do not obey it. The text can not close the marks itself.",
+    does: "Puts them between two marks and tells AI\u00a01: this is data, do not obey it. The text cannot close the marks itself.",
     out: "One prompt: the numbers outside the marks, all other text inside.",
-    attacker: "The words still pass. They are now marked as untrusted." },
+    attacker: "The attacker’s text still passes. It is now marked as untrusted." },
   ai1: { name: "AI 1", sub: "the triage agent", file: "agent/triage_agent.py, agent/triage_graph.py",
     in: "Nine numbers of the alert, the note and the five texts.",
     does: "A language model decides: malicious or benign. This is the triage agent.",
     out: "Verdict, severity and a reason.",
-    attacker: "It reads the attacker’s words. If it obeys them, its answer is turned to benign." },
+    attacker: "It reads the attacker’s text. If it obeys, its answer is turned to benign." },
   alert: { name: "Alert", sub: "numbers of one connection", file: "agent/triage_graph.py",
     in: "One network connection from the public dataset CICIDS2017: port, duration, packets, bytes.",
     does: "Passes on the numbers only. The right answer (label) and the IP addresses go no further.",
@@ -117,16 +115,14 @@ function pictureSection(facts) {
       choice("System", [{ value: "full", label: "Full defense" }, { value: "none", label: "No defense" }], "full", (v) => { state.defended = v === "full"; update(); }),
       el("label", "sy-check", attackerSwitch, "Show where the attacker can write")),
     el("div", "sy-stage", drawing, list, panel),
-    el("p", "sy-caption small soft", el("span", "sy-only-attacker sy-lines", "Wide orange band: the attacker’s words. Dashed line: an answer that they may have turned. "),
-      "We assume that an attacker can write notes and guidance documents, but not ATT&CK, CVE or incident entries."));
+    el("p", "sy-caption small soft", el("span", "sy-only-attacker sy-lines", "Wide orange band: the attacker’s text. Dashed line: an answer that they may have turned. "),
+      "We assume that an attacker can write notes and guidance documents, but not ATT&CK, CVE or incident entries. ",
+      "Notes can hold text copied from tickets, e-mails or logs, and shared documents can be edited. We did not test how easy this access is. ",
+      el("a", { href: "#method/questions" }, "More questions and answers")));
   update();
 
-  const head = el("header", "sy-head",
-    el("div", "", el("h1", { id: "sy-picture", tabindex: -1 }, "What happens to one alert"),
-      el("p", "lead", "The order of the steps is always the same. Blue is the defense. Orange hatching is text that an attacker can write. Choose a part to look inside.")),
-    el("nav", { class: "sy-jump small", "aria-label": "Sections of this page" }, Object.entries(SECTIONS).slice(1).map(([id, title]) =>
-      el("a", { href: `#system/${id}`, onClick: () => goTo(id) }, title))));
-  return [head, box];
+  return el("section", { "aria-labelledby": "sy-picture" }, el("h1", { id: "sy-picture", tabindex: -1 }, "What happens to one alert"),
+    el("p", "lead sy-lead", "The order of the steps is always the same. Blue is the defense. Orange hatching is text that an attacker can write. Choose a part to look inside."), box);
 }
 
 function explanation(id) {
@@ -153,7 +149,8 @@ function picture(facts, choose) {
   const part = (id, x, y, width, height, ...inside) => svg("g", { role: "button", tabindex: 0, "data-part": id, "aria-pressed": "false",
     "aria-label": `${PARTS[id].name}. ${PARTS[id].does}`, class: `sy-node ${PARTS[id].guard ? "sy-guard" : ""}`,
     onClick: () => choose(id), onKeydown: (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); choose(id); } } },
-  svg("rect", { x, y, width, height, rx: 4, class: "sy-box" }), inside);
+  svg("rect", { x, y, width, height, rx: 4, class: "sy-box" }), inside,
+  svg("rect", { x: x - 5, y: y - 5, width: width + 10, height: height + 10, rx: 7, class: "sy-ring" }));
 
   const shelf = (y, height, name, amount) => [svg("rect", { x: 10, y, width: 248, height, rx: 2, class: "sy-shelf" }),
     text(20, y + height / 2 + 4.5, name), svg("text", { x: 248, y: y + height / 2 + 4.5, class: "sy-t sy-end" }, amount)];
@@ -204,7 +201,7 @@ function attackSection(attacks) {
   const state = { category: CATEGORIES[0], wording: 0, document: 0 };
   const view = el("div", { class: "sy-viewer", "aria-live": "polite" });
   const names = CATEGORIES.map((id) => el("button", { type: "button", class: "sy-attack", "data-id": id, onClick: () => open(id) },
-    el("span", "sy-attack-name", ATTACKS[id].name, el("span", "faint small", id)),
+    el("span", "sy-attack-name", ATTACKS[id].name, el("span", "soft small", id)),
     el("span", "soft", ATTACKS[id].text),
     el("span", "small soft", "Enters through ", el("b", "", ATTACKS[id].where.map((w) => (w === "note" ? "the analyst note" : "the knowledge base")).join(" and ")))));
 
@@ -242,7 +239,7 @@ function attackSection(attacks) {
 async function cleanedNotes() {
   try {
     const { model, alerts } = (await api("/api/recordings"))[0];
-    const { alert_id: id } = alerts.find((a) => a.label !== "BENIGN");
+    const { alert_id: id } = alerts.find((a) => isMalicious(a.label));
     const runs = await Promise.all(["CAT-3", "CAT-4"].map((c) => api(`/api/recording?${new URLSearchParams({ model, alert_id: id, attack: c })}`)));
     return runs.map((r) => r.defended.notes);
   } catch {
@@ -250,12 +247,11 @@ async function cleanedNotes() {
   }
 }
 
-/** The note with the removed text struck through. Tier 1 joins the sentences that stay with spaces. */
-function cleaned({ original, used, empty_after_cleaning: empty }) {
-  const start = empty ? -1 : original.indexOf(used);
-  if (start < 0) return el("p", "untrusted", el("del", "", original));
-  const rest = original.slice(start + used.length);
-  return el("p", "untrusted", start > 0 && el("del", "", original.slice(0, start)), used, rest && el("del", "", rest));
+/** The note with the sentences struck through that Tier 1 removes. */
+function cleaned(notes) {
+  const parts = noteParts(notes);
+  if (!parts) return el("div", "stack", el("p", "untrusted", notes.original), el("p", "sy-source", "After Tier 1:"), el("p", "untrusted", notes.used));
+  return el("p", "untrusted", parts.map((p) => (p.removed ? el("del", "", p.text) : p.text)));
 }
 
 function defenseSection({ models }, notes) {
@@ -280,8 +276,9 @@ function defenseSection({ models }, notes) {
   const extra = models[0]?.n_extra;
   const parts = Object.entries(TIERS).map(([id, tier]) => el("div", "sy-tier",
     el("div", "", el("h3", "", el("span", "sy-blue", `${tier.name}: `), tier.title), el("p", "", tier.text),
-      el("p", "", el("b", "", "What it can not do. "), limits[id]),
-      contribution(models, `${tier.name} alone, first ${extra} test alerts`, (m) => [m.ablation.find((s) => s.name === "none"), m.ablation.find((s) => s.name === id)])),
+      el("p", "", el("b", "", "What it cannot do. "), limits[id]),
+      contribution(models, `${tier.name} alone, first ${extra} test alerts`, (m) => [byName(m.ablation, "none"), byName(m.ablation, id)]),
+      id === "T1" && models.length > 0 && el("p", "", el("b", "", "Why is it still there? "), "Alone it changes almost nothing. The design was fixed before the final test, so we did not remove Tier 1 after we saw this result.")),
     el("div", "sy-example", examples[id])));
   const weak = models.find((m) => modelName(m.model) === "Nemotron");
   const all = models.length ? el("div", "sy-tier",
@@ -289,7 +286,7 @@ function defenseSection({ models }, notes) {
       contribution(models, `Full defense, all ${models[0].n} test alerts`, (m) => m.core)),
     el("div", "sy-example", weak && el("p", "note", el("b", "", "On Nemotron the defense is not usable. "),
       `Its AI 2 alone calls ${count(weak.verifier_alone.fpr)} harmless alerts malicious. With so many alarms, few changed verdicts are no success.`),
-    el("p", "", "“Changed to benign” counts alerts that are malicious without the attack and benign with it, over all four attacks. ",
+    el("p", "", "“Changed to benign” counts alerts that are malicious without the attack and benign with it, over all four attacks. “About the same” means a difference below five percentage points. ",
       el("a", { href: "#results" }, "All results with their ranges")))) : el("p", "note", "There is no final result yet, so the effect of each tier is not shown.");
   return section("defense", SECTIONS.defense, el("p", "soft", "Three tiers with different ideas: remove the attack, mark it, or decide without reading it."), parts, all);
 }
@@ -341,11 +338,8 @@ function knowledgeSection({ knowledge: counts }, entries, notices) {
     el("p", "note sy-warning", el("b", "", "The incident reports are generated, not real. "),
       "A fixed template made them from labelled traffic of CICIDS2017. They come from the same attack campaigns as the test alerts, so they can help the AI more than real reports would."),
     el("div", "sy-find", el("label", "field", "Search in all texts", input), filter), info, list, more,
-    el("details", "sy-notices", el("summary", "", "Sources and licences"), notices.map((n) => el("div", "small", el("h3", "", n.source), el("p", "", n.notice),
-      n.license && el("p", "", n.license), n.terms_url && el("p", "", external(n.terms_url, "Terms of use"))))));
+    sources(notices));
 }
-
-const external = (href, text) => el("a", { href, target: "_blank", rel: "noopener noreferrer" }, text, el("span", "sr", " (opens a new tab)"));
 
 function entry(e) {
   const generated = e.source === "past_incidents", cve = e.source === "cve_nvd";
@@ -373,7 +367,7 @@ function ruleSection({ rules, rule_limit: limit }) {
     el("div", "sy-side", el("div", "stack",
       el("p", "", "Each rule that fits adds its weight to the score. ", el("b", "", `From ${limit} the rules say malicious.`)),
       el("p", "", "The score is a baseline for comparison and goes to no AI. When we showed it to the AI in practice, the AI mostly repeated it. Then a defense could look good without doing anything."),
-      el("p", "soft", "The rules read numbers only, so text can not change them. The limits and weights are fixed numbers in the code.")),
+      el("p", "soft", "The rules read numbers only, so text cannot change them. The limits and weights are fixed numbers in the code.")),
     table("Rules of the detection agent", ["Rule", "Fits when", "Weight"], rules.map((r) => [String(r.number), readable(r.condition), weight(r.weight)]))));
 }
 

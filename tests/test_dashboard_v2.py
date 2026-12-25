@@ -101,6 +101,7 @@ def test_unreadable_answer_gives_no_verdict(components, alerts):
 @pytest.mark.parametrize("error, status, text", [
     (RateLimited(12.0), 503, "12 seconds"), (TransientError("HTTP 500"), 502, "did not answer"),
     (FatalAPIError("wrong model"), 502, "wrong model"),
+    (OSError("secret path"), 500, "recorded answers still work"),
 ])
 def test_api_errors_are_shown(components, alerts, error, status, text):
     def fail(system, user):

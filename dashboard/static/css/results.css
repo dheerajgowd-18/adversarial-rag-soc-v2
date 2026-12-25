@@ -3,12 +3,8 @@
 /* ---- opening ---- */
 .re-opening h1 { max-width: 26ch; }
 .re-opening .lead { margin-top: var(--s4); max-width: 100ch; }
-.re-contents { position: sticky; top: var(--bar); z-index: 10; display: flex; gap: var(--s5); margin: var(--s4) -1.25rem 0; padding: 0 1.25rem; overflow-x: auto; scrollbar-width: none; background: var(--paper); border-bottom: 1px solid var(--line); }
-.re-contents a { padding: .55rem 0; font-size: var(--t-small); font-weight: 540; color: var(--ink-2); text-decoration: none; white-space: nowrap; border-bottom: 2px solid transparent; }
-.re-contents a:hover { color: var(--ink); }
-.re-contents a[aria-current] { color: var(--ink); border-bottom-color: var(--ink); }
+.re-contents { margin-top: var(--s4); box-shadow: -4px 0 var(--paper), 4px 0 var(--paper); } /* letters that pass below must not show beside it */
 #page-results .section { scroll-margin-top: 1.5rem; }
-#page-results h2:focus { outline: 0; }
 
 .re-summary { margin-top: var(--s4); }
 .re-summary h3 small { margin-left: .6rem; font-weight: 400; }
@@ -71,9 +67,11 @@
 /* ---- trade-off plot ---- */
 .re-plot-box { margin-top: var(--s3); padding: var(--s4) var(--s4) var(--s2); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
 .re-plot { display: block; width: 100%; font-size: var(--t-small); overflow: visible; }
-.re-plot text { fill: var(--ink); }
+.re-plot text { fill: var(--ink); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; }
 .re-plot .axis { fill: var(--ink-3); font-variant-numeric: tabular-nums; }
 .re-plot .strong { font-weight: 650; }
+.re-ring { fill: none; stroke: var(--line-2); }
+.re-leader { stroke: var(--ink-3); }
 .re-corner { fill: none; stroke: var(--line-2); }
 .re-arrow { fill: none; stroke: var(--guard); stroke-width: 2; opacity: .45; }
 .re-version { stroke: var(--surface); stroke-width: 2; }
@@ -89,9 +87,10 @@
 /* ---- case matrix ---- */
 .re-controls { display: flex; flex-wrap: wrap; gap: var(--s3); margin-bottom: var(--s5); }
 .re-matrix h3 { margin-bottom: var(--s3); }
-.re-cases { display: grid; grid-template-columns: 8.5rem repeat(var(--columns), minmax(0, 1fr)); gap: 0 var(--s3); align-items: start; padding: .7rem 0; border-bottom: 1px solid var(--line); font-size: var(--t-small); }
+.re-cases { display: grid; grid-template-columns: 8.5rem repeat(var(--columns), minmax(0, 1fr)); gap: 0 var(--s3); padding: .7rem 0; border-bottom: 1px solid var(--line); font-size: var(--t-small); }
 .re-cases .re-name { padding: 0; }
 .re-cases.head { padding: 0 0 .35rem; color: var(--ink-2); border-bottom-color: var(--line-2); }
+.re-cases > div { display: flex; flex-direction: column; justify-content: space-between; } /* the counts of a row stand on one line */
 .re-cases .trials { max-width: 58px; margin-bottom: .3rem; }
 #page-results .re-two + .note { margin-top: var(--s5); }
 

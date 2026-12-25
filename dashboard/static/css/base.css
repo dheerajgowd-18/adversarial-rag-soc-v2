@@ -25,7 +25,7 @@
 html { scroll-padding-top: calc(var(--bar) + 1rem); }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 400 var(--t-body)/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
 [hidden] { display: none !important; }
-p, ul, ol, dl, figure { margin: 0; }
+p, ul, ol, dl, dd, figure { margin: 0; }
 h1, h2, h3 { margin: 0; text-wrap: balance; }
 h1 { font-size: var(--t-h1); font-weight: 680; font-stretch: 112%; line-height: 1.04; letter-spacing: -.022em; }
 h2 { font-size: var(--t-h2); font-weight: 660; font-stretch: 108%; line-height: 1.15; letter-spacing: -.014em; }
@@ -59,7 +59,14 @@ main:focus { outline: 0; }
 .section > h2 + p { margin-top: var(--s3); }
 .stack > * + * { margin-top: var(--s4); }
 .cols { display: grid; gap: var(--s5) var(--s6); grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
-.sheet { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s5); min-width: 0; }
+
+/* Section menu of a long page. It stays under the top bar. */
+.contents { position: sticky; top: var(--bar); z-index: 10; display: flex; gap: var(--s5); overflow-x: auto; scrollbar-width: none; background: var(--paper); border-bottom: 1px solid var(--line); }
+.contents a { padding: .55rem 0; font-size: var(--t-small); font-weight: 540; color: var(--ink-2); text-decoration: none; white-space: nowrap; border-bottom: 2px solid transparent; }
+.contents a:hover { color: var(--ink); }
+.contents a[aria-current] { color: var(--ink); border-bottom-color: var(--ink); }
+[tabindex="-1"]:focus { outline: 0; }
+.sources > div { max-width: 90ch; padding: var(--s3) 0; border-bottom: 1px solid var(--line); }
 
 /* ---- controls ---- */
 button, select, input { font: inherit; color: inherit; }
@@ -107,14 +114,14 @@ td.right, th.right { text-align: right; }
 .trials .rest { fill: var(--line); }
 .trials .attack { fill: var(--attack); } .trials .ink { fill: var(--ink); }
 
-#tip { position: fixed; z-index: 40; max-width: 300px; padding: .5rem .7rem; border-radius: 3px; background: var(--ink); color: #fff; font-size: var(--t-small); line-height: 1.45; pointer-events: none; white-space: pre-line; }
+#tip { position: fixed; z-index: 40; max-width: 340px; padding: .5rem .7rem; border-radius: 3px; background: var(--ink); color: #fff; font-size: var(--t-small); line-height: 1.45; pointer-events: none; white-space: pre-line; }
 
 @media (max-width: 720px) {
   :root { --s7: 2.5rem; --s8: 3.5rem; }
   html { scroll-padding-top: 6rem; }
   .top { height: auto; flex-direction: column; align-items: stretch; gap: 0; padding: .6rem 1.25rem 0; }
+  .contents { position: static; } /* the top bar has two rows here and would cover it */
   .top nav { height: 40px; gap: 0; justify-content: space-between; }
-  .sheet { padding: var(--s4); }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
 @media print { .top { position: static; } .page { padding-top: 0; } }

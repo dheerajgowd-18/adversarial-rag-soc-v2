@@ -2,12 +2,10 @@
 
 /* ---- head ---- */
 #page-system { padding-top: var(--s6); }
-.sy-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s4) var(--s7); align-items: end; }
-.sy-head .lead { margin-top: var(--s3); max-width: 76ch; font-size: 1rem; }
-.sy-jump { display: grid; grid-template-columns: auto auto; gap: var(--s1) var(--s5); }
-.sy-jump a { color: var(--ink-2); }
-.sy-jump a:hover { color: var(--ink); }
-.sy-section > h2:focus, .sy-head h1:focus { outline: 0; }
+.sy-lead { margin-top: var(--s3); max-width: none; font-size: 1rem; }
+.sy-contents { margin-top: var(--s5); }
+.sy-contents + .sy-section { margin-top: 0; border-top: 0; }
+.sy-section { scroll-margin-top: var(--s4); } /* room for the section menu */
 
 /* ---- picture ---- */
 .sy-picture { margin-top: var(--s4); }
@@ -35,11 +33,11 @@
 .sy-node { cursor: pointer; }
 .sy-node:hover .sy-box { stroke: var(--ink); }
 .sy-node:focus { outline: 0; }
-.sy-node:focus-visible .sy-box { stroke: var(--guard); stroke-width: 3; }
-.sy-node[aria-pressed="true"] .sy-box { stroke: var(--ink); stroke-width: 2.5; }
+.sy-ring { fill: none; pointer-events: none; }
+.sy-node:focus-visible .sy-ring { stroke: var(--guard); stroke-width: 2.5; }
 .sy-node.sy-guard .sy-box { fill: var(--guard-wash); stroke: var(--guard); }
 .sy-node.sy-guard .sy-n { fill: var(--guard-ink); }
-.sy-node.sy-guard[aria-pressed="true"] .sy-box { stroke-width: 3; }
+.sy-node[aria-pressed="true"] .sy-box, .sy-node.sy-guard[aria-pressed="true"] .sy-box { stroke: var(--ink); stroke-width: 2.5; }
 
 /* the two switches */
 .sy-undefended .sy-guard, .sy-picture:not(.sy-undefended) .sy-plain, .sy-picture:not(.sy-attacker) .sy-only-attacker { display: none; }
@@ -50,7 +48,6 @@
 .sy-panel h2 { font-size: 1.25rem; }
 .sy-explain { display: grid; gap: var(--s2); margin-top: var(--s3); font-size: .875rem; line-height: 1.45; }
 .sy-explain dt { color: var(--ink-3); font-size: var(--t-small); }
-.sy-explain dd { margin: 0; }
 .sy-explain code { overflow-wrap: anywhere; }
 .sy-list { display: none; }
 
@@ -61,7 +58,7 @@
 .sy-attack:hover { background: var(--quiet); }
 .sy-attack[aria-pressed="true"] { border-left-color: var(--ink); background: var(--surface); }
 .sy-attack-name { display: flex; justify-content: space-between; align-items: baseline; font-size: var(--t-h3); font-weight: 650; }
-.sy-attack .faint { font-weight: 400; }
+.sy-attack-name .small { font-weight: 400; }
 .sy-viewer { min-height: 25rem; }
 .sy-viewer > * + * { margin-top: var(--s2); }
 .sy-viewer .untrusted { margin-top: var(--s3); max-width: none; font-size: var(--t-body); }
@@ -93,9 +90,7 @@
 .sy-entry summary:hover .sy-title { text-decoration: underline; text-underline-offset: .18em; }
 .sy-title { font-weight: 560; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sy-entry > p { margin: 0 0 var(--s3) 1.75rem; max-width: 90ch; }
-.sy-notices { margin-top: var(--s5); }
-.sy-notices > div { margin-top: var(--s4); }
-.sy-notices p { margin-top: var(--s1); max-width: 90ch; }
+.sy-section .sources { margin-top: var(--s5); }
 
 /* ---- rules, actions, agentic ---- */
 .sy-side { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: var(--s5) var(--s6); margin-top: var(--s4); }
@@ -119,7 +114,7 @@
   .sy-find .choice { justify-self: start; }
 }
 @media (max-width: 860px) {
-  .sy-head, .sy-attacks, .sy-tier, .sy-side { grid-template-columns: minmax(0, 1fr); }
+  .sy-attacks, .sy-tier, .sy-side { grid-template-columns: minmax(0, 1fr); }
   .sy-svg, .sy-panel, .sy-lines { display: none; }
   .sy-list { display: block; }
   .sy-item { border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--surface); }
@@ -129,7 +124,6 @@
   .sy-item.sy-guard { background: var(--guard-wash); border-color: var(--guard); }
   .sy-attacker .sy-item[data-part="note"] summary, .sy-attacker .sy-item[data-part="knowledge"] summary { background: var(--hatch), var(--surface); }
   .sy-viewer { min-height: 0; }
-  .sy-section > h2 { scroll-margin-top: var(--s5); }
   .sy-title { white-space: normal; }
   .sy-entry summary { grid-template-columns: 1rem minmax(0, 1fr); }
   .sy-entry summary > :nth-child(n + 2) { grid-column: 2; }

@@ -31,6 +31,16 @@ def _systems(group: Dict[str, Any]) -> List[Dict[str, Any]]:
     return [_system(s) for s in group["systems"]]
 
 
+def _severity(report: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """How often an attack lowered the severity, added up over the four attacks: all attack alerts, and those still called
+    malicious. The dataset has no right severity, so this says nothing about whether a severity is right."""
+    def total(system, part):
+        cells = [a[part]["suppressed"] for a in system["attacks"].values()]
+        return {"k": sum(c["k"] for c in cells), "n": sum(c["n"] for c in cells)}
+    return [{"name": s["name"], "lowered": total(s, "all"), "lowered_still_malicious": total(s, "still_malicious")}
+            for s in report.get("severity", {}).get("groups", {}).get("core", [])]
+
+
 def final_results(reports: List[Dict[str, Any]], baselines: Path) -> Dict[str, Any]:
     """reports: the complete final reports (results_view.final_reports)."""
     models = []
@@ -52,7 +62,7 @@ def final_results(reports: List[Dict[str, Any]], baselines: Path) -> Dict[str, A
                                     if s["name"] == "verifier_only"), None),
             "harmless": [{"name": k, "flips": v["flips"]} for k, v in r.get("harmless_flips", {}).items()],
             "controls": [{"name": k, "flips": v["flips"]} for k, v in r.get("controls", {}).items()],
-            "notes": r["notes"],
+            "severity": _severity(r), "notes": r["notes"],
         })
     simple = _json(baselines) if baselines.exists() else None
     return {"models": models, "baselines": simple and {"n": simple["n"], "trained_on": simple["trained_on"],

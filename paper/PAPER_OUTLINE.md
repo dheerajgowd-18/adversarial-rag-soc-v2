@@ -51,9 +51,14 @@ Problem, what we built, what we tested, 2 or 3 main numbers with the cost, one s
 
 ## 5. Experimental setup
 - Data: how the alerts were chosen, duplicates removed, no IPs or timestamps in the prompts.
-- Practice and test separated; files locked before the test. Say that two earlier test runs were stopped after design mistakes were found, that one of them was found with a search check on the test alerts, and that their verdicts were not used. Before them, a start with another model (Qwen 3.8 on Groq) was stopped after 44 answers because the service was too slow. Say which comparisons were added after the lock (the report lists them).
+- Practice and test separated; files locked before the test. Say that two earlier test runs were stopped after design mistakes were found, that one of them was found with a search check on the test alerts, and that their verdicts were not read. Say that 104 of the 200 Qwen verifier answers come from these runs (same question, numbers only, saved answer reused). Before them, a start with another model (Qwen 3.8 on Groq) was stopped after 44 answers because the service was too slow. Say which comparisons were added after the lock (the report lists them).
 - Model, settings, dates, provider. Baselines: rules, port only, random forest.
 - Measures and statistics: paired comparison, Wilson intervals, McNemar test.
+- The search reads the note too, so a note attack also changes which guidance documents are found (practice, no defense: 32 of 40 cases on Qwen). It is part of the attack's effect; say so.
+- The repeat test uses another seed (43 instead of 42). There is a harmless note as a control, but no harmless extra document: do not claim more.
+- By attack text, one attack alone cannot be significant (5 texts, p at least 0.0625). Only the test over all 20 texts can.
+- The random forest and the rules can use all 15 numbers, the AIs read nine. Say this beside the comparison.
+- The gain from documents may partly come from the generated incident reports, which state an outcome. The sources were not tested one by one.
 - Incident reports are generated; how much they reveal alone (practice alerts: right verdict for 56 of 80).
 
 ## 6. Results (tables to fill from the final report)

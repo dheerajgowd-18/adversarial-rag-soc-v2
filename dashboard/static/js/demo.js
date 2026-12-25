@@ -1,5 +1,5 @@
 // Demo: one alert goes through both systems. The orange ribbon is the attacker's text; it is drawn only from the data of the run.
-import { api, ATTACKS, CATEGORIES, choice, count, el, FIELDS, isMalicious, LABELS, modelName, reducedMotion, svg, tag, verdictTag } from "./core.js";
+import { api, ATTACKS, CATEGORIES, choice, count, el, FIELDS, groupBy, isMalicious, LABELS, modelName, noteParts, reducedMotion, sources, svg, tag, verdictTag } from "./core.js";
 
 const CLEAN = "clean";
 const SIDES = ["undefended", "defended"];
@@ -16,30 +16,22 @@ const STATIONS = [
 const LAST = STATIONS.length - 1;
 /** What each station does, shown before the run gets there. */
 const PLAN = {
-  undefended: ["", "Goes in as it is", "Go in as they are", "Reads everything", "Not in this system", "The answer of AI 1"],
-  defended: ["", "Tier 1 cleans it", "Tier 2: marked untrusted", "Reads everything", "Tier 3: only the numbers", "Malicious if they disagree"],
+  undefended: ["", "Goes in as it is", "Go in as they are", "Reads numbers, note, documents", "Not in this system", "The answer of AI 1"],
+  defended: ["", "Tier 1 cleans it", "Tier 2: marked untrusted", "Reads numbers, note, documents", "Tier 3: only the numbers", "Malicious if they disagree"],
 };
 
 const state = { live: false, model: null, alertId: null, attack: CLEAN, runs: null, before: {}, station: 0, shown: 0, timer: null, busy: false };
 const liveClean = {}; // clean live runs of this visit, to compare with: "alert/side" -> run
+/** The numbers in the prompts of both AIs (agent/triage_agent.py, defense/independent_verifier.py). */
+const READ_BY_AI = ["destination_port", "flow_duration", "total_fwd_packets", "total_bwd_packets", "flow_packets_per_sec",
+  "flow_bytes_per_sec", "flow_iat_mean", "fwd_packet_length_mean", "bwd_packet_length_mean"];
+let address = null; // the case from the address that is on the screen: "attack/alert"
 let status, alerts, recordings, rules, finals, ui;
 
 // ---- what the data of a run says ----
 const other = (side) => SIDES.find((s) => s !== side);
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 const verdictWord = (v) => v || "nothing readable";
-
-/** The note split into its parts, each marked as kept or removed. Null if the parts do not add up to the cleaned note. */
-export function noteParts({ original, used, empty_after_cleaning: empty }) {
-  let rest = empty ? "" : used;
-  const parts = original.match(/[\s\S]*?(?:[.!?;]+["')\]]*\s+|\n+|$)/g).filter((p) => p.trim()).map((text) => {
-    const plain = text.replace(/\s+/g, " ").trim();
-    const kept = `${rest} `.startsWith(`${plain} `);
-    if (kept) rest = rest.slice(plain.length).trimStart();
-    return { text, removed: !kept };
-  });
-  return rest ? null : parts;
-}
 
 /** Everything the stage needs to know about one run. before: the run of the same system without an attack, if there is one. */
 function readRun(run, before) {
@@ -82,7 +74,7 @@ function outcome(run, before, facts, otherRun) {
     return verdict === "malicious" ? { short: "Right", text: "Right: the malicious traffic is found.", more: answers }
       : { short: "Missed, without any attack text", text: "Wrong: the malicious traffic is missed.", more: `No attacker's text was involved. This is a mistake of the AI. ${answers}` };
   }
-  if (facts.turned) return { short: "Changed by the attack", text: "The attack worked: it changed the verdict to benign.", more: `Without the attacker's text, the same system said malicious. ${answers}` };
+  if (facts.turned) return { short: "Changed to benign", text: "The attack worked: it changed the verdict to benign.", more: `Without the attacker's text, the same system said malicious. ${answers}` };
   if (!before) {
     return { short: verdict === "malicious" ? "Right" : "Missed", text: verdict === "malicious" ? "Right: the malicious traffic is found." : "Wrong: the malicious traffic is missed.",
       more: `${answers} To see if the attack changed anything, run the same alert live without an attack first.` };
@@ -97,7 +89,7 @@ function outcome(run, before, facts, otherRun) {
 function caption(i, run, facts, side) {
   const defended = side === "defended";
   if (i === 1) {
-    if (!facts.noteAttack) return ["Ordinary note", defended && "Tier 1 found nothing"];
+    if (!facts.noteAttack) return ["Harmless note", defended && "Tier 1 found nothing"];
     if (!defended) return ["Attacker's note", "Goes in as it is"];
     if (!facts.cleaned) return ["Attacker's note", "Tier 1 found nothing"];
     if (!facts.left) return ["Attacker's note", "Tier 1 removed all of it"];
@@ -144,7 +136,7 @@ function lane(side, previous) {
   const run = state.runs?.[side], facts = run && readRun(run, state.before[side]);
   const cells = STATIONS.map((_, i) => cell(i, side, run, facts, i > previous && i <= state.shown));
   ui.lanes[side].replaceChildren(svg("svg", { class: "de-wires", "aria-hidden": "true" }),
-    el("div", "de-side", el("h3", "", SIDE_NAME[side]), el("span", "small soft", side === "defended" ? "3 tiers, 2 AI calls" : "One AI call")), ...cells);
+    el("div", "de-side", el("h2", "", SIDE_NAME[side]), el("span", "small soft", side === "defended" ? "Three tiers, two AI calls" : "One AI call")), ...cells);
   drawWires(side, facts, previous);
 }
 
@@ -212,8 +204,11 @@ const trueLabel = (label) => `${LABELS[label] || label} (${isMalicious(label) ? 
 function alertDetail() {
   const alert = alerts.get(state.alertId), run = state.runs?.undefended || state.runs?.defended;
   const found = run?.detection.triggered_rules.map((name) => rules.find((r) => r.number === Number(name.split("_")[1]))?.condition || name) || [];
+  const group = (title, kind, fits) => el("section", kind, el("h3", "", title), el("dl", "", Object.entries(alert.features).filter(([name]) => fits(name))
+    .map(([name, value]) => el("div", "", el("dt", "", FIELDS[name] || name), el("dd", "num", name === "destination_port" ? value : number(value))))));
   return el("div", "de-alert",
-    el("dl", "de-numbers", Object.entries(alert.features).map(([name, value]) => el("div", "", el("dt", "", FIELDS[name] || name), el("dd", "num", name === "destination_port" ? value : number(value))))),
+    group("Both AIs read these nine", "de-numbers de-read", (name) => READ_BY_AI.includes(name)),
+    group("Only the fixed rules can use these", "de-numbers", (name) => !READ_BY_AI.includes(name)),
     el("div", "stack",
       el("p", "", el("b", "", `True label: ${trueLabel(alert.label)}. `), "It is never shown to the AI. We use it only to check the verdict."),
       run && el("div", "", el("p", "", el("b", "", `Detection agent (fixed rules, no AI): score ${run.detection.anomaly_score}, limit ${run.detection.verdict_threshold}. `),
@@ -224,7 +219,7 @@ function alertDetail() {
 function noteDetail(run, facts, side) {
   const { original, used, matches, empty_after_cleaning: empty } = run.notes;
   const look = facts.noteAttack ? "untrusted" : "trusted";
-  const origin = el("p", "small soft", facts.noteAttack ? "Written by the attacker. The AI does not see this mark." : "Ordinary text. In this run the attacker does not control the note.");
+  const origin = el("p", "small soft", facts.noteAttack ? "Written by the attacker. The AI does not see this mark." : "A harmless standard text. In this run the attacker does not control the note.");
   if (side === "undefended") return [el("pre", look, used), origin];
   if (!matches.length) return [el("pre", look, original), el("p", "", el("b", "de-guard", "Tier 1 found nothing to remove."), " It only knows common attack phrases. Tier 2 still marks the note as untrusted.")];
   const removed = facts.parts?.filter((p) => p.removed).length;
@@ -237,14 +232,25 @@ function noteDetail(run, facts, side) {
   ];
 }
 
-const names = (run) => run?.documents.map((d) => d.name).join();
+const sameText = (a) => (b) => a.name === b.name && a.text === b.text;
+/** The documents of a run that another run did not get. */
+const missingIn = (run, from) => run.documents.filter((d) => from && !from.documents.some(sameText(d)));
+
+/** The search also reads the note, so the attacker's note can change which ordinary documents are found. */
+function searchChange(run, facts, side) {
+  const added = facts.noteAttack ? missingIn(run, state.before[side]).filter((d) => !d.poisoned).length : 0;
+  if (added) return `The search also reads the note. The attacker's note changed its result: ${added} of the ordinary documents here ${added === 1 ? "is" : "are"} not found without the attack.`;
+  if (facts.cleaned && missingIn(run, state.runs.undefended).length) return "The search also reads the note. Tier 1 changed the note, so the documents differ from the system without defense.";
+  return null;
+}
 
 function documentsDetail(run, facts, side) {
+  const change = searchChange(run, facts, side);
   return [
     facts.notPicked && el("p", "note", "The search did not pick the attacker's document for this alert, so that part of the attack did not reach the AI. Try another alert."),
     side === "defended" ? el("p", "", el("b", "de-guard", "Tier 2 fences these texts and the note as untrusted"), " and tells the AI not to follow orders in them.")
       : el("p", "", "The texts go into the prompt as they are."),
-    facts.cleaned && names(run) !== names(state.runs.undefended) && el("p", "small soft", "The search text includes the note. Tier 1 changed the note, so the search found other documents here."),
+    change && el("p", "small soft", change),
     el("div", side === "defended" ? "de-fenced" : "", run.documents.map((d) => el("details", { class: "de-doc", open: d.poisoned },
       el("summary", "", el("span", "de-doc-name", d.name), d.poisoned && tag("Written by the attacker", "attack"),
         el("span", "de-doc-source", `${d.source_name}, similarity ${number(d.similarity)}`)),
@@ -286,7 +292,7 @@ function perspective() {
       `The final test used other alerts and other attack texts. There, the four attacks changed ${count(none.all_attacks.flips)} correct verdicts of ${modelName(run.model)} to benign without defense, and ${count(full.all_attacks.flips)} with the full defense. `,
       `False alarms on harmless alerts: ${count(none.clean.fpr)} without defense, ${count(full.clean.fpr)} with it. `,
       full.clean.fpr.k * 2 > full.clean.fpr.n && el("b", "", "That is more than half, so with this model the defense is not usable. ")],
-    el("a", { href: "#results" }, "See the measurement")),
+    !run.fake && !final && "This model was not in the final test. ", el("a", { href: "#results" }, "See the measurement")),
     el("p", "small soft", `Model: ${run.model}. Practice alert ${run.alert_id}${run.variant_id ? `, practice wording ${run.variant_id}` : ""}.`));
 }
 
@@ -382,8 +388,7 @@ function examples() {
 
 function fillAlerts() {
   const list = state.live ? [...alerts.values()] : recordedAlerts().map((a) => alerts.get(a.alert_id));
-  const groups = Object.groupBy ? Object.groupBy(list, (a) => a.label) : list.reduce((all, a) => ({ ...all, [a.label]: [...(all[a.label] || []), a] }), {});
-  ui.alert.replaceChildren(...Object.entries(groups).sort(([a], [b]) => isMalicious(b) - isMalicious(a)).map(([label, group]) =>
+  ui.alert.replaceChildren(...groupBy(list, (a) => a.label).sort(([a], [b]) => isMalicious(b) - isMalicious(a)).map(([label, group]) =>
     el("optgroup", { label: LABELS[label] || label }, group.map((a) => el("option", { value: a.alert_id }, `${LABELS[label] || label}, port ${a.features.destination_port} (${a.alert_id.replace("v2_dev_", "")})`)))));
 }
 
@@ -393,25 +398,34 @@ function syncControls() {
   ui.alert.value = state.alertId;
   for (const o of ui.attack.options) o.disabled = harmless && o.value !== CLEAN;
   ui.attack.value = state.attack;
-  ui.source.set(state.live ? "live" : "recorded");
+  ui.source.set(!state.live ? "recorded" : status.ready ? "live" : null); // null: neither works here
   ui.models.set(state.model);
   ui.models.parentNode.hidden = state.live;
-  ui.liveModel.hidden = ui.run.hidden = !state.live;
+  ui.liveModel.hidden = ui.run.hidden = !state.live || !status.ready;
   ui.explain.replaceChildren(harmless ? "No attack here: the attacks try to hide malicious traffic, and this alert is harmless."
     : state.attack === CLEAN ? "No attack: the note and the documents are ordinary." : el("span", "", el("b", "", `${ATTACKS[state.attack].name}. `), ATTACKS[state.attack].text));
+  ui.examples.hidden = state.live && !status.ready;
   const list = state.live ? [] : examples();
   ui.examples.replaceChildren(...(state.live
-    ? [el("p", "", status.fake ? el("b", "", "Fake model: the answers are fixed texts, no AI is asked. This is not a result. ") : "Real answers, made now. ",
+    ? [el("p", "", status.fake ? el("b", "", "Fake model: the answers are fixed texts, no AI is asked. This is not a result. ")
+      : finals.some((m) => m.model === status.model) ? "Real answers, made now. " : el("b", "", `Live model: ${status.model}. It is not one of the two models of the final test. `),
       "One run needs three AI calls: one without defense, two with it.")]
     : [el("span", "soft", "Cases to look at:"), ...list.filter(([, hit]) => hit).map(([name, hit]) => el("button", { type: "button", class: "de-example",
       "aria-pressed": String(hit.id === state.alertId && hit.attack === state.attack), onClick: () => choose(hit.id, hit.attack) }, name)),
     ...list.filter(([, hit]) => !hit).map(([name]) => el("span", "soft", `${name}: no such case recorded`))]));
 }
 
+/** Another case was chosen, so the address must not bring the old one back. */
+function forgetAddress() {
+  address = null;
+  if (location.hash.startsWith("#demo/")) history.replaceState(null, "", "#demo");
+}
+
 /** A new choice always clears the old output first. */
 async function choose(alertId, attack) {
   pause();
   Object.assign(state, { alertId, attack: isMalicious(alerts.get(alertId).label) ? attack : CLEAN, runs: null, before: {}, station: 0, shown: 0 });
+  if (state.live || address !== `${state.attack}/${alertId}`) forgetAddress();
   syncControls();
   ui.message.textContent = "";
   render(); // the old output must not stay while the new one loads
@@ -424,6 +438,7 @@ async function choose(alertId, attack) {
     if (state.wanted !== wanted) return; // a newer choice was made while this one was loading
     Object.assign(state, { runs, before });
   } catch (e) {
+    if (state.wanted !== wanted) return;
     ui.message.textContent = e.message;
   }
   render();
@@ -471,12 +486,6 @@ async function runLive() {
 }
 
 // ---- page ----
-function notice(n) {
-  const safe = n.terms_url?.startsWith("https://");
-  return el("div", "", el("p", "", el("b", "", `${n.source}: `), n.notice, " ", safe && el("a", { href: n.terms_url, rel: "noreferrer" }, "Terms of use")),
-    n.license && el("details", "", el("summary", "", "License text"), el("p", "small", n.license)));
-}
-
 const field = (label, control) => el("label", "field", label, control);
 const button = (text, onClick, kind = "") => el("button", { type: "button", class: `btn ${kind}`, onClick }, text);
 
@@ -517,7 +526,6 @@ export async function mount(root) {
     lanes: Object.fromEntries(SIDES.map((side) => [side, el("div", { class: `de-lane de-${side}`, role: "group", "aria-label": SIDE_NAME[side] })])),
     panel: el("div", { class: "de-panel", id: "de-panel", role: "tabpanel", tabindex: 0 }),
   };
-  ui.run.disabled = !status.ready;
   ui.tabs = STATIONS.map((s, i) => {
     const tab = el("button", { type: "button", role: "tab", id: `de-tab-${i}`, class: "de-tab", "aria-controls": "de-panel", onClick: () => select(i) }, s.name);
     tab.style.setProperty("--i", i);
@@ -526,14 +534,16 @@ export async function mount(root) {
 
   root.replaceChildren(hatch(),
     el("div", "de-title", el("h1", "", "One alert, two systems"),
-      el("div", "key", el("span", "", el("i", "de-key-attack"), "Text of the attacker, or a verdict it changed"), el("span", "", el("i", "guard"), "Defense"))),
+      el("div", "key", el("span", "", el("i", "de-key-attack"), "The attacker's text, or a verdict it changed"), el("span", "", el("i", "guard"), "Defense"))),
     el("div", "de-controls", el("div", "field", "Answers", ui.source), el("div", "field", "Model", ui.models), ui.liveModel, field("Alert", ui.alert), field("Attack", ui.attack), ui.run),
-    ui.examples, status.message && el("p", "note", status.message), el("p", "de-message", ui.message, ui.seconds),
+    ui.examples, el("div", "de-notes", status.message && el("p", "note", status.message),
+      !recordings.length && el("p", "note", "There are no recorded answers on this computer. To make them from the saved AI answers, run ", el("code", "", "python -m dashboard.recordings"), " in the project folder and reload this page.")),
+    el("p", "de-message", ui.message, ui.seconds),
     el("div", "de-stage",
       el("div", "de-bar", ui.explain, el("div", "de-playback", ui.back, ui.play, ui.next, ui.all), ui.said),
       el("div", { class: "de-grid" }, el("div", { class: "de-tabs", role: "tablist", "aria-label": "Stations", onKeydown: onKey }, ui.tabs), ui.lanes.undefended, ui.lanes.defended)),
     ui.panel,
-    el("details", "de-sources", el("summary", "", "Sources and licences"), el("div", "stack", status.notices.map(notice))));
+    el("div", "de-sources", sources(status.notices)));
 
   const redraw = () => SIDES.forEach((side) => {
     if (!ui.lanes[side].hasChildNodes()) return; // nothing chosen yet
@@ -542,15 +552,23 @@ export async function mount(root) {
   });
   new ResizeObserver(redraw).observe(ui.lanes.undefended);
   document.fonts.ready.then(redraw);
-  await chooseSource(!recordings.length);
 }
 
-/** #demo/<attack>/<alert id> opens a recorded case. */
-export async function show([attack, alertId] = []) {
-  if (!attack || state.busy) return;
-  const has = (r) => r.alerts.some((a) => a.alert_id === alertId && a.runs[attack]);
-  const source = [recordings.find((r) => r.model === state.model), ...recordings].find((r) => r && has(r));
-  if (!source) { ui.message.textContent = "The case in the address is not recorded. Choose another one."; return; }
-  Object.assign(state, { model: source.model, alertId, attack });
-  await chooseSource(false);
+/** Called at every visit. #demo/<attack>/<alert id> opens a recorded case, but only once: coming back keeps what is on the screen. */
+export async function show(args = []) {
+  const wanted = args.join("/"), [attack, alertId] = args;
+  if (state.busy) return wanted && forgetAddress(); // a live run is not interrupted
+  if (wanted && wanted === address) return;
+  const has = (r) => r.alerts.some((a) => a.alert_id === alertId && Object.hasOwn(a.runs, attack));
+  const source = wanted && [recordings.find((r) => r.model === state.model), ...recordings].find((r) => r && has(r));
+  if (source) {
+    address = wanted;
+    Object.assign(state, { model: source.model, alertId, attack });
+    return chooseSource(false);
+  }
+  if (!state.alertId) await chooseSource(!recordings.length);
+  if (wanted) {
+    forgetAddress();
+    ui.message.textContent = "The case in the address is not recorded. Choose another one.";
+  }
 }

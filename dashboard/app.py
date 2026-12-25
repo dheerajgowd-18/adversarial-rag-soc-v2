@@ -7,6 +7,7 @@ It listens on this computer only and stores nothing.
 """
 
 import argparse
+import logging
 from pathlib import Path
 from typing import Optional
 
@@ -63,6 +64,10 @@ def create_app(demo: Optional[GraphDemo] = None, results_dir: Path = Path(DEFAUL
             return demo.run(body.alert_id, body.attack, body.defended)
         except DemoError as e:
             raise HTTPException(e.status, str(e))
+        except Exception:  # for example a search model that cannot be loaded; the page must still say something useful
+            logging.exception("live demo run")
+            raise HTTPException(500, "The live run failed on this computer. The window of the dashboard program shows why. "
+                                     "The recorded answers still work.")
 
     @app.get("/api/recordings")
     def recorded():

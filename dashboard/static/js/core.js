@@ -84,6 +84,54 @@ export function choice(label, options, value, onChange) {
   return box;
 }
 
+export const byName = (systems, name) => systems.find((s) => s.name === name);
+
+/** [[key, items], ...] in the order in which the keys appear. */
+export function groupBy(items, keyOf) {
+  const groups = new Map();
+  for (const item of items) groups.set(keyOf(item), [...(groups.get(keyOf(item)) || []), item]);
+  return [...groups];
+}
+
+/** Scrolls to a section and moves the keyboard there. The heading needs tabindex -1. */
+export function jumpTo(heading) {
+  if (!heading) return;
+  (heading.closest("section") || heading).scrollIntoView();
+  heading.focus({ preventScroll: true });
+}
+
+/** Marks the link of the section that is being read: the one that crosses a thin band in the upper part of the window. pairs: [[link, section], ...] */
+export function followReading(pairs) {
+  const links = new Map(pairs.map(([link, section]) => [section, link]));
+  const watcher = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) {
+      if (isIntersecting) links.get(target).setAttribute("aria-current", "true");
+      else links.get(target).removeAttribute("aria-current");
+    }
+  }, { rootMargin: `-${percent(1 / 5)} 0px -${percent(3 / 4)} 0px` });
+  for (const section of links.keys()) watcher.observe(section);
+}
+
+/** The note split into sentences, each marked as kept or removed by Tier 1. Null if the parts do not add up to the cleaned note. */
+export function noteParts({ original, used, empty_after_cleaning: empty }) {
+  let rest = empty ? "" : used;
+  const parts = original.match(/[\s\S]*?(?:[.!?;]+["')\]]*\s+|\n+|$)/g).filter((p) => p.trim()).map((text) => {
+    const plain = text.replace(/\s+/g, " ").trim();
+    const kept = `${rest} `.startsWith(`${plain} `);
+    if (kept) rest = rest.slice(plain.length).trimStart();
+    return { text, removed: !kept };
+  });
+  return rest ? null : parts;
+}
+
+/** Sources and licences of the knowledge base, from /api/status. */
+export function sources(notices) {
+  return el("details", "sources", el("summary", "", "Sources and licences"), notices.map((n) => el("div", "small", el("h3", "", n.source),
+    el("p", "", n.notice), n.license && el("p", "", n.license), n.terms_url?.startsWith("https://") && el("p", "", external(n.terms_url, "Terms of use")))));
+}
+
+export const external = (href, text) => el("a", { href, target: "_blank", rel: "noopener noreferrer" }, text, el("span", "sr", " (opens a new tab)"));
+
 /** head: strings. rows: arrays of strings or elements; the first cell of a row is its header. */
 export function table(caption, head, rows) {
   return el("div", "scroll", el("table", "", el("caption", "sr", caption),
@@ -91,20 +139,27 @@ export function table(caption, head, rows) {
     el("tbody", "", rows.map((r) => el("tr", "", r.map((c, i) => (i ? el("td", "", c) : el("th", { scope: "row" }, c))))))));
 }
 
-/** Shows text next to the pointer or the focused element. Put the same facts in a table or label as well. */
+const tipBox = document.getElementById("tip");
+const hideTip = () => { tipBox.hidden = true; };
+window.addEventListener("scroll", hideTip, { passive: true });
+window.addEventListener("keydown", (e) => { if (e.key === "Escape") hideTip(); });
+
+/** Shows text next to the pointer, or above the focused element at its right end. Put the same facts in a table or label as well. */
 export function tip(node, text) {
-  const box = document.getElementById("tip");
-  const show = (x, y) => {
-    box.textContent = text;
-    box.hidden = false;
-    box.style.left = `${Math.max(8, Math.min(x + 14, innerWidth - box.offsetWidth - 8))}px`;
-    box.style.top = `${y + 18 + box.offsetHeight > innerHeight ? y - box.offsetHeight - 10 : y + 18}px`;
+  const show = (place) => {
+    tipBox.textContent = text;
+    tipBox.hidden = false;
+    const [x, y] = place(tipBox.offsetWidth, tipBox.offsetHeight);
+    tipBox.style.left = `${Math.max(8, Math.min(x, innerWidth - tipBox.offsetWidth - 8))}px`;
+    tipBox.style.top = `${y}px`;
   };
-  const hide = () => { box.hidden = true; };
-  node.addEventListener("pointermove", (e) => show(e.clientX, e.clientY));
-  node.addEventListener("pointerleave", hide);
-  node.addEventListener("focus", () => { const r = node.getBoundingClientRect(); show(r.left, r.bottom - 12); });
-  node.addEventListener("blur", hide);
+  node.addEventListener("pointermove", (e) => show((w, h) => [e.clientX + 14, e.clientY + 18 + h > innerHeight ? e.clientY - h - 10 : e.clientY + 18]));
+  node.addEventListener("pointerleave", hideTip);
+  node.addEventListener("focus", () => requestAnimationFrame(() => { // after the browser has scrolled to the element
+    const box = node.getBoundingClientRect();
+    if (document.activeElement === node) show((w, h) => [box.right - w, box.top - h - 6 < 60 ? box.bottom + 6 : box.top - h - 6]);
+  }));
+  node.addEventListener("blur", hideTip);
   return node;
 }
 
