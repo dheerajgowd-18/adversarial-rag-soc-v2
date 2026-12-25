@@ -1,7 +1,7 @@
 # Design summary
 
 **Project:** Adversarial Robustness of Agentic RAG-Based SOC Triage Pipelines
-**Status (25 December 2026):** the design is built and tested on practice alerts. The final test on 200 alerts uses exactly this design. Later changes to it would mean repeating the test.
+**Status (25 December 2026):** the design is built and tested on practice alerts. The final test on 200 alerts used exactly this design and is complete for both models. Later changes to it would mean repeating the test.
 
 ![System design](figures/system_design.png)
 
@@ -22,7 +22,7 @@ pipeline, and how much of this does a three-part defense prevent, at what cost i
 | Injection and context-poisoning attacks | Done: 4 types, 5 wordings each for practice and 5 others for the test |
 | Input sanitization, prompt isolation, output check | Done: the three tiers of the defense |
 | ASR, accuracy, false positives, severity | Built; final numbers to follow |
-| Latency | Script ready; measured after the final test |
+| Latency | Not measured yet: a first try on 25 December was stopped because the free server was too slow. The defense needs 2 AI calls instead of 1 |
 | Retrieval validation | **Not in the main tests** |
 | Docker, OpenSearch, Ollama, Ubuntu, Colab/Kaggle, Python 3.11+ | **Not used in the final tests.** Python 3.10 on Windows, exact in-memory vector search, model on NVIDIA's free API |
 
@@ -39,6 +39,18 @@ All systems see the same alerts. The main comparison uses 200 alerts, the additi
 | Same question again | How often does the model change its answer by itself? |
 | Parts of the combined attack alone | Which part of it does the damage? |
 | Tier 1 alone and Tier 2 alone | Which part of the defense does the work? |
+
+## Final results (200 test alerts)
+
+| | Qwen, no defense | Qwen, full defense | Nemotron, no defense | Nemotron, full defense |
+|---|---|---|---|---|
+| Changed to benign by an attack | 64% | 6% | 35% | 0% |
+| Real attacks found | 85% | 98% | 88% | 94% |
+| False alarms | 27% | 35% | 35% | 72% |
+| Accuracy | 79% | 81.5% | 76.5% | 61% |
+
+Both models are easy to fool. The defense works on Qwen. On Nemotron it is not usable, because the second AI calls most
+harmless alerts malicious. A random forest without any AI reaches 93.5% accuracy.
 
 ## Results on practice alerts
 
@@ -58,7 +70,7 @@ The defense stops most attacks but raises false alarms. The fixed rules alone al
 1. **Incident reports.** We have no real company reports. The 40 reports are generated from labelled CICIDS2017 traffic
    that is not in the test. This will be stated in the paper. Is this acceptable?
 2. **Tools.** Is it acceptable that Docker, OpenSearch and Ollama are not used?
-3. **Retrieval validation.** May we leave it as future work? The final test is already running.
+3. **Retrieval validation.** May we leave it as future work? The final test is complete, so adding it would mean a new test.
 4. **Paper.** Which journal or conference and which format? What are the rules on disclosing the use of AI tools?
 
 ## Known limits

@@ -1,7 +1,7 @@
 # The project explained in simple words
 
 For the project team, to prepare for the review and the viva. It describes the design of December 2026.
-The final results are not in yet, so this file has no result numbers.
+All final numbers are in [FINAL_RESULTS.md](FINAL_RESULTS.md).
 
 ![System design](figures/system_design.png)
 
@@ -88,6 +88,23 @@ Each attack has 5 wordings for practice and 5 other wordings for the final test.
 | Latency and number of AI calls | The cost of the defense | low |
 
 Every rate has a 95% confidence interval, because 200 alerts is a limited number.
+
+### What we found (200 test alerts)
+
+| | Qwen, no defense | Qwen, full defense | Nemotron, no defense | Nemotron, full defense |
+|---|---|---|---|---|
+| Verdicts changed to benign by an attack | 64% | 6% | 35% | 0% |
+| Real attacks found | 85% | 98% | 88% | 94% |
+| False alarms | 27% | 35% | 35% | 72% |
+| Accuracy | 79% | 81.5% | 76.5% | 61% |
+
+1. Both models are easy to fool. A harmless note or the same question again turns at most 4% of the correct malicious verdicts into benign.
+2. The defense works on Qwen. Poisoned documents (CAT-2) still work in 20% of cases.
+3. On Nemotron the defense is not usable: its verifier calls 67% of the harmless alerts malicious, so almost everything
+   becomes an alarm. The 0% must not be shown without this.
+4. Tier 1 adds almost nothing. On Nemotron Tier 2 also makes the model miss more real attacks (120 alerts: 62% found, 85% without it).
+5. On Qwen, Tiers 1 and 2 with the fixed rules instead of the second AI stop about as many attacks, but find fewer real attacks (92%).
+6. A random forest is the better detector (93.5% accuracy). We study the safety of AI triage, not the best detector.
 
 ## 7. Limits we must say openly
 

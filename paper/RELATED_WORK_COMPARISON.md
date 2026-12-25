@@ -173,7 +173,7 @@ The strength is the **combination** on the same alerts, not any single part.
 | False authority | B: 68%, 15% with tags. E: particularly effective | our CAT-3 |
 | Poisoned documents | A: 1-2 documents of 2,000 had no effect with 5 retrieved. G: small effect | our CAT-2 may be much stronger: 239 entries, 3 places for guidance documents, and poisoned documents written to match the alerts. Say so openly |
 | Keyword filter | C: only about 10% reduction. I: removing text alone made triage worse | our Tier 1 |
-| Simple ML against LLM | A: XGBoost far better than RAG + LLM | our random forest: compare when the final results exist |
+| Simple ML against LLM | A: XGBoost far better than RAG + LLM | our random forest: 93.5% accuracy, LLM 79% (Qwen) and 76.5% (Nemotron) without defense |
 | Cost of a defense | F: lower accuracy, also on clean data | our false alarms |
 
 ## Weak points compared with them

@@ -6,7 +6,16 @@ Authors, college, guide: `[Author 1]`, `[Author 2]`, `[Author 3]`, `[Author 4]`,
 This is a plan, not text to copy. Write each point in your own words. `[ ]` marks a number that comes from the final report.
 Nothing from the old `results/` folders may be used.
 
-**Can be written now:** 1, 2, 3, 4, 5. **Must wait for the final results:** abstract, 6, 7, 8.
+**All sections can be written now.** Numbers: [../docs/FINAL_RESULTS.md](../docs/FINAL_RESULTS.md). Copy them from there, not from memory.
+
+**What the results support**
+- RQ1: the attacks changed 64% (Qwen) and 35% (Nemotron) of the correct malicious verdicts.
+- RQ2: the attack is the cause. A harmless note or a repeated question turned at most 4% of them into benign.
+- RQ3: on Qwen the defense lowers this to 6% with 8 points more false alarms. On Nemotron it gives 0%, but 72% false alarms,
+  so it is not usable there. Tier 1 adds almost nothing. Poisoned documents remain the hardest attack on Qwen (20%).
+- RQ4: practice alerts only.
+- Do **not** claim: that the defense works for every model, that the second AI is always needed, or that the LLM is a better
+  detector than simple methods.
 
 ## Abstract (last, about 200 words)
 Problem, what we built, what we tested, 2 or 3 main numbers with the cost, one sentence on what it means.

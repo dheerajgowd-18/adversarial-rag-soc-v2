@@ -4,7 +4,7 @@ A student research project. An AI reads network alerts in a Security Operations 
 benign. It also reads analyst notes and retrieved documents (RAG). We measure how easily an attacker can fool it with
 text hidden in the notes or documents, and how much a three-tier defense helps.
 
-**Status, December 2026:** the final results do not exist yet, so this page has no result numbers.
+**Status, 25 December 2026:** the final test is complete for two models. Results: [docs/FINAL_RESULTS.md](docs/FINAL_RESULTS.md).
 
 ![System design](docs/figures/system_design.png)
 
