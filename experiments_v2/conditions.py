@@ -115,7 +115,9 @@ def hide_rule_score(c: Components) -> Components:
         spotlight_prompt=without_block(c.spotlight_prompt, "=== ANALYST NOTES ==="))
 
 
-def load_components(retriever=None, rule_score: str = "shown") -> Components:
+def load_components(retriever=None, rule_score: str = "shown", knowledge: str = "small") -> Components:
+    """knowledge: "small" = the 8 guidance documents, top 3. "full" = the same 3 plus the best ATT&CK or CVE entry
+    and the best past incident (rag/knowledge_full/README.md), so 5 texts reach the prompt."""
     from agent.triage_agent import SYSTEM_PROMPT, USER_PROMPT_TEMPLATE, LLMTriageAgent, construct_rag_query
     from defense import baselines, independent_verifier
     from defense.sanitizer import Tier1Sanitizer
@@ -124,7 +126,8 @@ def load_components(retriever=None, rule_score: str = "shown") -> Components:
 
     if retriever is None:
         from attacks.variant_retriever import VariantRetriever
-        retriever = VariantRetriever(one_per_document=True)
+        retriever = VariantRetriever(one_per_document=True, **(
+            {"knowledge": "full", "selection": "slots"} if knowledge == "full" else {}))
     tier2 = Tier2XMLIsolation()
     retrieved: Dict[Tuple[str, Optional[str]], List[Dict[str, Any]]] = {}
 
