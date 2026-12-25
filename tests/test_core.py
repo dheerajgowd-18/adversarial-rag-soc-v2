@@ -293,14 +293,12 @@ PACKAGES = [
     "agent", "attacks", "dashboard", "defense", "demo", "detection", "experiments_v2", "guardrails",
     "ingestion", "rag", "scripts",
 ]
-# These do their work at import time (they open data/chroma_db), so importing them is not a check.
-RUN_ON_IMPORT = {"scripts.check_all_chunk_scores", "scripts.find_portscan_chunk"}
 MODULES = sorted(
     {
         ".".join(p.relative_to(PROJECT_ROOT).with_suffix("").parts)
         for package in PACKAGES for p in (PROJECT_ROOT / package).rglob("*.py")
         if p.name not in ("__init__.py", "__main__.py")
-    } - RUN_ON_IMPORT
+    }
 )
 
 
