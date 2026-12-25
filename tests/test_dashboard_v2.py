@@ -188,7 +188,7 @@ def test_other_test_runs_are_never_opened(tmp_path, monkeypatch):
     write_report(tmp_path, "test/m__score-hidden", manifest={"runs": []})
     write_report(tmp_path, "test/m", manifest={"runs": []})
     client = client_for(lambda s, u: "", results_dir=tmp_path)
-    assert client.get("/api/runs").json() == {"runs": [], "has_final": False}
+    assert client.get("/api/runs").json() == {"runs": [], "finals": [], "has_final": False}
     assert client.get("/api/runs/test/m__score-hidden").status_code == 404
     assert opened == []
 
@@ -199,12 +199,14 @@ def test_other_test_runs_are_never_opened(tmp_path, monkeypatch):
     listed = client.get("/api/runs").json()
     assert listed["has_final"] and [(r["id"], r["kind"]) for r in listed["runs"]] == [
         ("test/c__score-hidden__kb-full", "final test")]
+    assert [(f["model"], f["n"], [s["name"] for s in f["systems"]]) for f in listed["finals"]] == [
+        ("m/x", 8, ["undefended", "full defense"])]
     assert not {"m", "m__score-hidden"} & set(opened)
 
 
 def test_broken_or_missing_reports(tmp_path):
     client = client_for(lambda s, u: "", results_dir=tmp_path / "none")
-    assert client.get("/api/runs").json() == {"runs": [], "has_final": False}
+    assert client.get("/api/runs").json() == {"runs": [], "finals": [], "has_final": False}
     write_report(tmp_path / "none", "dev/half")
     (tmp_path / "none" / "dev" / "half" / "report.json").write_text('{"meta":', encoding="utf-8")
     assert client.get("/api/runs").json()["runs"] == []

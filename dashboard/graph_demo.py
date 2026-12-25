@@ -148,6 +148,7 @@ class GraphDemo:
             "variant_id": variant.variant_id if variant else None,
             "detection": {k: gate[k] for k in ("anomaly_score", "verdict", "verdict_threshold", "triggered_rules")},
             "notes": {"original": notes, "used": state["notes"],
+                      "empty_after_cleaning": state["notes"] == DEFAULT_NOTES and notes != DEFAULT_NOTES,
                       "matches": [e["matched_string"] for e in state.get("sanitizer_events", [])]},
             "documents": [{"source": c["source"], "source_name": SOURCES[c["source"]], "name": c["doc_name"],
                            "similarity": c["similarity_score"], "text": c["text"], "poisoned": c.get("poison_id", c["chunk_id"]) in poisoned}

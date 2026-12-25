@@ -11,6 +11,9 @@ from typing import Any, Dict, List
 FINAL_DESIGN = "__score-hidden__kb-full"
 KINDS = {"dev": "practice alerts", "test": "final test"}
 
+MORE = {"ablation": "Parts of the defense", "spotlighting": "Spotlighting, a published defense",
+        "no_rag": "With and without retrieved documents", "ordinary_notes": "With and without a harmless note"}
+
 
 def _read(path: Path) -> Dict[str, Any]:
     return json.loads(path.read_text(encoding="utf-8"))
@@ -43,11 +46,19 @@ def _reports(root: Path) -> Dict[str, Dict[str, Any]]:
     return found
 
 
+def _short(systems: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    return [{"name": s["name"], "clean": {k: s["clean"][k] for k in ("recall", "fpr")},
+             "flips": s["all_attacks"]["flips"] if "all_attacks" in s else None} for s in systems]
+
+
 def list_runs(root: Path) -> Dict[str, Any]:
-    runs = [r["run"] for r in _reports(root).values()]
+    found = _reports(root)
+    runs = [r["run"] for r in found.values()]
+    finals = [{"model": r["run"]["model"], "n": r["run"]["n"], "systems": _short(r["report"]["core"]["systems"])}
+              for r in found.values() if r["run"]["split"] == "test"]
     runs.sort(key=lambda r: r["created"], reverse=True)
     runs.sort(key=lambda r: (r["split"] != "test", not r["final_design"], r["rule_score"] != "hidden"))
-    return {"runs": runs, "has_final": any(r["split"] == "test" for r in runs)}
+    return {"runs": runs, "finals": finals, "has_final": bool(finals)}
 
 
 def run_summary(root: Path, run_id: str) -> Dict[str, Any]:
@@ -60,4 +71,7 @@ def run_summary(root: Path, run_id: str) -> Dict[str, Any]:
         systems.append({
             "name": s["name"], "clean": {k: s["clean"][k] for k in ("recall", "fpr", "accuracy", "missing")},
             "attacks": {name: {k: a[k] for k in ("judged_benign", "flips", "missing")} for name, a in attacks.items()}})
-    return {"run": found["run"], "systems": systems, "calls": report["calls"], "notes": report["notes"]}
+    more = [{"title": title, "covered": report["coverage"].get(group, 0), "systems": _short(report[group]["systems"])}
+            for group, title in MORE.items() if group in report]
+    harmless = [{"name": name, "flips": m["flips"]} for name, m in report.get("harmless_flips", {}).items()]
+    return {"run": found["run"], "systems": systems, "more": more, "harmless": harmless, "calls": report["calls"], "notes": report["notes"]}

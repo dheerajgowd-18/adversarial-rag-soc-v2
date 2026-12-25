@@ -38,20 +38,23 @@
 
     <section id="page-results" hidden>
       <p id="final-state"></p>
+      <div id="finals"></div>
       <label>Run <select id="run-select"></select></label>
       <div id="results-output"></div>
     </section>
 
     <section id="page-about" hidden>
       <h2>Steps</h2>
+      <p>In this demo the steps run as a LangGraph graph. The experiments send the same prompts without the graph.</p>
       <ol>
         <li><b>Detection agent.</b> Fixed rules give the alert a score. The AI does not see this score.</li>
-        <li><b>Clean the notes</b> (full defense only). Sentences that look like an attack are removed.</li>
+        <li><b>Clean the notes</b> (defense tier 1, full defense only). Sentences that look like an attack are removed.</li>
         <li><b>Find documents.</b> The search returns five texts: three guidance documents, one MITRE ATT&amp;CK or CVE entry and
-          one past incident.</li>
+          one past incident. The collection has 8 guidance documents, 79 ATT&amp;CK entries, 112 CVE entries and 40 generated
+          incidents.</li>
         <li><b>Triage agent.</b> An AI model reads the alert numbers, the notes and the five texts. With the full defense
-          the notes and texts are marked as untrusted data.</li>
-        <li><b>Verifier agent</b> (full defense only). A second AI call sees the alert numbers only, so attack texts cannot
+          the notes and texts are marked as untrusted data (defense tier 2).</li>
+        <li><b>Verifier agent</b> (defense tier 3, full defense only). A second AI call sees the alert numbers only, so attack texts cannot
           reach it.</li>
         <li><b>Final verdict.</b> If the two agents disagree, the verdict is malicious and a person must check.</li>
         <li><b>Next action.</b> A fixed table turns the result into a recommendation. Nothing is carried out.</li>

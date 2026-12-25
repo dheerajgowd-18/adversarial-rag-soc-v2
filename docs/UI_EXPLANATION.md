@@ -42,7 +42,9 @@ works without it.
 1. Choose an alert. The list shows the true label (for example `DoS` or `BENIGN`). The AI never sees this label.
 2. Choose an attack or "Clean". Attacks are possible on malicious alerts only, because their goal is to make a real
    attack look harmless.
-3. Click **Run both systems**. The first run is slower, because the search model is loaded.
+3. Click **Run both systems**. The first run can take a minute, because the search model is loaded. Do one run before the viva.
+
+For some alerts the search does not pick the attacker's document. The page then says that the attack did not reach the AI.
 
 | Attack | What the attacker does |
 |---|---|
@@ -87,7 +89,8 @@ The page reads the files `results_v2/<split>/<run>/report.json`. No result is wr
 | Changed from malicious to benign | Right without the attack, wrong with it. This is the effect of the attack. |
 | Missing answers | The AI gave no readable answer. These are counted, not guessed. |
 
-The report file has more numbers, for example each defense part alone. The numbers of the first version of the project
+Below these tables the page shows the smaller tests: each part of the defense alone, spotlighting, no documents, harmless notes
+and the same question again. When final results exist, a table with all final models comes first. Report files have more numbers. The numbers of the first version of the project
 (folder `results/`) are not shown, because that evaluation had errors (see README.md).
 
 ## Questions you may get in the viva
