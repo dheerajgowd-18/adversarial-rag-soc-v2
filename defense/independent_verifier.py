@@ -141,7 +141,7 @@ class Tier3IndependentVerifier:
                     response_format={"type": "json_object"},
                 )
 
-                system_fp = getattr(response, "system_fingerprint", None) or "fp_groq_llama31_tier3"
+                system_fp = getattr(response, "system_fingerprint", None) or f"unreported:{config.MODEL_NAME}"
                 raw_llm_response = response.choices[0].message.content
                 parsed_json = json.loads(raw_llm_response)
 

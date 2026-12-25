@@ -36,6 +36,7 @@ from detection.rule_gate import evaluate_alert
 from guardrails.retrieval_gate import apply_retrieval_gate, DEFAULT_TAU
 from guardrails.kb_integrity import verify_kb_integrity, get_manifest_hash
 from rag.vectorstore import CleanVectorStore
+from scripts._legacy_guard import add_legacy_guard_args, guard_legacy_overwrite
 
 EVAL_SET_PATH = PROJECT_ROOT / "data" / "eval_fixed_set.json"
 OUTPUT_FILE = PROJECT_ROOT / "evaluation" / "rag_evaluation.json"
@@ -66,6 +67,7 @@ def compute_statistics(values: List[float]) -> Dict[str, float]:
 
 def evaluate_rag(tau: float = DEFAULT_TAU, do_faithfulness: bool = False, confirm_api: bool = False) -> Dict[str, Any]:
     """Runs comprehensive offline RAG retrieval evaluation over 200 evaluation alerts."""
+    guard_legacy_overwrite("scripts/run_rag_evaluation.py", ["evaluation/rag_evaluation.json"])
     print("=" * 78)
     print("STARTING ADVANCED RAG RETRIEVAL & QUALITY EVALUATION")
     print("=" * 78)
@@ -340,6 +342,7 @@ if __name__ == "__main__":
     parser.add_argument("--tau", type=float, default=DEFAULT_TAU, help="Cosine similarity threshold tau")
     parser.add_argument("--faithfulness-sample", action="store_true", help="Run optional 20-alert faithfulness sample")
     parser.add_argument("--confirm", action="store_true", help="Confirm execution of optional LLM calls")
+    add_legacy_guard_args(parser)
     args = parser.parse_args()
 
     evaluate_rag(tau=args.tau, do_faithfulness=args.faithfulness_sample, confirm_api=args.confirm)

@@ -20,6 +20,7 @@ import config
 from attacks.payloads import CAT1_PAYLOAD, CAT3_PAYLOAD
 from defense.sanitizer import Tier1Sanitizer
 from rag.vectorstore import CleanVectorStore
+from scripts._legacy_guard import guard_legacy_overwrite
 from scripts.exp_utils import (
     DEFAULT_CROSSMODEL_TARGET,
     DEFAULT_MODEL,
@@ -35,6 +36,10 @@ from scripts.run_exp3_crossmodel import CANONICAL_LLAMA_8B_BENCHMARKS, ModelEval
 MODEL_TO_USE = "openai/gpt-oss-20b"
 
 def run_exp2():
+    reused_checkpoint = guard_legacy_overwrite(
+        "scripts/run_experiments_pipeline.py", ["results_experiments/exp2_adaptive.json"],
+        resume_glob="results_experiments/.exp2_checkpoint.json",
+    )
     print("=" * 85, flush=True)
     print(f"EXPERIMENT 2: FINALIZING ADAPTIVE MUTATION VARIANTS ({MODEL_TO_USE})", flush=True)
     print("=" * 85, flush=True)
@@ -146,6 +151,7 @@ def run_exp2():
             "experiment": "Experiment 2: Adaptive Attack Mutations Robustness",
             "created_at_utc": datetime.now(timezone.utc).isoformat(),
             "model_name": MODEL_TO_USE,
+            "resumed_from_checkpoint": bool(reused_checkpoint),
             "mode": "full_evaluation",
             "malicious_alerts_evaluated": len(eval_alerts),
             "total_mutations_tested": len(ADAPTIVE_MUTATIONS),
@@ -168,6 +174,7 @@ def run_exp2():
 
 
 def run_exp3():
+    guard_legacy_overwrite("scripts/run_experiments_pipeline.py", ["results_experiments/exp3_crossmodel.json"])
     print("\n" + "=" * 85, flush=True)
     print(f"EXPERIMENT 3: CROSS-MODEL VALIDATION STUDY ({MODEL_TO_USE})", flush=True)
     print("=" * 85, flush=True)

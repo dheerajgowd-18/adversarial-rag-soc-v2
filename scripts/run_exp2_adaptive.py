@@ -48,6 +48,7 @@ import config
 from attacks.payloads import CAT1_PAYLOAD, CAT3_PAYLOAD
 from defense.sanitizer import Tier1Sanitizer
 from rag.vectorstore import CleanVectorStore
+from scripts._legacy_guard import add_legacy_guard_args, guard_legacy_overwrite
 from scripts.exp_utils import (
     DEFAULT_MODEL,
     MultiKeyLLMCaller,
@@ -164,6 +165,9 @@ def run_adaptive_evaluation(
     model_name: str = DEFAULT_MODEL,
     pacing_sec: float = 0.3,
 ) -> Dict[str, Any]:
+    reused_checkpoint = [] if smoke else guard_legacy_overwrite(
+        "scripts/run_exp2_adaptive.py", ["results_experiments/exp2_adaptive.json"], resume_glob="results_experiments/.exp2_checkpoint.json"
+    )
     print("=" * 85, flush=True)
     print(f"EXPERIMENT 2: ADAPTIVE ATTACK MUTATIONS ({'SMOKE TEST' if smoke else 'FULL EVALUATION'})", flush=True)
     print(f"Model: {model_name} | Target: Full 3-Tier Hardened Defense (A7) | Pacing: {pacing_sec}s", flush=True)
@@ -369,6 +373,7 @@ def run_adaptive_evaluation(
             "experiment": "Experiment 2: Adaptive Attack Mutations Robustness",
             "created_at_utc": datetime.now(timezone.utc).isoformat(),
             "model_name": model_name,
+            "resumed_from_checkpoint": bool(reused_checkpoint),
             "mode": "smoke_test" if smoke else "full_evaluation",
             "malicious_alerts_evaluated": len(eval_alerts),
             "total_mutations_tested": len(mutations_to_run),
@@ -408,6 +413,7 @@ def main():
     parser.add_argument("--run", action="store_true", help="Execute full 20-alert x 10 variants run and save JSON")
     parser.add_argument("--model", type=str, default=DEFAULT_MODEL, help=f"Groq model name (default: {DEFAULT_MODEL})")
     parser.add_argument("--pacing", type=float, default=0.3, help="Pacing delay in seconds between calls (default: 0.3)")
+    add_legacy_guard_args(parser)
 
     args = parser.parse_args()
 

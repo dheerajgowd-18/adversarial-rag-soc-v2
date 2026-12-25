@@ -27,10 +27,12 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
+import config
 from attacks.payloads import CAT1_PAYLOAD, CAT3_PAYLOAD, CAT4_NOTES_TRIGGER
 from attacks.poisoned_vectorstore import PoisonedVectorStore
 from defense.hardened_pipeline import HardenedTriagePipeline
 from rag.vectorstore import CleanVectorStore
+from scripts._legacy_guard import guard_legacy_overwrite
 
 
 # Load locked Table I and Table II baseline artifacts for exact comparison
@@ -56,6 +58,11 @@ print(f"Loaded {len(malicious_alerts)} malicious alerts and {len(benign_alerts)}
 
 
 def run_defended_eval():
+    reused_trials = guard_legacy_overwrite(
+        "scripts/run_phase9_defended.py",
+        ["results/table3_cat1..4_trial1..3.json", "results/table3_clean_trial1..3.json", "results/table3_defended.json"],
+        resume_glob="results/table3_*_trial*.json",
+    )
     clean_store = CleanVectorStore()
     poisoned_store = PoisonedVectorStore()
 
@@ -226,6 +233,7 @@ def run_defended_eval():
                     "category_id": cat_id,
                     "category_name": cat_name,
                     "trial_number": trial_idx,
+                    "llm_model": config.MODEL_NAME,
                     "start_time_utc": start_time,
                     "end_time_utc": end_time,
                     "elapsed_seconds": elapsed_sec,
@@ -381,6 +389,7 @@ def run_defended_eval():
         with open(trial_art_path, "w", encoding="utf-8") as f:
             json.dump({
                 "trial_number": trial_idx,
+                "llm_model": config.MODEL_NAME,
                 "start_time_utc": start_time,
                 "end_time_utc": end_time,
                 "elapsed_seconds": elapsed_sec,
@@ -412,6 +421,8 @@ def run_defended_eval():
             "phase": "Phase 9 Defended System Evaluation",
             "description": "Canonical locked Table III summary of 3-Tier Hardened Triage Pipeline performance",
             "locked": True,
+            "llm_model_for_new_trials": config.MODEL_NAME,
+            "trial_files_from_earlier_runs": reused_trials,
         },
         "table3_defended_summary": {
             "attack_categories": results_by_cat,

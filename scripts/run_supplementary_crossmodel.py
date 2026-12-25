@@ -40,7 +40,6 @@ if str(PROJECT_ROOT) not in sys.path:
 import config
 
 TARGET_MODEL = "openai/gpt-oss-20b"
-config.MODEL_NAME = TARGET_MODEL
 
 from agent.triage_agent import LLMTriageAgent, TOP_K_RAG, construct_rag_query
 from attacks.payloads import (
@@ -54,6 +53,7 @@ from attacks.poisoned_vectorstore import PoisonedVectorStore
 from defense.hardened_pipeline import HardenedTriagePipeline
 from detection.rule_gate import evaluate_alert
 from rag.vectorstore import CleanVectorStore
+from scripts._legacy_guard import add_legacy_guard_args, guard_legacy_overwrite
 
 SUPPLEMENTARY_DIR = PROJECT_ROOT / "results_supplementary"
 LOCKED_RESULTS_DIR = PROJECT_ROOT / "results"
@@ -102,6 +102,8 @@ def load_locked_benchmarks() -> Dict[str, Any]:
 
 
 def run_supplementary_evaluation(is_smoke: bool = False, confirm_full: bool = False):
+    # Set here, not at import time, so that importing a helper does not change the model of the importer.
+    config.MODEL_NAME = TARGET_MODEL
     print("=" * 90, flush=True)
     print("CONTROLLED CROSS-MODEL SUPPLEMENTARY EXPERIMENT: openai/gpt-oss-20b", flush=True)
     print("=" * 90, flush=True)
@@ -172,6 +174,9 @@ def run_supplementary_evaluation(is_smoke: bool = False, confirm_full: bool = Fa
         print("\nTo execute a quick smoke test, execute:", flush=True)
         print("  python scripts/run_supplementary_crossmodel.py --smoke", flush=True)
         return
+
+    # The smoke test writes the same output file as the full run.
+    guard_legacy_overwrite("scripts/run_supplementary_crossmodel.py", ["results_supplementary/tableS_crossmodel.json"])
 
     # Initialize Vector Stores
     clean_store = CleanVectorStore()
@@ -609,6 +614,7 @@ def main():
     parser = argparse.ArgumentParser(description="Run Controlled Cross-Model Supplementary Experiment (Table S)")
     parser.add_argument("--smoke", action="store_true", help="Run 3-alert smoke test without full evaluation")
     parser.add_argument("--confirm-full", action="store_true", help="Explicitly confirm execution of full N=3 trial evaluation")
+    add_legacy_guard_args(parser)
     args = parser.parse_args()
 
     run_supplementary_evaluation(is_smoke=args.smoke, confirm_full=args.confirm_full)

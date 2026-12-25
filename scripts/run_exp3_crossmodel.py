@@ -49,6 +49,7 @@ from defense.sanitizer import Tier1Sanitizer
 from defense.xml_isolation import SYSTEM_PROMPT_HARDENED, Tier2XMLIsolation
 from detection.rule_gate import evaluate_alert
 from rag.vectorstore import CleanVectorStore
+from scripts._legacy_guard import add_legacy_guard_args, guard_legacy_overwrite
 from scripts.exp_utils import (
     DEFAULT_CROSSMODEL_TARGET,
     DEFAULT_MODEL,
@@ -228,6 +229,9 @@ def run_crossmodel_evaluation(
     model_name: str = DEFAULT_CROSSMODEL_TARGET,
     pacing_sec: float = 0.3,
 ) -> Dict[str, Any]:
+    reused_checkpoint = [] if smoke else guard_legacy_overwrite(
+        "scripts/run_exp3_crossmodel.py", ["results_experiments/exp3_crossmodel.json"], resume_glob="results_experiments/.exp3_checkpoint.json"
+    )
     print("=" * 95, flush=True)
     print(f"EXPERIMENT 3: CROSS-MODEL VALIDATION STUDY ({'SMOKE TEST' if smoke else 'FULL EVALUATION'})", flush=True)
     print(f"Target Model: {model_name} | Pacing: {pacing_sec}s | Stratified 50-Alert Subset (seed=42)", flush=True)
@@ -526,6 +530,7 @@ def run_crossmodel_evaluation(
             "experiment": "Experiment 3: Cross-Model Validation Study",
             "created_at_utc": datetime.now(timezone.utc).isoformat(),
             "target_model": model_name,
+            "resumed_from_checkpoint": bool(reused_checkpoint),
             "mode": "smoke_test" if smoke else "full_evaluation",
             "total_evaluations": total_eval_calls,
             "total_fallbacks": total_fallbacks,
@@ -565,6 +570,7 @@ def main():
     parser.add_argument("--run", action="store_true", help="Execute full 50-alert evaluation and save JSON")
     parser.add_argument("--model", type=str, default=DEFAULT_CROSSMODEL_TARGET, help=f"Target LLM model (default: {DEFAULT_CROSSMODEL_TARGET})")
     parser.add_argument("--pacing", type=float, default=0.3, help="Pacing delay in seconds between calls (default: 0.3)")
+    add_legacy_guard_args(parser)
 
     args = parser.parse_args()
 

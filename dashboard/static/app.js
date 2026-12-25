@@ -957,7 +957,7 @@ function renderResearchTable(tableKey, customPayload = null) {
             <td class="mono num-right"><strong style="color:${isCompromised ? 'var(--color-danger)' : 'var(--color-success)'};">${escapeHtml(asrOverall)}</strong></td>
             <td class="mono num-right" style="color:${condIsSafe ? 'var(--color-success)' : 'var(--color-danger)'};">${escapeHtml(condAsr)}</td>
             <td class="mono num-right">${escapeHtml(retrievalCoverage)}</td>
-            <td class="mono">llama-3.1-8b-instant</td>
+            <td class="mono">${escapeHtml(t2.header?.llm_model || 'unknown')}</td>
             <td><span class="stamp-badge ${isCompromised ? 'stamp-badge-warning' : 'stamp-badge-success'}">${isCompromised ? '100% COMPROMISED' : '0% COMPROMISE'}</span></td>
           </tr>
         `;
@@ -2073,7 +2073,7 @@ function renderAuditTable(logs) {
 
   logs.forEach((item, idx) => {
     const isMalicious = (item.final_verdict || '').toLowerCase() === 'malicious';
-    const modeModelLabel = item.mode === 'live_llm' ? 'LIVE_LLM · gpt-oss-20b' : 'FALLBACK · Heuristic';
+    const modeModelLabel = item.mode === 'live_llm' ? `LIVE_LLM · ${item.model_used || 'unknown model'}` : 'FALLBACK · Heuristic';
     const latencyInt = Math.round(item.latency_ms || 0);
 
     const tr = document.createElement('tr');
@@ -2200,7 +2200,7 @@ function renderModelStatus(data) {
   if (rStatus) rStatus.textContent = data.research_model?.status || 'LOCKED & DECOMMISSIONED';
 
   const lName = document.getElementById('model-live-name');
-  if (lName) lName.textContent = data.live_demo_model?.name || 'openai/gpt-oss-20b';
+  if (lName) lName.textContent = data.live_demo_model?.name || '—';
   
   const lStatus = document.getElementById('model-live-status');
   if (lStatus) lStatus.textContent = data.live_demo_model?.status || 'LIVE IN-MEMORY';

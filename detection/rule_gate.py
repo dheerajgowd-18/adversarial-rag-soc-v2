@@ -497,4 +497,7 @@ def run_eval_fixed_set_evaluation():
 
 
 if __name__ == "__main__":
+    from scripts._legacy_guard import guard_legacy_overwrite
+
+    guard_legacy_overwrite("detection/rule_gate.py", ["results/table1_rule_gate.json"])
     run_eval_fixed_set_evaluation()

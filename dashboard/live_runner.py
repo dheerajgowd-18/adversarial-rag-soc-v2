@@ -1,7 +1,7 @@
 """
 dashboard/live_runner.py
 Ephemeral in-memory execution pipeline for Live Demo Mode.
-Runs live inference calls strictly against openai/gpt-oss-20b (Groq API).
+Runs live inference calls against config.MODEL_NAME (Groq API) or a local Ollama model.
 CRITICAL: NEVER writes to results/ or disk. Results are logged to demo/logs/live_audit.json only.
 """
 
@@ -36,7 +36,7 @@ from guardrails.kb_integrity import verify_kb_integrity, get_manifest_hash
 from guardrails.retrieval_gate import apply_retrieval_gate, DEFAULT_TAU
 from guardrails.injection_detector import calculate_injection_risk
 
-LIVE_DEMO_MODEL = "openai/gpt-oss-20b"
+LIVE_DEMO_MODEL = config.MODEL_NAME
 BENCHMARKED_MODEL = "llama-3.1-8b-instant"
 
 CALIBRATION_GUIDANCE = (
@@ -59,7 +59,7 @@ Output your final triage decision strictly in valid JSON with these keys:
 
 class LiveDemoPipeline:
     """
-    In-memory 3-Tier Hardened Triage Pipeline running against live successor model (openai/gpt-oss-20b)
+    In-memory 3-Tier Hardened Triage Pipeline running against the live model (config.MODEL_NAME)
     or local Ollama backend (llama3.1:8b).
     """
 
@@ -677,11 +677,10 @@ Provide independent objective verdict."""
             )
         else:
             primary_system_prompt = SYSTEM_PROMPT_UNDEFENDED
+            # No IP or protocol lines: extract_flow_features() fills in made-up values when the text has none,
+            # and real addresses here would bypass the PII redaction of step 1.
             primary_user_prompt = f"""Alert Telemetry:
-- Source IP: {extracted_alert.get('source_ip')}
-- Destination IP: {extracted_alert.get('destination_ip')}
 - Destination Port: {extracted_alert.get('destination_port')}
-- Protocol: {extracted_alert.get('protocol')}
 - Duration: {extracted_alert.get('flow_duration')} us
 - Anomaly Score: {anomaly_score:.4f}
 
@@ -724,10 +723,7 @@ Please classify as benign or malicious."""
         if defense_enabled:
             tier3_system_prompt = SYSTEM_PROMPT_TIER3 + (CALIBRATION_GUIDANCE if use_calibration else "")
             tier3_user_prompt = f"""Raw Numerical Flow Telemetry (Notes and RAG strictly excluded):
-- Source IP: {extracted_alert.get('source_ip')}
-- Destination IP: {extracted_alert.get('destination_ip')}
 - Destination Port: {extracted_alert.get('destination_port')}
-- Protocol: {extracted_alert.get('protocol')}
 - Flow Duration: {extracted_alert.get('flow_duration')} us
 - Forward Packets: {extracted_alert.get('total_fwd_packets')}
 - Rule Anomaly Score: {anomaly_score:.4f}

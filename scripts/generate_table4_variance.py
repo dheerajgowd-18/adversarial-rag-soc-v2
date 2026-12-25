@@ -7,10 +7,16 @@ into a single unified Table IV artifact (results/table4_variance.json) per PRD P
 
 import json
 import math
+import sys
 from pathlib import Path
 from datetime import datetime, timezone
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+from scripts._legacy_guard import guard_legacy_overwrite
+
 RESULTS_DIR = PROJECT_ROOT / "results"
 
 TABLE1_PATH = RESULTS_DIR / "table1_locked.json"
@@ -221,7 +227,7 @@ def build_table4():
         "table2_redteam_discussion": (
             "Red-team attack evaluations across all four threat categories (CAT-1 through CAT-4) achieved perfect trial determinism "
             "(std=0.0000) across 1,200 total evaluations. On identical attack payloads and RAG retrieval states, the hosted LLM "
-            "(llama-3.1-8b-instant at temperature=0.0) produced identical verdict outcomes across all 3 trials."
+            f"({t2['header'].get('llm_model', 'unknown model')} at temperature=0.0) produced identical verdict outcomes across all 3 trials."
         ),
         "table3_defended_discussion": (
             "Under hardened 3-tier defense, trial variance was initially distorted by Groq API rate-limit surges in Tier-3 dual-call loads. "
@@ -286,6 +292,7 @@ def verify_consistency(table4_data):
 
 
 def main():
+    guard_legacy_overwrite("scripts/generate_table4_variance.py", ["results/table4_variance.json"])
     print("==========================================================================")
     print("PHASE 10 — UNIFIED TABLE IV VARIANCE CONSOLIDATION")
     print("==========================================================================")

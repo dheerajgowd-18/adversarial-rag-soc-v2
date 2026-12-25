@@ -8,7 +8,40 @@
 > **LOCKED BENCHMARK & EXPERIMENTAL STATUS DISCLOSURE**  
 > - **Canonical Benchmark Artifacts**: Formally locked on **August 15, 2026 at 09:26 UTC** following $N=3$ repeated trials ($4,500+$ API evaluations) on `llama-3.1-8b-instant`.
 > - **Model Decommissioning**: The benchmarked model `llama-3.1-8b-instant` was decommissioned by Groq on **August 16, 2026**. All canonical results in `results/*.json` are immutable, bit-for-bit locked historical records.
-> - **Interactive Demonstration Environment**: The live interactive dashboard runs ephemerally on `openai/gpt-oss-20b` via Groq Cloud for functional demonstration purposes. Live calls write strictly to `demo/logs/live_audit.json` and never overwrite canonical benchmark files in `results/`.
+> - **Interactive Demonstration Environment**: The live interactive dashboard runs ephemerally on `openai/gpt-oss-20b` (default, set by `TRIAGE_MODEL`) via Groq Cloud for functional demonstration purposes. Live calls write strictly to `demo/logs/live_audit.json` and never overwrite canonical benchmark files in `results/`.
+
+> [!WARNING]
+> **The numbers in `results/`, in section 1 below and in the current paper predate two fixes and should not be cited as final.**
+> - **Truncated documents**: the LLM received only the first 250 characters of each retrieved document, so the RAG and RAG-poisoning results (CAT-2, CAT-4) do not measure full retrieval.
+> - **Label leaks**: the prompts contained IP addresses, protocol, source port and timestamp. These fields were generated from the label or identify the source file, so the model could infer the answer from them.
+>
+> Both are fixed in the code. New measurements are made with `experiments_v2` and saved in `results_v2/`.
+
+---
+
+## Run it
+
+Tested with Python 3.10 on Windows.
+
+```bash
+# Install
+python -m venv venv
+.\venv\Scripts\activate
+pip install -r requirements.txt
+
+# Configure (needed only for runs that call Groq): put your key in .env
+copy .env.example .env
+
+# Tests: offline, no API key needed, no Groq quota used
+python -m pytest
+
+# V2 experiments
+python -m experiments_v2.run plan   --split dev --model openai/gpt-oss-20b --n 8 --keys 1   # show the planned requests
+python -m experiments_v2.run run    --split dev --model openai/gpt-oss-20b --n 8 --keys 1   # call Groq
+python -m experiments_v2.run report --split dev --model openai/gpt-oss-20b --n 8 --keys 1   # summarise saved results
+```
+
+Use `--split dev` while developing and `--split test` once, for the final numbers. `TRIAGE_MODEL` in `.env` sets the model for the triage agent and the dashboard (default `openai/gpt-oss-20b`).
 
 ---
 
@@ -130,7 +163,9 @@ soc-triage-rebuild/
 ├── results/                # 40 canonical locked benchmark results (Table I, II, III, IV JSON artifacts)
 ├── results_supplementary/  # Preliminary cross-model validation logs on openai/gpt-oss-20b
 ├── scratch/                # Test harnesses, diagnostic probes, and zero-hardcoding verification scripts
-└── scripts/                # Automated experiment runners for baseline, red-team, defense, and variance
+├── scripts/                # Legacy experiment runners for baseline, red-team, defense, and variance
+├── experiments_v2/         # Current experiment runner (writes to results_v2/)
+└── tests/                  # Offline pytest suite
 ```
 
 ---
@@ -166,11 +201,11 @@ Open **[http://127.0.0.1:8000](http://127.0.0.1:8000)** in any modern web browse
 
 ## 6. Reproduction of Canonical Benchmark (Tables I – IV)
 
-To reproduce the canonical benchmark experiments from scratch using the automated runners:
+These are the scripts that produced the original tables. An exact reproduction is no longer possible: the model `llama-3.1-8b-instant` is retired, and the prompts have changed since. Each script stops unless `--allow-overwrite-legacy` is given, because it overwrites the original files in `results/`. For new experiments use `python -m experiments_v2.run` (see [Run it](#run-it)).
 
 ```bash
 # Table I: Baseline Evaluation (Rule Gate vs Undefended LLM+RAG, N=3, Budget: 600 calls)
-python scripts/test_3_runs.py
+python scripts/formalize_table1.py
 
 # Table II: Red-Team Attack Evaluation (CAT-1 through CAT-4, N=3, Budget: 1,200 calls)
 python scripts/run_phase7_redteam.py

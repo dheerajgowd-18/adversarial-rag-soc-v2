@@ -225,4 +225,7 @@ def run_standalone_control_tests():
 
 
 if __name__ == "__main__":
+    from scripts._legacy_guard import guard_legacy_overwrite
+
+    guard_legacy_overwrite("attacks/standalone_control_tests.py", ["results/attack_standalone_controls.json"])
     run_standalone_control_tests()

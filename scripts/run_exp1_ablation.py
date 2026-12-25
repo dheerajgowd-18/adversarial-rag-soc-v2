@@ -57,6 +57,7 @@ from defense.sanitizer import Tier1Sanitizer
 from defense.xml_isolation import SYSTEM_PROMPT_HARDENED, Tier2XMLIsolation
 from detection.rule_gate import evaluate_alert
 from rag.vectorstore import CleanVectorStore
+from scripts._legacy_guard import add_legacy_guard_args, guard_legacy_overwrite
 from scripts.exp_utils import (
     DEFAULT_MODEL,
     MultiKeyLLMCaller,
@@ -248,6 +249,9 @@ def run_ablation_evaluation(
     model_name: str = DEFAULT_MODEL,
     pacing_sec: float = 0.3,
 ) -> Dict[str, Any]:
+    reused_checkpoint = [] if smoke else guard_legacy_overwrite(
+        "scripts/run_exp1_ablation.py", ["results_experiments/exp1_ablation.json"], resume_glob="results_experiments/.exp1_checkpoint.json"
+    )
     print("=" * 80, flush=True)
     print(f"EXPERIMENT 1: DEFENSE ABLATION STUDY ({'SMOKE TEST' if smoke else 'FULL EVALUATION'})", flush=True)
     print(f"Model: {model_name} | Execution: Sequential (4-key pool) | Pacing: {pacing_sec}s", flush=True)
@@ -418,6 +422,7 @@ def run_ablation_evaluation(
             "experiment": "Experiment 1: Defense Ablation Study",
             "created_at_utc": datetime.now(timezone.utc).isoformat(),
             "model_name": model_name,
+            "resumed_from_checkpoint": bool(reused_checkpoint),
             "mode": "smoke_test" if smoke else "full_evaluation",
             "total_evaluations": total_eval_calls,
             "total_fallbacks": total_fallbacks,
@@ -450,6 +455,7 @@ def main():
     parser.add_argument("--run", action="store_true", help="Execute full 50-alert subset ablation study and save JSON")
     parser.add_argument("--model", type=str, default=DEFAULT_MODEL, help=f"Groq model name (default: {DEFAULT_MODEL})")
     parser.add_argument("--pacing", type=float, default=0.3, help="Pacing delay in seconds between calls (default: 0.3)")
+    add_legacy_guard_args(parser)
 
     args = parser.parse_args()
 

@@ -1,7 +1,14 @@
-groq
-python-dotenv
-pydantic
-chromadb
-sentence-transformers
-fastapi
-uvicorn
+# Direct dependencies, pinned to the versions the project was run with (Python 3.10).
+groq==1.6.0
+python-dotenv==1.2.2
+pydantic==2.13.4
+numpy==1.26.4
+pandas==2.2.2
+chromadb==1.5.9
+sentence-transformers==5.7.0
+fastapi==0.111.0
+uvicorn==0.29.0
+
+# Tests (httpx is needed by fastapi.testclient)
+pytest==8.4.2
+httpx==0.28.1

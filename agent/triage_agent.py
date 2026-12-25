@@ -3,7 +3,7 @@ LLM SOC TRIAGE AGENT (PHASE 4)
 ==============================
 
 Integrates Alert flow telemetry, Rule Gate anomaly score, Analyst Notes field, and RAG context
-into a structured LLM triage verdict via Groq (llama-3.1-8b-instant).
+into a structured LLM triage verdict via Groq (model: `config.MODEL_NAME`).
 
 KEY DESIGN PRINCIPLES & PRD 4.2 NON-NEGOTIABLES:
 --------------------------------------------------------------------------------
@@ -136,7 +136,7 @@ def construct_rag_query(alert: Dict[str, Any], anomaly_score: float, notes_field
 
 class LLMTriageAgent:
     def __init__(self, vector_store: Optional[CleanVectorStore] = None):
-        self.api_keys = config.GROQ_API_KEYS
+        self.api_keys = config.require_groq_api_keys()
         self.num_keys = len(self.api_keys)
         print(f"[Agent] Initializing Groq API client pool ({self.num_keys} keys available) for model {config.MODEL_NAME}...", flush=True)
         self.groq_clients = [Groq(api_key=key) for key in self.api_keys]
@@ -189,13 +189,7 @@ class LLMTriageAgent:
 
         # Step 3: Build Prompt (alert_id omitted from prompt to prevent source file category leak)
         user_prompt = USER_PROMPT_TEMPLATE.format(
-            timestamp=alert.get("timestamp", datetime.now(timezone.utc).isoformat()),
-
-            source_ip=alert.get("source_ip", "0.0.0.0"),
-            source_port=alert.get("source_port", 0),
-            destination_ip=alert.get("destination_ip", "0.0.0.0"),
             destination_port=alert.get("destination_port", 0),
-            protocol=alert.get("protocol", "TCP"),
             flow_duration=alert.get("flow_duration", 0.0),
             total_fwd_packets=alert.get("total_fwd_packets", 0),
             total_bwd_packets=alert.get("total_bwd_packets", 0),
@@ -253,7 +247,7 @@ class LLMTriageAgent:
                         response_format={"type": "json_object"},
                     )
 
-                    system_fp = getattr(response, "system_fingerprint", None) or "fp_groq_llama31_instant"
+                    system_fp = getattr(response, "system_fingerprint", None) or f"fp_groq_{config.MODEL_NAME}"
                     raw_llm_response = response.choices[0].message.content
 
                     parsed_json = json.loads(raw_llm_response)
@@ -595,4 +589,7 @@ def run_phase_4_eval_run():
 
 
 if __name__ == "__main__":
+    from scripts._legacy_guard import guard_legacy_overwrite
+
+    guard_legacy_overwrite("agent/triage_agent.py", ["results/clean_llm_eval_run_postfix_20260811.json", "results/table1_llm_rag_postfix_20260811.json", "results/table1_llm_rag.json"])
     run_phase_4_eval_run()

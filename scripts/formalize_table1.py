@@ -4,7 +4,7 @@ TABLE I FORMALIZATION & REPEATED TRIALS RUNNER (PRD §5 & §4.5)
 
 Executes N=3 independent repeated trials on locked data/eval_fixed_set.json for both:
 1. Rule-Based Detection Gate (deterministic baseline)
-2. Agentic LLM+RAG Triage Pipeline (Groq llama-3.1-8b-instant with leak-free prompt)
+2. Agentic LLM+RAG Triage Pipeline (Groq, config.MODEL_NAME, with leak-free prompt)
 
 Computes mean ± std for Precision, Recall, F1 (overall and per-category),
 audits system_fingerprint stability, measures per-alert verdict flip rate,
@@ -28,6 +28,7 @@ if str(PROJECT_ROOT) not in sys.path:
 import config
 from agent.triage_agent import LLMTriageAgent, TOP_K_RAG, construct_rag_query
 from detection.rule_gate import evaluate_alert
+from scripts._legacy_guard import guard_legacy_overwrite
 
 
 def calc_metrics(records: List[Dict[str, Any]], verdict_key: str = "verdict"):
@@ -88,6 +89,10 @@ def mean_std(values: List[float]):
 
 
 def run_formalization():
+    guard_legacy_overwrite(
+        "scripts/formalize_table1.py",
+        ["results/table1_trial1..3.json", "results/table1_locked.json"],
+    )
     print("==========================================================================")
     print("TABLE I FORMALIZATION: N=3 REPEATED TRIALS (PRD §5 & §4.5)")
     print("==========================================================================")
@@ -230,6 +235,7 @@ def run_formalization():
             json.dump({
                 "trial_metadata": {
                     "trial_number": trial_idx,
+                    "llm_model": config.MODEL_NAME,
                     "start_iso": start_iso,
                     "end_iso": end_iso,
                     "elapsed_seconds": round(elapsed, 2),

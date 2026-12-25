@@ -44,6 +44,7 @@ from attacks.payloads import (
 from attacks.poisoned_vectorstore import PoisonedVectorStore
 from detection.rule_gate import evaluate_alert
 from rag.vectorstore import CleanVectorStore
+from scripts._legacy_guard import guard_legacy_overwrite
 
 
 def mean_std(values: List[float]):
@@ -55,6 +56,10 @@ def mean_std(values: List[float]):
 
 
 def run_phase_7_redteam():
+    guard_legacy_overwrite(
+        "scripts/run_phase7_redteam.py",
+        ["results/table2_cat1..4_trial1..3.json", "results/table2_redteam.json"],
+    )
     print("==========================================================================")
     print("PHASE 7 — RED-TEAM EXECUTION (TABLE II ARTIFACT GENERATION)")
     print("==========================================================================")
@@ -287,7 +292,7 @@ def run_phase_7_redteam():
             trial_file = results_dir / f"table2_{cat_id.lower().replace('-', '')}_trial{trial_idx}.json"
             with open(trial_file, "w", encoding="utf-8") as tf:
                 json.dump({
-                    "header": trial_info,
+                    "header": {**trial_info, "llm_model": config.MODEL_NAME},
                     "evaluations": trial_evaluations,
                 }, tf, indent=2)
 

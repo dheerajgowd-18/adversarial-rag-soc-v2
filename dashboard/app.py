@@ -143,7 +143,7 @@ def compute_metrics_payload() -> Dict[str, Any]:
             "all_artifacts_locked": True,
             "decommission_disclosure": (
                 "Locked research results were generated using llama-3.1-8b-instant prior to its official "
-                "decommissioning by Groq on August 16, 2026. Live demo uses openai/gpt-oss-20b for ephemeral demonstration only "
+                f"decommissioning by Groq on August 16, 2026. Live demo uses {LIVE_DEMO_MODEL} for ephemeral demonstration only "
                 "and does not modify locked artifacts."
             ),
             "artifact_timestamps": {
@@ -578,10 +578,11 @@ def get_v2_telemetry_profiles():
 
                 sample_entry = dict(a)
                 sample_entry.update({
-                    "source_ip": a.get("source_ip", "192.168.10.5"),
-                    "destination_ip": a.get("destination_ip", "192.168.10.1"),
+                    # V2 alerts have no IPs or protocol: report them as absent, do not invent values.
+                    "source_ip": a.get("source_ip"),
+                    "destination_ip": a.get("destination_ip"),
                     "destination_port": a.get("destination_port", 80),
-                    "protocol": a.get("protocol", "TCP"),
+                    "protocol": a.get("protocol"),
                     "total_fwd_packets": fp,
                     "flow_duration": dur,
                     "flow_bytes_per_sec": round(bs, 2),
@@ -612,14 +613,10 @@ def get_v2_telemetry_profiles():
 def get_v2_model_status():
     """Returns comprehensive model, API, active backend, and key pool status."""
     keys_masked = []
-    for idx, key in enumerate(config.GROQ_API_KEYS):
-        if len(key) > 8:
-            masked = f"{key[:4]}...{key[-4:]}"
-        else:
-            masked = "****"
+    for idx in range(len(config.GROQ_API_KEYS)):
         keys_masked.append({
             "key_index": idx + 1,
-            "masked_key": masked,
+            "masked_key": "****",
             "status": "Available / Active"
         })
 
