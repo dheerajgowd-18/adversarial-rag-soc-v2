@@ -30,12 +30,17 @@ PROMPT_GUARD_MODEL = "meta-llama/llama-prompt-guard-2-86m"
 FREE_LIMITS = Limits(rpm=10, rpd=100, tpm=8000, tpd=200_000)
 FREE_LIMITS_PROMPT_GUARD = Limits(rpm=10, rpd=100, tpm=15_000, tpd=500_000)
 OLLAMA_PREFIX = "ollama/"  # models served by our own Ollama server; kept apart from Groq in cache and reports
+NIM_PREFIX = "nim/"  # models on NVIDIA's API catalog
+# NVIDIA publishes no numbers; 40 requests a minute and 10,000 a day are what users report.
+FREE_LIMITS_NIM = Limits(rpm=36, rpd=10_000, tpm=10**9, tpd=10**12)
 NO_LIMITS = Limits(rpm=10**9, rpd=10**9, tpm=10**12, tpd=10**12)
 
 
 def free_limits(model: str) -> Limits:
     if model.startswith(OLLAMA_PREFIX):
         return NO_LIMITS
+    if model.startswith(NIM_PREFIX):
+        return FREE_LIMITS_NIM
     return FREE_LIMITS_PROMPT_GUARD if model == PROMPT_GUARD_MODEL else FREE_LIMITS
 
 
@@ -45,6 +50,11 @@ def triage_params(model: str, effort: Optional[str] = None, max_completion_token
         if effort not in (None, "none"):
             raise ValueError("Ollama models are run without reasoning; use --reasoning-effort none")
         return {"temperature": 0.0, "seed": 42, "format": "json", "reasoning_effort": "none", "num_ctx": 4096,
+                "max_completion_tokens": max_completion_tokens or 1024}
+    if model.startswith(NIM_PREFIX):
+        if effort not in (None, "none"):
+            raise ValueError("NVIDIA models are run without reasoning; use --reasoning-effort none")
+        return {"temperature": 0.0, "seed": 42, "response_format": {"type": "json_object"}, "reasoning_effort": "none",
                 "max_completion_tokens": max_completion_tokens or 1024}
     params: Dict[str, Any] = {"temperature": 0.0, "response_format": {"type": "json_object"}}
     if model.startswith("openai/gpt-oss"):
@@ -176,6 +186,43 @@ class OllamaTransport:
             "finish_reason": r.get("done_reason"),
             "usage": {"prompt_tokens": prompt, "completion_tokens": completion, "total_tokens": prompt + completion},
             "system_fingerprint": None,
+            "model_returned": r.get("model"),
+            "headers": {},
+        }
+
+
+class NimTransport:
+    """NVIDIA API catalog (OpenAI-compatible)."""
+    URL = "https://integrate.api.nvidia.com/v1/chat/completions"
+
+    def __init__(self, api_key: str, url: str = URL, timeout: float = 300.0):
+        self.api_key, self.url, self.timeout = api_key, url, timeout
+
+    def send(self, request: Request, key_index: int) -> Dict[str, Any]:
+        import requests
+        p = request.params
+        body = {"model": request.model[len(NIM_PREFIX):], "messages": request.messages, "stream": False,
+                "temperature": p["temperature"], "seed": p["seed"], "response_format": p["response_format"],
+                "max_tokens": p["max_completion_tokens"], "chat_template_kwargs": {"enable_thinking": False}}
+        try:
+            http = requests.post(self.url, json=body, timeout=self.timeout, headers={"Authorization": f"Bearer {self.api_key}"})
+        except requests.RequestException as e:
+            raise TransientError(type(e).__name__)
+        message = http.text[:400].replace(self.api_key, "KEY_REDACTED")
+        if http.status_code == 429:
+            raise RateLimited(parse_duration(http.headers.get("retry-after")), "per day" in message, message)
+        if http.status_code >= 500 or http.status_code in (202, 408, 409):
+            raise TransientError(f"HTTP {http.status_code}: {message}")
+        if http.status_code != 200:
+            raise FatalAPIError(f"HTTP {http.status_code}: {message}")
+        r = http.json()
+        choice = r["choices"][0]
+        return {
+            "content": choice["message"].get("content"),
+            "reasoning": choice["message"].get("reasoning_content"),
+            "finish_reason": choice.get("finish_reason"),
+            "usage": r.get("usage"),
+            "system_fingerprint": r.get("system_fingerprint"),
             "model_returned": r.get("model"),
             "headers": {},
         }

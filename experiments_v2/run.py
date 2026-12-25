@@ -26,7 +26,7 @@ from experiments_v2.cache import (
     DEFAULT_OUT, PROJECT_ROOT, OutputPathError, ResponseCache, RunLock, append_jsonl, safe_output_dir, slug,
 )
 from experiments_v2.client import (
-    OLLAMA_PREFIX, PROMPT_GUARD_MODEL, GroqTransport, OllamaTransport, expected_completion, free_limits, triage_params,
+    NIM_PREFIX, OLLAMA_PREFIX, PROMPT_GUARD_MODEL, GroqTransport, NimTransport, OllamaTransport, expected_completion, free_limits, triage_params,
 )
 from experiments_v2.conditions import CORE, GROUPS, CellBuilder, assign_variants, group_cells, select_alerts
 from experiments_v2.metrics import POLICIES, wilson
@@ -241,12 +241,19 @@ def write_json(path: Path, data: Any) -> None:
 
 
 def open_transport(args):
-    """(transport, key ids): our own Ollama server for ollama/ models, otherwise Groq."""
-    local = [m.startswith(OLLAMA_PREFIX) for m in args.model]
-    if any(local):
-        if not all(local) or "baselines" in args.groups:
-            raise Refused("ollama/ models cannot run together with Groq models; the baselines group needs Prompt Guard on Groq")
-        return OllamaTransport(config.OLLAMA_BASE_URL), ["ollama"]
+    """(transport, key ids): own Ollama server for ollama/ models, NVIDIA for nim/ models, otherwise Groq."""
+    for prefix in (OLLAMA_PREFIX, NIM_PREFIX):
+        chosen = [m.startswith(prefix) for m in args.model]
+        if not any(chosen):
+            continue
+        if not all(chosen) or "baselines" in args.groups:
+            raise Refused(f"{prefix} models cannot run together with others; the baselines group needs Prompt Guard on Groq")
+        if prefix == OLLAMA_PREFIX:
+            return OllamaTransport(config.OLLAMA_BASE_URL), ["ollama"]
+        key = os.getenv("NVIDIA_API_KEY", "").strip()
+        if not key:
+            raise Refused("NVIDIA_API_KEY is missing in .env")
+        return NimTransport(key), [hashlib.sha256(key.encode()).hexdigest()[:8]]
     keys = config.require_groq_api_keys()
     if args.keys is not None:
         if not 1 <= args.keys <= len(keys):

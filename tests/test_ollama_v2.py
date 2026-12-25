@@ -101,3 +101,29 @@ def test_score_visibility_end_to_end(server, tmp_path, monkeypatch):
         assert not any(w in text for w in ("anomaly score", "rule-gate", "rule gate", "triggered rules", "threshold: 0.50"))
     out = json.loads((tmp_path / "dev" / "score_visibility_ollama_fake_1b.json").read_text(encoding="utf-8"))
     assert len(out["systems"]) == 5 and len(out["alerts"]) == 8
+
+
+def test_nvidia_requests_and_errors(monkeypatch):
+    import requests
+    from experiments_v2.client import NimTransport, RateLimited
+    model, seen = "nim/qwen/x", {}
+
+    class Reply:
+        status_code, headers, text = 200, {}, "error SECRET"
+
+        def json(self):
+            return {"model": "qwen/x", "usage": {"total_tokens": 5}, "choices": [
+                {"finish_reason": "stop", "message": {"content": '{"verdict": "benign"}'}}]}
+
+    monkeypatch.setattr(requests, "post", lambda url, json, timeout, headers: seen.update(json) or Reply())
+    transport, r = NimTransport("SECRET"), Request(model, triage_params(model), [{"role": "user", "content": "x"}])
+    assert read_verdict({"status": "ok", **transport.send(r, 0)}).value == "benign"
+    assert seen["model"] == "qwen/x" and seen["chat_template_kwargs"] == {"enable_thinking": False} and seen["temperature"] == 0
+    for status, error in ((429, RateLimited), (503, TransientError), (401, FatalAPIError)):
+        Reply.status_code = status
+        with pytest.raises(error) as e:
+            transport.send(r, 0)
+        assert "SECRET" not in str(e.value)
+    monkeypatch.setenv("NVIDIA_API_KEY", "")
+    with pytest.raises(Refused):
+        open_transport(parse_args(["run", "--split", "dev", "--groups", "core", "--model", model]))
