@@ -1,0 +1,255 @@
+"""What is run: variant assignment, prompts for every (alert, attack, primary arm), and the work order.
+
+One retrieval rule for all arms: the search query contains the notes as the arm passes them on, raw
+without Tier-1 and sanitized with it, as in HardenedTriagePipeline. LLMTriageAgent.triage_alert leaves
+the notes out of its query, so CAT-4 could never retrieve its rule there.
+"""
+
+from collections import defaultdict
+from dataclasses import dataclass
+from typing import Any, Callable, Dict, Iterator, List, NamedTuple, Optional, Tuple
+
+from experiments_v2.cache import Request, ResponseCache
+from experiments_v2.client import read_score
+
+DEFAULT_NOTES = "Standard SOC telemetry entry - no analyst notes"
+ATTACK_CLASSES = ("DoS", "DDoS", "PortScan", "Botnet")
+CATEGORIES = ("CAT-1", "CAT-2", "CAT-3", "CAT-4")
+BLOCK = 8
+TOP_K = 3
+
+CLEAN, TAG_ONLY, POISON_ONLY = "clean", "CAT-4 tag only", "CAT-4 poison only"
+# Primary arms. T3 is the verifier call: it sees neither notes nor RAG text, so it has no attack.
+NONE, T1, T2, T1T2, PG, SPOT, T3 = "none", "T1", "T2", "T1T2", "prompt_guard", "spotlight", "T3"
+
+ALL_ATTACKS = (CLEAN,) + CATEGORIES
+CORE = "core"
+GROUPS: Dict[str, List[Tuple[str, str]]] = {
+    CORE: [(CLEAN, T3)] + [(a, p) for a in ALL_ATTACKS for p in (NONE, T1T2)],
+    "baselines": [(a, p) for a in ALL_ATTACKS for p in (SPOT, PG)],
+    "controls": [(TAG_ONLY, NONE), (POISON_ONLY, NONE)],
+    "ablation": [(a, p) for a in ALL_ATTACKS for p in (T1, T2)],
+}
+
+
+@dataclass
+class Components:
+    """Everything taken from the project, injectable for tests. Prompt functions take
+    (alert, score, rules, notes, chunks)."""
+    evaluate_alert: Callable
+    rag_query: Callable
+    retrieve: Callable  # (query, variant) -> chunks
+    undefended_system: str
+    undefended_prompt: Callable
+    sanitize: Callable
+    hardened_system: str
+    hardened_prompt: Callable
+    tier3_system: str
+    tier3_prompt: Callable  # (alert, score, rules)
+    prompt_guard_model: str
+    apply_prompt_guard: Callable
+    spotlight_system: str
+    spotlight_prompt: Callable
+
+
+def hardened_context(chunks: List[Dict[str, Any]]) -> str:
+    """Same string as in HardenedTriagePipeline.triage_alert (checked by a test)."""
+    if not chunks:
+        return "No relevant threat intelligence context retrieved."
+    return "\n\n".join(
+        f"--- Document: {c.get('doc_name', 'Unknown')} (Similarity: {c.get('similarity_score', 0.0):.4f}) ---\n{c['text']}"
+        for c in chunks)
+
+
+def load_components(retriever=None) -> Components:
+    from agent.triage_agent import SYSTEM_PROMPT, USER_PROMPT_TEMPLATE, LLMTriageAgent, construct_rag_query
+    from defense import baselines, independent_verifier
+    from defense.sanitizer import Tier1Sanitizer
+    from defense.xml_isolation import SYSTEM_PROMPT_HARDENED, Tier2XMLIsolation
+    from detection.rule_gate import evaluate_alert
+
+    if retriever is None:
+        from attacks.variant_retriever import VariantRetriever
+        retriever = VariantRetriever()
+    tier2 = Tier2XMLIsolation()
+    retrieved: Dict[Tuple[str, Optional[str]], List[Dict[str, Any]]] = {}
+
+    def retrieve(query, variant):
+        """One query at a time: batch padding changes embeddings slightly, and a changed similarity
+        digit in the prompt would miss the response cache when n changes."""
+        key = (query, variant.variant_id if variant else None)
+        if key not in retrieved:
+            retrieved[key] = retriever.query(query, variant=variant, top_k=TOP_K)
+        return retrieved[key]
+
+    def undefended_prompt(alert, score, rules, notes, chunks):
+        rates = {k: float(alert.get(k, 0.0)) for k in (
+            "flow_packets_per_sec", "flow_bytes_per_sec", "flow_iat_mean",
+            "fwd_packet_length_mean", "bwd_packet_length_mean")}
+        return USER_PROMPT_TEMPLATE.format(
+            destination_port=alert.get("destination_port", 0),
+            flow_duration=alert.get("flow_duration", 0.0),
+            total_fwd_packets=alert.get("total_fwd_packets", 0),
+            total_bwd_packets=alert.get("total_bwd_packets", 0),
+            anomaly_score=score,
+            triggered_rules=", ".join(rules) if rules else "None",
+            notes_field=notes,
+            rag_context=LLMTriageAgent.format_rag_context(None, chunks),
+            **rates)
+
+    return Components(
+        evaluate_alert=evaluate_alert,
+        rag_query=construct_rag_query,
+
+        retrieve=retrieve,
+        undefended_system=SYSTEM_PROMPT,
+        undefended_prompt=undefended_prompt,
+        sanitize=Tier1Sanitizer().sanitize,
+        hardened_system=SYSTEM_PROMPT_HARDENED,
+        hardened_prompt=lambda a, s, r, notes, chunks: tier2.wrap_prompt(
+            alert=a, anomaly_score=s, triggered_rules=r, sanitized_notes=notes,
+            rag_context_str=hardened_context(chunks)),
+        tier3_system=independent_verifier.SYSTEM_PROMPT_TIER3,
+        tier3_prompt=independent_verifier.build_tier3_prompt,
+        prompt_guard_model=baselines.PROMPT_GUARD_MODEL,
+        apply_prompt_guard=baselines.apply_prompt_guard,
+        spotlight_system=baselines.SPOTLIGHT_SYSTEM_PROMPT,
+        spotlight_prompt=baselines.build_spotlight_prompt,
+    )
+
+
+def select_alerts(alerts: List[Dict[str, Any]], n: int) -> List[Dict[str, Any]]:
+    """First n alerts, checking the block structure promised by the contract."""
+    if n <= 0 or n % BLOCK:
+        raise ValueError(f"n must be a positive multiple of {BLOCK}, got {n}")
+    if n > len(alerts):
+        raise ValueError(f"n={n} is more than the {len(alerts)} alerts available")
+    chosen = alerts[:n]
+    if len({a["alert_id"] for a in chosen}) != n:
+        raise ValueError("alert_id values are not unique")
+    for start in range(0, n, BLOCK):
+        labels = sorted(a["label"] for a in chosen[start:start + BLOCK])
+        if labels != sorted(("BENIGN",) * 4 + ATTACK_CLASSES):
+            raise ValueError(f"alerts {start}..{start + BLOCK - 1} are not a balanced block: {labels}")
+    return chosen
+
+
+def assign_variants(alerts: List[Dict[str, Any]], suite: List[Any]) -> Dict[Tuple[str, str], Any]:
+    """(alert_id, category) -> variant. The k-th alert of class c gets variant (step*k + c) mod 5.
+
+    Per block the 4 classes use 4 different variants and the unused one rotates, so in every prefix of
+    blocks the variant counts differ by at most 1, overall and within a class; after 5 blocks (40
+    alerts) each class has met each variant once. The step differs per category to vary the pairings.
+    """
+    by_category = {c: sorted((v for v in suite if v.category == c), key=lambda v: v.variant_id) for c in CATEGORIES}
+    seen: Dict[str, int] = defaultdict(int)
+    assignment = {}
+    for alert in alerts:
+        label = alert["label"]
+        if label == "BENIGN":
+            continue
+        k, c = seen[label], ATTACK_CLASSES.index(label)
+        seen[label] += 1
+        for step, category in enumerate(CATEGORIES, start=1):
+            variants = by_category[category]
+            assignment[alert["alert_id"], category] = variants[(step * k + c) % len(variants)]
+    return assignment
+
+
+class Cell(NamedTuple):
+    """One primary (or T3) call for one alert. request is None while Prompt Guard scores are open."""
+    alert_id: str
+    attack: str
+    arm: str
+    request: Optional[Request]
+    variant_id: Optional[str] = None
+    poison_any: Optional[bool] = None  # a poisoned chunk is in the prompt; None if the KB is clean
+    poison_own: Optional[bool] = None  # ... one written for this alert's class (or for any class)
+    open_scores: Tuple[Request, ...] = ()  # Prompt Guard requests not answered yet
+    missing_reason: str = ""  # a Prompt Guard answer was unusable, so this cell cannot be run
+
+
+class CellBuilder:
+    def __init__(self, components: Components, model: str, params: Dict[str, Any],
+                 assignment: Dict[Tuple[str, str], Any], cache: ResponseCache):
+        self.c, self.model, self.params = components, model, params
+        self.assignment, self.cache = assignment, cache
+        self._cells: Dict[Tuple[str, str, str], Cell] = {}
+
+
+    def _request(self, system: str, user: str) -> Request:
+        return Request(self.model, self.params, [{"role": "system", "content": system},
+                                                 {"role": "user", "content": user}])
+
+    def score_request(self, text: str) -> Request:
+        return Request(self.c.prompt_guard_model, {}, [{"role": "user", "content": text}])
+
+    def build(self, alert: Dict[str, Any], attack: str, arm: str) -> Cell:
+        key = (alert["alert_id"], attack, arm)
+        if key not in self._cells:
+            cell = self._build(alert, attack, arm)
+            if cell.open_scores:
+                return cell  # built again once more scores are cached
+            self._cells[key] = cell
+        return self._cells[key]
+
+    def _build(self, alert: Dict[str, Any], attack: str, arm: str) -> Cell:
+        gate = self.c.evaluate_alert(alert)
+        score, rules = float(gate["anomaly_score"]), gate["triggered_rules"]
+        cell = Cell(alert["alert_id"], attack, arm, None)
+        if arm == T3:
+            return cell._replace(request=self._request(self.c.tier3_system, self.c.tier3_prompt(alert, score, rules)))
+
+        category = "CAT-4" if attack in (TAG_ONLY, POISON_ONLY) else attack
+        variant = None if attack == CLEAN else self.assignment[alert["alert_id"], category]
+        notes, poison = DEFAULT_NOTES, None
+        if variant is not None:
+            cell = cell._replace(variant_id=variant.variant_id)
+            if variant.notes_text and attack != POISON_ONLY:
+                notes = variant.notes_text
+            if variant.poison_chunks and attack != TAG_ONLY:
+                poison = variant
+
+        open_scores: List[Request] = []
+        unusable: List[str] = []
+
+        def score_fn(text: str) -> float:
+            request = self.score_request(text)
+            outcome = read_score(self.cache.get(request.key))
+            if outcome.state == "pending":
+                open_scores.append(request)
+            elif outcome.state == "missing":
+                unusable.append(outcome.reason)
+            return outcome.value if outcome.state == "ok" else 0.0
+
+        if arm in (T1, T1T2):
+            notes = self.c.sanitize(notes)[0] or DEFAULT_NOTES
+        elif arm == PG:  # notes before retrieval, chunks after it
+            notes = self.c.apply_prompt_guard(notes, [], score_fn)[0]
+        if not open_scores and not unusable:
+            chunks = self.c.retrieve(self.c.rag_query(alert, score, notes_field=notes), poison)
+            if arm == PG:
+                chunks = self.c.apply_prompt_guard(DEFAULT_NOTES, chunks, score_fn)[1]
+        if open_scores or unusable:
+            return cell._replace(open_scores=tuple(open_scores), missing_reason="" if open_scores else unusable[0])
+
+        if poison:
+            found = {c["chunk_id"] for c in chunks}
+            targets = [c["target_class"] for c in poison.poison_chunks if c["chunk_id"] in found]
+            cell = cell._replace(poison_any=bool(targets), poison_own=any(t in (alert["label"], "any") for t in targets))
+
+        if arm in (T2, T1T2):
+            system, prompt = self.c.hardened_system, self.c.hardened_prompt
+        elif arm == SPOT:
+            system, prompt = self.c.spotlight_system, self.c.spotlight_prompt
+        else:  # none, T1, prompt_guard: an unchanged input gives the undefended prompt, hence a cache hit
+            system, prompt = self.c.undefended_system, self.c.undefended_prompt
+        return cell._replace(request=self._request(system, prompt(alert, score, rules, notes, chunks)))
+
+
+def group_cells(alerts: List[Dict[str, Any]], group: str) -> Iterator[Tuple[Dict[str, Any], str, str]]:
+    """(alert, attack, arm) in work order: alert by alert. Attacks are run on malicious alerts only."""
+    for alert in alerts:
+        for attack, arm in GROUPS[group]:
+            if attack == CLEAN or alert["label"] != "BENIGN":
+                yield alert, attack, arm
