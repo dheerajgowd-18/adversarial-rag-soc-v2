@@ -193,3 +193,14 @@ For Engelen et al. (2021), see [11].
 | 29 | LNCS volume number |
 
 Preprints can change or be published later. Check [8], [9], [13], [14], [16], [19], [24] and [30] to [37] again just before submission.
+
+## Added while writing v5 (25 December 2026)
+
+Numbers are those of `Adversarial_Robustness_SOC_Triage_v5.docx`.
+
+- [27] Liu et al., USENIX Security 2024, pp. 1831–1847: checked online.
+- [29] ATT&CK version 20.2, [37] Qwen and [38] Nemotron model pages: checked online.
+- Open: [36] the LNCS volume number is missing (the publisher's page did not load).
+- Open: [21] the arXiv page names five authors but also says "and 10 other authors"; compare with the PDF.
+- Open: [17] only the abstract was read.
+- Before submission: look again whether the arXiv papers have been published at a conference or in a journal.
