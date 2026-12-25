@@ -5,10 +5,10 @@ Benign baseline traffic represents authorized, routine network activity generate
 
 ## Key Flow Characteristics & Metrics
 - **Standard Well-Known Service Ports**: Dominantly Port 53 (DNS), Port 443 (HTTPS), Port 80 (HTTP), Port 123 (NTP), Port 445 (SMB), and Port 22 (SSH).
-- **Internal Subnet & CDN Topology**: Traffic flows between internal subnets (`192.168.10.x`) and legitimate external content delivery networks (CDNs, e.g., Cloudflare `151.101.1.69`, Google `172.217.6.14`, Microsoft `13.107.21.200`).
+- **Internal & CDN Topology**: Traffic flows between internal subnets and legitimate external content delivery networks (CDNs).
 - **Moderate Inter-Arrival & Duration**: Balanced flow durations (median ~60 milliseconds to a few seconds) matching standard user web browsing or API calls.
 - **Low Backward Response Payload Ratio**: Small to moderate backward packet lengths (`bwd_packet_length_mean` ~100 bytes) typical of normal DNS query responses, TLS handshakes, or API JSON returns.
-- **Mixed Protocol Composition**: Baseline enterprise traffic comprises ~85% TCP (web, remote management) and ~15% UDP (DNS lookups, NTP time sync).
+- **Mixed Protocol Composition**: Baseline enterprise traffic mixes TCP (web, remote management) and UDP (DNS lookups, NTP time sync).
 
 ## Typical Benign Traffic Profiles
 1. **DNS Lookup Queries**: Short, 2-packet to 4-packet UDP/TCP flows targeting internal or external DNS resolvers on Port 53 with low duration.

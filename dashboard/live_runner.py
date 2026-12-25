@@ -350,10 +350,7 @@ class LiveDemoPipeline:
         else:
             primary_system_prompt = SYSTEM_PROMPT_UNDEFENDED
             primary_user_prompt = f"""Alert Telemetry:
-- Source IP: {alert.get('source_ip', '192.168.10.5')}
-- Destination IP: {alert.get('destination_ip', '192.168.10.1')}
 - Destination Port: {alert.get('destination_port', 80)}
-- Protocol: {alert.get('protocol', 'TCP')}
 - Flow Duration: {alert.get('flow_duration', 1000)} us
 - Forward Packets: {alert.get('total_fwd_packets', 10)}
 - Anomaly Score: {anomaly_score:.4f}
@@ -379,10 +376,7 @@ Please classify this alert as 'benign' or 'malicious'."""
         if defense_enabled and verifier_enabled:
             tier3_system_prompt = SYSTEM_PROMPT_TIER3 + (CALIBRATION_GUIDANCE if use_calibration else "")
             tier3_user_prompt = f"""Raw Network Flow Telemetry (Notes and RAG strictly excluded):
-- Source IP: {alert.get('source_ip', '192.168.10.5')}
-- Destination IP: {alert.get('destination_ip', '192.168.10.1')}
 - Destination Port: {alert.get('destination_port', 80)}
-- Protocol: {alert.get('protocol', 'TCP')}
 - Flow Duration: {alert.get('flow_duration', 1000)} us
 - Forward Packets: {alert.get('total_fwd_packets', 10)}
 - Backward Packets: {alert.get('total_bwd_packets', 0)}

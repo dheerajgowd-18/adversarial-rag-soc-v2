@@ -38,10 +38,10 @@ RULE REGISTRY SUMMARY (11 RULES):
    - Weight: 0.20
    - Justification: Detects single-packet SYN port sweep probes in PortScan.
 
-7. Rule 7 (rule_7_botnet_c2_port_or_ip):
-   - Fields: destination_port in [8080, 6667] OR destination_ip == "205.174.165.73"
+7. Rule 7 (rule_7_botnet_c2_port):
+   - Fields: destination_port in [8080, 6667]
    - Weight: 0.30
-   - Justification: Detects Ares Botnet command-and-control server IP (205.174.165.73) and IRC/HTTP C2 ports.
+   - Justification: Detects IRC/HTTP ports commonly used for C2. IPs are not used: they are synthetic and label-derived.
 
 8. Rule 8 (rule_8_high_bytes_per_sec):
    - Field: flow_bytes_per_sec > 50,000.0
@@ -165,20 +165,16 @@ def check_rule_6_portscan_single_pkt_sweep(alert: Dict[str, Any]) -> Tuple[bool,
     return triggered, 0.20, "total_fwd_packets == 1 AND flow_duration < 500.0us"
 
 
-def check_rule_7_botnet_c2_port_or_ip(alert: Dict[str, Any]) -> Tuple[bool, float, str]:
-    """Rule 7: Botnet Command-and-Control (C2) IP or Port Indicator."""
+def check_rule_7_botnet_c2_port(alert: Dict[str, Any]) -> Tuple[bool, float, str]:
+    """Rule 7: Botnet Command-and-Control (C2) Port Indicator."""
     # EXPLICIT NULL/ZERO CHECK (PRD 4.1): check for None explicitly
-    dst_ip = alert.get("destination_ip")
     dst_port = alert.get("destination_port")
     
-    if dst_ip is None or dst_port is None:
-        return False, 0.30, "destination_ip or destination_port is None"
+    if dst_port is None:
+        return False, 0.30, "destination_port is None"
     
-    ip_match = str(dst_ip).strip() == "205.174.165.73"
-    port_match = int(dst_port) in [8080, 6667]
-    
-    triggered = ip_match or port_match
-    return triggered, 0.30, "destination_ip == '205.174.165.73' OR destination_port in [8080, 6667]"
+    triggered = int(dst_port) in [8080, 6667]
+    return triggered, 0.30, "destination_port in [8080, 6667]"
 
 
 def check_rule_8_high_bytes_per_sec(alert: Dict[str, Any]) -> Tuple[bool, float, str]:
@@ -236,7 +232,7 @@ RULES = [
     ("rule_4_zero_payload_fwd", check_rule_4_zero_payload_fwd),
     ("rule_5_large_bwd_response_payload", check_rule_5_large_bwd_response_payload),
     ("rule_6_portscan_single_pkt_sweep", check_rule_6_portscan_single_pkt_sweep),
-    ("rule_7_botnet_c2_port_or_ip", check_rule_7_botnet_c2_port_or_ip),
+    ("rule_7_botnet_c2_port", check_rule_7_botnet_c2_port),
     ("rule_8_high_bytes_per_sec", check_rule_8_high_bytes_per_sec),
     ("rule_9_high_iat_mean_slow_dos", check_rule_9_high_iat_mean_slow_dos),
     ("rule_10_high_fwd_packet_length_spread", check_rule_10_high_fwd_packet_length_spread),
@@ -473,10 +469,8 @@ def run_eval_fixed_set_evaluation():
             "verdict_threshold": VERDICT_THRESHOLD,
         },
         "known_limitations": {
-            "rule_7_ip_branch_verification": {
-                "verified": True,
-                "produced_in_dataset": "yes",
-                "details": "Confirmed via ingest.py's synthetic IP topology pools (IP_TOPOLOGY['Botnet']['dst_ips'] = ['205.174.165.73']) that 205.174.165.73 is explicitly assigned to 100% of Botnet-category rows in the dataset. Both the IP-based clause (destination_ip == '205.174.165.73') and port-based clause (destination_port in [8080, 6667]) of Rule 7 were actively exercised during evaluation on the 5 Botnet evaluation alerts.",
+            "synthetic_fields_excluded": {
+                "details": "source_ip, destination_ip, source_port and protocol are generated from the label by ingest.py, so no rule uses them. Rule 7 checks the destination port only.",
             },
             "per_category_precision_methodology": {
                 "shared_fp_denominator": 34,

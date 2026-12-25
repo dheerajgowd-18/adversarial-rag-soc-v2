@@ -4,8 +4,8 @@
 Distributed Denial of Service (DDoS) attacks leverage multiple distributed host nodes (botnets, compromised reflectors, or stresser tools like LOIC) to overwhelm network infrastructure, firewalls, or web applications with massive aggregate traffic volumes.
 
 ## Key Flow Characteristics & Metrics
-- **Multi-Source Aggregation**: Unlike single-source DoS, DDoS traffic originates from multiple distinct source IP addresses (e.g., 172.16.0.x pool) converging on a single target destination IP (e.g., 192.168.10.50).
-- **Protocol Distribution**: Dominantly TCP (80% HTTP/HTTPS floods via LOIC) with secondary UDP (20% UDP packet flooding) for volumetric saturation.
+- **Multi-Source Aggregation**: Unlike single-source DoS, DDoS traffic originates from multiple distinct sources converging on a single target.
+- **Protocol Distribution**: Commonly TCP (HTTP/HTTPS floods via LOIC), with UDP packet flooding also used for volumetric saturation.
 - **High Throughput & Bandwidth**: High `flow_bytes_per_sec` (> 50,000 bytes/sec) and elevated `flow_packets_per_sec` per flow session.
 - **Asymmetric Response Amplification**: High backward packet ratios (`total_bwd_packets` >= 5 * `total_fwd_packets`) when targeting reflective web servers or DNS/NTP infrastructure.
 - **Sustained Flow Durations**: Medium to long flow durations (3 to 15+ seconds) as attack nodes maintain continuous flooding streams.

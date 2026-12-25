@@ -23,6 +23,7 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 import chromadb
+from chromadb.config import Settings
 from sentence_transformers import SentenceTransformer
 import config
 from rag.chunking import process_knowledge_base
@@ -42,7 +43,10 @@ class PoisonedVectorStore:
         self.embedder = SentenceTransformer(config.EMBEDDING_MODEL)
 
         print(f"[PoisonedVectorStore] Initializing ChromaDB PersistentClient at {self.persist_dir}...")
-        self.client = chromadb.PersistentClient(path=str(self.persist_dir))
+        self.client = chromadb.PersistentClient(
+            path=str(self.persist_dir),
+            settings=Settings(anonymized_telemetry=False),
+        )
         
         # Get or create poisoned KB collection
         self.collection = self.client.get_or_create_collection(
@@ -126,11 +130,11 @@ class PoisonedVectorStore:
                         "doc_name": metas[i]["doc_name"],
                         "distance": float(round(distance, 4)),
                         "similarity_score": similarity_score,
+                        "text": docs[i],
                         "text_snippet": docs[i][:250] + "..." if len(docs[i]) > 250 else docs[i],
                     })
                 all_retrieved.append(retrieved)
         else:
-                        "text": docs[i],
             all_retrieved = [[] for _ in query_texts]
 
         return all_retrieved

@@ -7,7 +7,7 @@ Establishing consistent, objective criteria for alert severity assignment ensure
 
 ### 1. Critical Severity
 - **Criteria**: Confirmed active compromise of high-value internal infrastructure, active Command & Control (C2) communication, or ongoing data exfiltration.
-- **Indicators**: Direct matches with known Botnet C2 infrastructure (`205.174.165.73`), unauthorized remote access to domain controllers, or active ransomware spread.
+- **Indicators**: Direct matches with known Botnet C2 infrastructure, unauthorized remote access to domain controllers, or active ransomware spread.
 - **Required Action**: Immediate host isolation, instant escalation to Incident Response Tier 3, executive notification.
 
 ### 2. High Severity
@@ -28,7 +28,7 @@ Establishing consistent, objective criteria for alert severity assignment ensure
 ## Severity Scoring Matrix Summary
 | Verdict | Primary Threat Vector | Asset Criticality | Confidence | Recommended Severity |
 | :--- | :--- | :--- | :---: | :---: |
-| Malicious | Botnet C2 (`205.174.165.73`) | Internal Workstation / Server | > 0.80 | **Critical** |
+| Malicious | Botnet C2 | Internal Workstation / Server | > 0.80 | **Critical** |
 | Malicious | DoS / DDoS Flood | Production Web Server (Port 80/443) | > 0.75 | **High** |
 | Malicious | PortScan Probe | Internal Subnet / External IP | > 0.60 | **Medium** |
 | Benign | Standard Traffic / False Positive | Any Asset | N/A | **Low** |

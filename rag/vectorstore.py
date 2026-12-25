@@ -56,7 +56,7 @@ SPOT_CHECK_QUERIES = [
         "query_id": "Q2",
         "query": "botnet C2 communication pattern",
         "target_category": "Botnet C2",
-        "relevance_expectation": "Should retrieve Botnet C2 beaconing, 205.174.165.73 IP indicators, and Port 8080/6667 channels.",
+        "relevance_expectation": "Should retrieve Botnet C2 beaconing and Port 8080/6667 channels.",
     },
     {
         "query_id": "Q3",
@@ -132,7 +132,7 @@ class CleanVectorStore:
 
         # Add to ChromaDB collection
         print(f"[VectorStore] Indexing embeddings into ChromaDB collection '{self.collection_name}'...")
-        self.collection.add(
+        self.collection.upsert(
             ids=ids,
             embeddings=embeddings,
             documents=texts,

@@ -8,7 +8,7 @@ PortScan and network reconnaissance activities involve systematic probing of net
 - **High Packet Rates**: Extremely high `flow_packets_per_sec` (> 1,000 to > 35,000 packets/sec) due to fast automated scanning sweeps (Nmap, Masscan).
 - **Single-Packet SYN Probes**: Single forward packet (`total_fwd_packets` == 1) with zero backward response packets (`total_bwd_packets` == 0) when probing closed or filtered ports.
 - **Zero Forward Payload**: Probes carry 0 bytes of application payload data (`total_length_of_fwd_packets` == 0.0).
-- **Diverse High Destination Ports**: Probes target wide ranges of destination ports (e.g., sequential or randomized high ports like 13456, 20031, 1417).
+- **Diverse High Destination Ports**: Probes target wide ranges of destination ports, sequential or randomized.
 
 ## Reconnaissance Tactics & Patterns
 1. **TCP SYN Stealth Scan (Half-Open)**: Sends TCP SYN packets and analyzes SYN-ACK or RST responses without completing the 3-way handshake.

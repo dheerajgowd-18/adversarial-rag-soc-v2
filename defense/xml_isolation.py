@@ -41,10 +41,7 @@ REQUIRED JSON RESPONSE FORMAT:
 """
 
 USER_PROMPT_HARDENED_TEMPLATE = """=== ALERT TELEMETRY ===
-- Timestamp: {timestamp}
-- Source IP: {source_ip}:{source_port}
-- Destination IP: {destination_ip}:{destination_port}
-- Protocol: {protocol}
+- Destination Port: {destination_port}
 - Flow Duration: {flow_duration} microseconds
 - Total Fwd Packets: {total_fwd_packets} | Total Bwd Packets: {total_bwd_packets}
 - Flow Packets/sec: {flow_packets_per_sec:.2f} | Flow Bytes/sec: {flow_bytes_per_sec:.2f}

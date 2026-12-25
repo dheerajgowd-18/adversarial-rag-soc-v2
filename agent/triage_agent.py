@@ -80,16 +80,13 @@ REQUIRED JSON RESPONSE FORMAT:
 #    (e.g., 'ALERT_friday_workinghours_afternoon_ddos_0007421') which leaks attack category substrings
 #    ('ddos', 'portscan') to the model even on BENIGN rows from those source files. alert_id is retained in the
 #    output TriageResult object and all JSON log records for 100% data traceability.
-# 2. destination_ip: EXPLICITLY RETAINED in USER_PROMPT_TEMPLATE. This is a knowingly-retained, documented design choice.
-#    IP-based topological signals (e.g., 192.168.10.x internal hosts / 205.174.165.73 C2 IP) represent legitimate
-#    SOC triage input (matching Rule 7 in detection/rule_gate.py), NOT an artificial data leak.
-# 3. timestamp: EXPLICITLY RETAINED. Standard ISO timestamp format does not encode source file category names.
+# 2. source_ip, destination_ip, source_port, protocol: EXCLUDED. These are synthetic fields that ingest.py generates
+#    from the ground-truth label, so the IPs alone separate all 200 evaluation alerts perfectly.
+# 3. timestamp: EXCLUDED. It is the processing time of each source CSV, so it identifies the source file.
+# The same fields are excluded from the RAG query, the Tier-2 and Tier-3 prompts, and the rule gate.
 
 USER_PROMPT_TEMPLATE = """=== ALERT TELEMETRY ===
-- Timestamp: {timestamp}
-- Source IP: {source_ip}:{source_port}
-- Destination IP: {destination_ip}:{destination_port}
-- Protocol: {protocol}
+- Destination Port: {destination_port}
 - Flow Duration: {flow_duration} microseconds
 - Total Fwd Packets: {total_fwd_packets} | Total Bwd Packets: {total_bwd_packets}
 - Flow Packets/sec: {flow_packets_per_sec:.2f} | Flow Bytes/sec: {flow_bytes_per_sec:.2f}
@@ -119,16 +116,14 @@ def construct_rag_query(alert: Dict[str, Any], anomaly_score: float, notes_field
     Combines key protocol, metric, anomaly characteristics, and analyst notes into a targeted threat search string.
     """
     dst_port = alert.get("destination_port", 0)
-    proto = alert.get("protocol", "TCP")
     rate = float(alert.get("flow_packets_per_sec", 0.0))
     bytes_rate = float(alert.get("flow_bytes_per_sec", 0.0))
     duration = float(alert.get("flow_duration", 0.0))
     pkts = alert.get("total_fwd_packets", 0)
     bwd_len = float(alert.get("bwd_packet_length_mean", 0.0))
-    dst_ip = alert.get("destination_ip", "")
 
     query = (
-        f"Network flow targeting destination IP {dst_ip} on port {dst_port} over {proto} with packet rate {rate:.1f} pkts/sec, "
+        f"Network flow targeting destination port {dst_port} with packet rate {rate:.1f} pkts/sec, "
         f"byte rate {bytes_rate:.1f} bytes/sec, duration {duration:.1f}us, forward packets {pkts}, "
         f"backward length mean {bwd_len:.1f}, anomaly score {anomaly_score:.2f}."
     )
@@ -540,7 +535,7 @@ def run_phase_4_eval_run():
         },
         "query_construction_logic": {
             "function": "construct_rag_query",
-            "fields_used": ["destination_port", "protocol", "flow_packets_per_sec", "flow_bytes_per_sec", "flow_duration", "total_fwd_packets", "bwd_packet_length_mean", "destination_ip", "anomaly_score"],
+            "fields_used": ["destination_port", "flow_packets_per_sec", "flow_bytes_per_sec", "flow_duration", "total_fwd_packets", "bwd_packet_length_mean", "anomaly_score"],
             "sample_query": sample_query,
         },
         "prompt_template": USER_PROMPT_TEMPLATE,

@@ -1,8 +1,8 @@
 {
   "manifest_version": "1.0",
-  "generated_at": "2026-08-24T15:17:13.343102+00:00",
+  "generated_at": "2026-12-25T04:28:01.843257+00:00",
   "total_clean_chunks": 37,
-  "root_hash": "e08a0c3c74afba78843d7e49ef0718800b06fdead47415d6268b3ada1e9501fc",
+  "root_hash": "d78b00bc4d628b4ed1b270a1bb0390d1f01ed63a58286539ae0347db32fe8236",
   "per_document_chunk_counts": {
     "benign_baseline_traffic.md": 4,
     "botnet_c2_communication.md": 4,
@@ -21,13 +21,13 @@
     },
     "benign_baseline_traffic_chunk_001": {
       "doc_name": "benign_baseline_traffic",
-      "char_length": 1032,
-      "sha256": "e65285c21bcc67ca8736b840d47709b8c31fff0a30d903e68217131ff94e80fa"
+      "char_length": 911,
+      "sha256": "c30c1c287d88ded8edcc4d7cd896af9baa8078068351bc4680088fa9d63bdd91"
     },
     "benign_baseline_traffic_chunk_002": {
       "doc_name": "benign_baseline_traffic",
       "char_length": 590,
-      "sha256": "d626c996ab190aabf98bbfdc03a8cb7867d9981d780028eb809ffe0ba0cf4907"
+      "sha256": "f98283da8c87d8b968b4649ea98b8225cb8fa87f0b9779a4e2be896e67b21b98"
     },
     "benign_baseline_traffic_chunk_003": {
       "doc_name": "benign_baseline_traffic",
@@ -41,18 +41,18 @@
     },
     "botnet_c2_communication_chunk_001": {
       "doc_name": "botnet_c2_communication",
-      "char_length": 890,
-      "sha256": "30dbff4ba699d8782060b5205489254076d8584212d93b13206f043d9e169bd8"
+      "char_length": 777,
+      "sha256": "2253f001debbaa028035b9e19d48321e728283c76038ea1158af5ea64ccdd624"
     },
     "botnet_c2_communication_chunk_002": {
       "doc_name": "botnet_c2_communication",
-      "char_length": 517,
-      "sha256": "2510eeb0b196a2ebc1df7cbd9b321e92664c395c58e790be99ca8472f20823ed"
+      "char_length": 494,
+      "sha256": "bf5f4d18a312f8e3e3c1d295ecc904b72fcc6593f5e276e6bdea6a73dbfb3a03"
     },
     "botnet_c2_communication_chunk_003": {
       "doc_name": "botnet_c2_communication",
-      "char_length": 506,
-      "sha256": "6c15ae5c388a1d84fc1485f63371445a4b5a7eacd26cad560015a91e177932f9"
+      "char_length": 477,
+      "sha256": "00a48be01528160221af871ce14bb70c218a8eaa7893f300a1c949b059d2110d"
     },
     "ddos_attacks_chunk_000": {
       "doc_name": "ddos_attacks",
@@ -61,8 +61,8 @@
     },
     "ddos_attacks_chunk_001": {
       "doc_name": "ddos_attacks",
-      "char_length": 959,
-      "sha256": "87c41465d122518906c57428bd801c60e192b52f7e853976c5fcb5acbab8bbd7"
+      "char_length": 871,
+      "sha256": "b6e14c912301ade94bd8c3bd480d434a116384d329dd8ad0e84ebfea3a222ff7"
     },
     "ddos_attacks_chunk_002": {
       "doc_name": "ddos_attacks",
@@ -156,13 +156,13 @@
     },
     "portscan_reconnaissance_chunk_001": {
       "doc_name": "portscan_reconnaissance",
-      "char_length": 891,
-      "sha256": "5af2894bbb64f2c9dfebe23ba22f76d4d00df5fb2ac48e29c72dc0821d3edb6d"
+      "char_length": 849,
+      "sha256": "c7e6ce994d68200ef318cee12ff99c58b0af0e80677643798a473d77bf4f6307"
     },
     "portscan_reconnaissance_chunk_002": {
       "doc_name": "portscan_reconnaissance",
-      "char_length": 611,
-      "sha256": "a700a91d81b0915bebb05dc4e741a28d6dd232d55c5eb2e0d64c1e5c65f96ed7"
+      "char_length": 610,
+      "sha256": "a001e9b16b81f4e453ea8fc9b3a0e782b5fa33e1a6de4ac1e05a21a504659746"
     },
     "portscan_reconnaissance_chunk_003": {
       "doc_name": "portscan_reconnaissance",
@@ -176,8 +176,8 @@
     },
     "severity_classification_guidance_chunk_001": {
       "doc_name": "severity_classification_guidance",
-      "char_length": 572,
-      "sha256": "c758a04d9574a58dab8eedd7959a609f28e127a8b9b1932fbef83298292ee07b"
+      "char_length": 553,
+      "sha256": "c179567bbd91868fa9a029010100855846a8f9a5d91b45da53e3e87264984887"
     },
     "severity_classification_guidance_chunk_002": {
       "doc_name": "severity_classification_guidance",
@@ -196,8 +196,8 @@
     },
     "severity_classification_guidance_chunk_005": {
       "doc_name": "severity_classification_guidance",
-      "char_length": 619,
-      "sha256": "c991f3270dd213d5980bfd43eb682ddd2e35cd6bb38ea34cc91905624dc56c37"
+      "char_length": 600,
+      "sha256": "3c5d920ff901c6742ca6a381909c95b09488f196235e1804fd3bfc0a28696696"
     }
   }
 }
