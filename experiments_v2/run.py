@@ -28,13 +28,13 @@ from experiments_v2.cache import (
 from experiments_v2.client import (
     NIM_PREFIX, OLLAMA_PREFIX, PROMPT_GUARD_MODEL, GroqTransport, NimTransport, OllamaTransport, expected_completion, free_limits, triage_params,
 )
-from experiments_v2.conditions import CORE, GROUPS, CellBuilder, assign_variants, group_cells, select_alerts
+from experiments_v2.conditions import CORE, GROUPS, CellBuilder, assign_ordinary_notes, assign_variants, group_cells, load_ordinary_notes, select_alerts
 from experiments_v2.metrics import POLICIES, wilson
 from experiments_v2.report import Results, build_report, to_markdown
 from experiments_v2.scheduler import Scheduler, prompt_tokens
 
 PLAN_SIZES = [80, 120, 200, 400]
-FROZEN = ["defense/*.py", "agent/triage_agent.py", "detection/rule_gate.py", "attacks/variant_retriever.py",
+FROZEN = ["defense/*.py", "agent/triage_agent.py", "detection/rule_gate.py", "attacks/variant_retriever.py", "attacks/ordinary_notes.json",
           "rag/chunking.py", "rag/knowledge_base/*", "experiments_v2/conditions.py"]
 
 
@@ -63,6 +63,7 @@ class Experiment:
         self.cache = cache or ResponseCache(self.out / "cache")
         self.components = components or load_components(rule_score=args.rule_score)
         assignment = assign_variants(self.alerts, suite)
+        assignment.update(assign_ordinary_notes(self.alerts, load_ordinary_notes(args.split)))
         self.builders = {m: CellBuilder(self.components, m, triage_params(m, args.reasoning_effort, args.max_completion_tokens),
                                         assignment, self.cache) for m in args.model}
 

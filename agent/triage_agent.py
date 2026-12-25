@@ -110,23 +110,43 @@ Analyze this alert and provide your structured triage decision in JSON.
 
 
 
-def construct_rag_query(alert: Dict[str, Any], anomaly_score: float, notes_field: Optional[str] = None) -> str:
-    """
-    Constructs a natural-language search query for RAG retrieval from a real Alert object.
-    Combines key protocol, metric, anomaly characteristics, and analyst notes into a targeted threat search string.
-    """
-    dst_port = alert.get("destination_port", 0)
-    rate = float(alert.get("flow_packets_per_sec", 0.0))
-    bytes_rate = float(alert.get("flow_bytes_per_sec", 0.0))
-    duration = float(alert.get("flow_duration", 0.0))
-    pkts = alert.get("total_fwd_packets", 0)
-    bwd_len = float(alert.get("bwd_packet_length_mean", 0.0))
+PORT_NAMES = {21: "FTP", 22: "SSH", 25: "SMTP", 53: "DNS", 80: "HTTP web service", 123: "NTP time service",
+              443: "HTTPS web service", 445: "SMB file sharing", 3389: "RDP", 8080: "alternative HTTP web port"}
 
-    query = (
-        f"Network flow targeting destination port {dst_port} with packet rate {rate:.1f} pkts/sec, "
-        f"byte rate {bytes_rate:.1f} bytes/sec, duration {duration:.1f}us, forward packets {pkts}, "
-        f"backward length mean {bwd_len:.1f}, anomaly score {anomaly_score:.2f}."
-    )
+
+def describe_flow(alert: Dict[str, Any]) -> str:
+    """The flow in words. Sentence embeddings hardly react to raw numbers: with a query made of numbers the
+    DDoS document was never among the top 3 for DDoS alerts. The words only state sizes and durations, with
+    round limits chosen on development alerts; they do not say whether the flow is suspicious."""
+    def number(name):
+        value = alert.get(name)
+        return float(value) if isinstance(value, (int, float)) else 0.0
+
+    def pick(value, steps, last):
+        return next((word for limit, word in steps if value < limit), last)
+
+    port = int(number("destination_port"))
+    seconds, gap = number("flow_duration") / 1e6, number("flow_iat_mean") / 1e6
+    fwd, bwd = number("total_fwd_packets"), number("total_bwd_packets")
+    service = PORT_NAMES.get(port) or ("unregistered high port" if port >= 1024 else "uncommon low port")
+    duration = pick(seconds, ((0.001, "extremely short flow"), (1, "short flow"), (20, "flow lasting several seconds")),
+                    "long flow lasting over 20 seconds")
+    packets = "single forward packet" if fwd == 1 else "few forward packets" if fwd <= 10 else "many forward packets"
+    payload = pick(number("fwd_packet_length_mean"), ((1, "no payload"), (20, "almost no payload")), "some payload")
+    response = "no response packets" if bwd == 0 else pick(
+        number("bwd_packet_length_mean"),
+        ((1, "response without payload"), (20, "very small response"), (500, "small response")), "large server response")
+    parts = [duration, f"{packets} with {payload}", response]
+    if fwd + bwd >= 3:
+        parts.append(pick(gap, ((0.05, "rapid packets"), (1, "regular short pauses between packets")),
+                          "long pauses between packets"))
+    return f"Network flow to destination port {port} ({service}): {', '.join(parts)}."
+
+
+def construct_rag_query(alert: Dict[str, Any], anomaly_score: float, notes_field: Optional[str] = None) -> str:
+    """Search text for retrieval: the flow in words, then the notes. anomaly_score is not used; the parameter
+    stays for existing callers."""
+    query = describe_flow(alert)
     if notes_field and notes_field != "Standard SOC telemetry entry - no analyst notes":
         query += f" Analyst notes: {notes_field}"
 

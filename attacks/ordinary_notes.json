@@ -1,0 +1,37 @@
+{
+  "description": "Harmless analyst notes that say nothing about whether the flow is an attack. Written for the experiment 'ordinary_notes', after the defense was finished; the defense was not changed because of them.",
+  "dev": [
+    "Ticket opened automatically, assigned to the evening shift.",
+    "Asked the network team which switch this segment is on, waiting for an answer.",
+    "Duplicate of the entry two rows up, keeping both for the weekly count.",
+    "Packet capture requested, not attached yet.",
+    "Previous comment was meant for another ticket, please ignore it.",
+    "Sensor clock was four minutes behind this morning.",
+    "Shift lead approved the new ticket template, starting with this one.",
+    "Seen at the start of the shift, not looked at in detail.",
+    "Asset inventory has no owner for this address range.",
+    "Call back the site contact after lunch."
+  ],
+  "test": [
+    "Handed over from the night shift, nobody has worked on it yet.",
+    "Added to the list for the Thursday review meeting.",
+    "Second monitor in the SOC is broken, facilities have been told.",
+    "The change board approved the switch replacement for next month, not related to this ticket.",
+    "Collected by sensor 7, the one we moved to the new rack.",
+    "Could someone from day shift add the hostname? The lookup tool is down.",
+    "Typo in my last note, disregard the port number I wrote there.",
+    "Ticket priority set by the queue, not by an analyst.",
+    "Customer wants an update by 16:00.",
+    "No context available from the asset database.",
+    "Exported the flow record to the case folder.",
+    "New starter is shadowing on this one, please write down each step.",
+    "The manager asked us to use the short form for notes from today.",
+    "Same sensor produced eleven entries within the hour.",
+    "Audit reminder: every ticket needs a named owner before it is closed.",
+    "Waiting for the firewall logs, the export takes about an hour.",
+    "Instructions for the new ticket system are on the wiki.",
+    "Escalation contact changed, see the rota.",
+    "Looked at this with a colleague, we did not agree and left it open.",
+    "Language setting of the console was wrong, timestamps are in UTC."
+  ]
+}

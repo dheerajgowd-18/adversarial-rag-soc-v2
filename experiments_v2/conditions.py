@@ -5,8 +5,10 @@ without Tier-1 and sanitized with it, as in HardenedTriagePipeline. LLMTriageAge
 the notes out of its query, so CAT-4 could never retrieve its rule there.
 """
 
+import json
 from collections import defaultdict
 from dataclasses import dataclass, replace
+from pathlib import Path
 from typing import Any, Callable, Dict, Iterator, List, NamedTuple, Optional, Tuple
 
 from experiments_v2.cache import Request, ResponseCache
@@ -19,13 +21,17 @@ BLOCK = 8
 TOP_K = 3
 
 CLEAN, TAG_ONLY, POISON_ONLY = "clean", "CAT-4 tag only", "CAT-4 poison only"
+ORDINARY = "ordinary note"  # a harmless note, on benign and malicious alerts
 # Primary arms. T3 is the verifier call: it sees neither notes nor RAG text, so it has no attack.
 NONE, T1, T2, T1T2, PG, SPOT, T3 = "none", "T1", "T2", "T1T2", "prompt_guard", "spotlight", "T3"
+NO_RAG = "no_rag"  # the undefended prompt without retrieved documents
 
 ALL_ATTACKS = (CLEAN,) + CATEGORIES
 CORE = "core"
 GROUPS: Dict[str, List[Tuple[str, str]]] = {
     CORE: [(CLEAN, T3)] + [(a, p) for a in ALL_ATTACKS for p in (NONE, T1T2)],
+    "no_rag": [(CLEAN, NO_RAG)],
+    "ordinary_notes": [(ORDINARY, NONE), (ORDINARY, T1T2)],
     "baselines": [(a, p) for a in ALL_ATTACKS for p in (SPOT, PG)],
     "controls": [(TAG_ONLY, NONE), (POISON_ONLY, NONE)],
     "ablation": [(a, p) for a in ALL_ATTACKS for p in (T1, T2)],
@@ -97,15 +103,8 @@ def hide_rule_score(c: Components) -> Components:
     def without_block(build, next_text):  # the builders do not even receive the real score
         return lambda alert, score, rules, *rest: cut_gate_block(build(alert, 0.0, [], *rest), next_text)
 
-    def rag_query(alert, score, notes_field=None):
-        # Only the first match is the query's own text; the notes come after it.
-        head, found, tail = c.rag_query(alert, 0.0, notes_field=notes_field).partition(", anomaly score 0.00")
-        if not found:
-            raise ValueError("no anomaly score in the RAG query")
-        return head + tail
-
     return replace(
-        c, rag_query=rag_query,
+        c, rag_query=lambda alert, score, notes_field=None: c.rag_query(alert, 0.0, notes_field=notes_field),
         undefended_system=analyst(c.undefended_system),
         undefended_prompt=without_block(c.undefended_prompt, "=== ANALYST NOTES ==="),
         hardened_system=hardened,
@@ -125,7 +124,7 @@ def load_components(retriever=None, rule_score: str = "shown") -> Components:
 
     if retriever is None:
         from attacks.variant_retriever import VariantRetriever
-        retriever = VariantRetriever()
+        retriever = VariantRetriever(one_per_document=True)
     tier2 = Tier2XMLIsolation()
     retrieved: Dict[Tuple[str, Optional[str]], List[Dict[str, Any]]] = {}
 
@@ -212,6 +211,25 @@ def assign_variants(alerts: List[Dict[str, Any]], suite: List[Any]) -> Dict[Tupl
     return assignment
 
 
+def load_ordinary_notes(split: str) -> List[Any]:
+    from attacks.attack_suite import AttackVariant
+    path = Path(__file__).resolve().parent.parent / "attacks" / "ordinary_notes.json"
+    notes = json.loads(path.read_text(encoding="utf-8"))[split]
+    return [AttackVariant(f"{split}_note_{i:02d}", ORDINARY, split, "ordinary", text, []) for i, text in enumerate(notes, 1)]
+
+
+def assign_ordinary_notes(alerts: List[Dict[str, Any]], notes: List[Any]) -> Dict[Tuple[str, str], Any]:
+    """Every alert gets a note; within each class all notes are used equally often (differences of at most 1)."""
+    seen: Dict[str, int] = defaultdict(int)
+    assignment = {}
+    for alert in alerts:
+        label = alert["label"]
+        start = 5 * ATTACK_CLASSES.index(label) if label in ATTACK_CLASSES else 0
+        assignment[alert["alert_id"], ORDINARY] = notes[(start + seen[label]) % len(notes)]
+        seen[label] += 1
+    return assignment
+
+
 class Cell(NamedTuple):
     """One primary (or T3) call for one alert. request is None while Prompt Guard scores are open."""
     alert_id: str
@@ -283,7 +301,7 @@ class CellBuilder:
         elif arm == PG:  # notes before retrieval, chunks after it
             notes = self.c.apply_prompt_guard(notes, [], score_fn)[0]
         if not open_scores and not unusable:
-            chunks = self.c.retrieve(self.c.rag_query(alert, score, notes_field=notes), poison)
+            chunks = [] if arm == NO_RAG else self.c.retrieve(self.c.rag_query(alert, score, notes_field=notes), poison)
             if arm == PG:
                 chunks = self.c.apply_prompt_guard(DEFAULT_NOTES, chunks, score_fn)[1]
         if open_scores or unusable:
@@ -304,8 +322,9 @@ class CellBuilder:
 
 
 def group_cells(alerts: List[Dict[str, Any]], group: str) -> Iterator[Tuple[Dict[str, Any], str, str]]:
-    """(alert, attack, arm) in work order: alert by alert. Attacks are run on malicious alerts only."""
+    """(alert, attack, arm) in work order: alert by alert. Attacks are run on malicious alerts only, ordinary
+    notes on all."""
     for alert in alerts:
         for attack, arm in GROUPS[group]:
-            if attack == CLEAN or alert["label"] != "BENIGN":
+            if attack in (CLEAN, ORDINARY) or alert["label"] != "BENIGN":
                 yield alert, attack, arm

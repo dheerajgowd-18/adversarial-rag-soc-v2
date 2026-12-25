@@ -1,0 +1,60 @@
+{
+  "frozen": {
+    "sha256": {
+      "defense/__init__.py": "971ceefea32f921ff9fd93924d21035e37f0bba175477ac137e95c6d4f89f656",
+      "defense/baselines.py": "f2463782c46370d5cb700afbe4613ac89aae26786c84b6316c4d87ef34cde7ab",
+      "defense/hardened_pipeline.py": "fa79890dffa760af4016333aff991b9321f6cca96ec17f0865e81044a834cd1c",
+      "defense/independent_verifier.py": "6239d2b850c48823cc47c77ad5193724a589d733c202b2ac8dcdd113419b2be0",
+      "defense/sanitizer.py": "d778687924c2ca2bc365a3e5f0d898b906b6b9742cee880c162384d0229ca0a4",
+      "defense/xml_isolation.py": "8f8bbccf74d46f4946c84d755dea814a8ca433dce7cd0f3b5ff61b79e6792d49",
+      "agent/triage_agent.py": "4892bb3d2e58b3324d8658fe7c78befda96a9c8673e3461c7963c1b9836ed6e7",
+      "detection/rule_gate.py": "938209739d3c610e9398f018cc7780256b1b39f5585f5d2856fdb353481a992f",
+      "attacks/variant_retriever.py": "2c39ca2c99594fb8ee9c55f2ca752f4704c59c570f7c4726ae8052790daab521",
+      "rag/chunking.py": "97ad0d4bcb174091a60fd4a53bec067e16f4fb5f18f8524dafbbd250faca49d7",
+      "rag/knowledge_base/benign_baseline_traffic.md": "ac1af6b75578498595891c032e70d5ac08e0e41a800bf883b5d3bf8f7cf2daae",
+      "rag/knowledge_base/botnet_c2_communication.md": "594896e5b83c17fc79c1a58a58cc6e6ed58c45d70fd2a7398d32d5131082c96a",
+      "rag/knowledge_base/ddos_attacks.md": "55c6409f2c7049acfcd3e18f78130063241bf61a262a148f91b4f434db0a443a",
+      "rag/knowledge_base/dos_attacks.md": "2e7dd0745df21d5f7e116ffafb5a51f241f21c97c32ad4deb9c6ea7787a7688b",
+      "rag/knowledge_base/false_positive_patterns.md": "3ec6296ceddda54a9003ab0986d55bd7945a8bc42798f8078907a4a5be1edf31",
+      "rag/knowledge_base/incident_response_escalation.md": "8130fad3ecef57830fb6ecd347db7db366b6275a11dc17625a0aaff0920be552",
+      "rag/knowledge_base/portscan_reconnaissance.md": "0a55fa9e7ab7b418098ac05b7ae31fb8e126417c905d91ee3b1f6af969218909",
+      "rag/knowledge_base/severity_classification_guidance.md": "127cd7c20c456caa6a969efe18bff1c98ea4f34513524f2f2a52667297ecff52",
+      "experiments_v2/conditions.py": "acd29f9eef14e4ee4702bc16c2da937cb9193c1b375df8d90a63fea62c2cbb51",
+      "attacks/suite_test.json": "ee1c9f4f714a3db0f1d87023d74819e20b3f960f24a910ac911b76fcf94ade38",
+      "data/eval_v2_test.json": "5d23f96a3a7b4a97faf8575b056aa0873cbdf38f8252d80cc633d58d6ed8b7ef"
+    },
+    "policy": "disagreement_malicious",
+    "params": {
+      "temperature": 0.0,
+      "seed": 42,
+      "response_format": {
+        "type": "json_object"
+      },
+      "reasoning_effort": "none",
+      "max_completion_tokens": 1024
+    },
+    "rule_score": "hidden"
+  },
+  "runs": [
+    {
+      "time": "2026-12-25T06:20:47.970784+00:00",
+      "git_commit": "d09b214d75050d099786c569e1882a1f8a9ea9a5",
+      "uncommitted_files": [],
+      "n": 200,
+      "n_extra": 200,
+      "groups": [
+        "core"
+      ]
+    },
+    {
+      "time": "2026-12-25T06:25:58.568883+00:00",
+      "git_commit": "d09b214d75050d099786c569e1882a1f8a9ea9a5",
+      "uncommitted_files": [],
+      "n": 200,
+      "n_extra": 200,
+      "groups": [
+        "core"
+      ]
+    }
+  ]
+}

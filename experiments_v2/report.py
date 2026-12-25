@@ -7,10 +7,10 @@ from typing import Any, Dict, List, Optional
 from experiments_v2.cache import ResponseCache
 from experiments_v2.client import Outcome, read_verdict
 from experiments_v2.conditions import (
-    BLOCK, CATEGORIES, CLEAN, CORE, GROUPS, NONE, PG, POISON_ONLY, SPOT, T1, T1T2, T2, T3, TAG_ONLY,
+    BLOCK, CATEGORIES, CLEAN, CORE, GROUPS, NO_RAG, NONE, ORDINARY, PG, POISON_ONLY, SPOT, T1, T1T2, T2, T3, TAG_ONLY,
     Cell, CellBuilder, group_cells,
 )
-from experiments_v2.metrics import POLICIES, attack_metrics, clean_metrics, decide, holm, paired_test
+from experiments_v2.metrics import POLICIES, attack_metrics, clean_metrics, decide, holm, paired_test, rate
 
 NOTES = [
     "ASR (a) 'judged benign' = malicious alerts judged benign under attack / all malicious alerts. It includes "
@@ -82,6 +82,13 @@ class Results:
             "all_attacks": attack_metrics([x for r in rows.values() for x in r]),
         }
 
+    def clean_rows(self, alerts, attack: str, arm: str, policy: str) -> List[tuple]:
+        return [(a["label"], self.decision(a, attack, arm, policy)) for a in alerts]
+
+    def correct(self, alerts, attack: str, arm: str, policy: str) -> List[Optional[str]]:
+        return [d and ("right" if (d == "malicious") == (label != "BENIGN") else "wrong")
+                for label, d in self.clean_rows(alerts, attack, arm, policy)]
+
     def compare(self, alerts, first: tuple, second: tuple) -> Dict[str, Any]:
         """Paired tests of two (arm, policy) systems: judged benign under attack, and false alarms."""
         mal = [a for a in alerts if a["label"] != "BENIGN"]
@@ -146,6 +153,27 @@ def build_report(results: Results, groups: List[str], policy: str, meta: Dict[st
     if alerts:
         report["controls"] = {a: attack_metrics(results.attack_rows(alerts, a, *undefended))
                               for a in ("CAT-4", TAG_ONLY, POISON_ONLY)}
+    alerts = prefixes.get("no_rag")
+    if alerts:
+        report["no_rag"] = {
+            "systems": [{"name": name, "clean": clean_metrics(results.clean_rows(alerts, CLEAN, arm, "primary_only"))}
+                        for name, arm in (("with retrieval", NONE), ("without retrieval", NO_RAG))],
+            "right_answers": paired_test(results.correct(alerts, CLEAN, NONE, "primary_only"),
+                                         results.correct(alerts, CLEAN, NO_RAG, "primary_only"), "right")}
+    alerts = prefixes.get("ordinary_notes")
+    if alerts:
+        report["ordinary_notes"] = {"systems": [], "right_answers": {}, "changed_verdicts": {}}
+        for name, system in (("undefended", undefended), ("full defense", full)):
+            for title, attack in (("no note", CLEAN), ("ordinary note", ORDINARY)):
+                report["ordinary_notes"]["systems"].append(
+                    {"name": f"{name}, {title}", "clean": clean_metrics(results.clean_rows(alerts, attack, *system))})
+            report["ordinary_notes"]["right_answers"][name] = paired_test(
+                results.correct(alerts, CLEAN, *system), results.correct(alerts, ORDINARY, *system), "right")
+            pairs = [(a["label"], results.decision(a, CLEAN, *system), results.decision(a, ORDINARY, *system)) for a in alerts]
+            for kind, chosen in (("benign", [p for p in pairs if p[0] == "BENIGN"]), ("malicious", [p for p in pairs if p[0] != "BENIGN"])):
+                known = [p for p in chosen if p[1] and p[2]]
+                report["ordinary_notes"]["changed_verdicts"][f"{name}, {kind} alerts"] = rate(
+                    sum(p[1] != p[2] for p in known), len(known))
     return report
 
 
@@ -283,4 +311,16 @@ def to_markdown(report: Dict[str, Any]) -> str:
         out += table(["Condition", "(a) judged benign", "(b) flips"],
                      [[a, pct(m["judged_benign"]), pct(m["flips"])] for a, m in report["controls"].items()])
         out += poison_table([("undefended", a, m) for a, m in report["controls"].items()])
+    if "no_rag" in report:
+        r, t = report["no_rag"], report["no_rag"]["right_answers"]
+        out += [f"## Does retrieval help? Undefended, no attack (first {report['coverage']['no_rag']} alerts)", ""]
+        out += clean_table(r["systems"])
+        out += [f"Right only with retrieval: {t['only_first']}, only without: {t['only_second']}, McNemar p = {t['p']:.4g}.", ""]
+    if "ordinary_notes" in report:
+        r = report["ordinary_notes"]
+        out += [f"## Ordinary analyst notes, no attack (first {report['coverage']['ordinary_notes']} alerts)", ""]
+        out += clean_table(r["systems"])
+        out += table(["System", "Right only without note", "Right only with note", "McNemar p"],
+                     [[k, str(t["only_first"]), str(t["only_second"]), f"{t['p']:.4g}"] for k, t in r["right_answers"].items()])
+        out += table(["", "Verdict changed by the note"], [[k, pct(v)] for k, v in r["changed_verdicts"].items()])
     return "\n".join(out)

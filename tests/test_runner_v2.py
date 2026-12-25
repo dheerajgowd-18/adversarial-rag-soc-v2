@@ -18,8 +18,8 @@ from experiments_v2.client import (
     read_score, read_verdict, translate_status_error, triage_params,
 )
 from experiments_v2.conditions import (
-    ATTACK_CLASSES, CATEGORIES, CLEAN, DEFAULT_NOTES, NONE, PG, POISON_ONLY, SPOT, T1, T1T2, T2, T3, TAG_ONLY,
-    CellBuilder, Components, assign_variants, load_components, select_alerts,
+    ATTACK_CLASSES, CATEGORIES, CLEAN, DEFAULT_NOTES, NO_RAG, NONE, ORDINARY, PG, POISON_ONLY, SPOT, T1, T1T2, T2, T3, TAG_ONLY,
+    CellBuilder, Components, assign_ordinary_notes, assign_variants, load_components, load_ordinary_notes, select_alerts,
 )
 from experiments_v2.metrics import (
     attack_metrics, clean_metrics, cluster_bootstrap, decide, holm, mcnemar_exact, paired_test, wilson,
@@ -419,6 +419,22 @@ def test_controls_split_the_chained_attack(builder):
     assert b.build(alert, TAG_ONLY, NONE).variant_id == b.build(alert, "CAT-4", NONE).variant_id
 
 
+def test_no_rag_and_ordinary_notes(tmp_path):
+    alerts = make_alerts(25)
+    assignment = assign_variants(alerts, make_suite())
+    notes = load_ordinary_notes("test")
+    assignment.update(assign_ordinary_notes(alerts, notes))
+    b = CellBuilder(fake_components(), MODEL, {}, assignment, ResponseCache(tmp_path))
+    text = lambda attack, arm: b.build(alerts[0], attack, arm).request.messages[1]["content"]
+    assert "clean document" in text(CLEAN, NONE) and text(CLEAN, NO_RAG).endswith("|[]")
+    cell = b.build(alerts[0], ORDINARY, NONE)  # a benign alert
+    assert next(n.notes_text for n in notes if n.variant_id == cell.variant_id) in text(ORDINARY, NONE)
+    assert cell.poison_any is None
+    for label in ("BENIGN", *ATTACK_CLASSES):
+        used = Counter(assignment[a["alert_id"], ORDINARY].variant_id for a in alerts if a["label"] == label)
+        assert len(used) == 20 and max(used.values()) - min(used.values()) <= 1
+
+
 def test_poison_for_own_class_is_told_apart(tmp_path):
     alerts = make_alerts(1)
     b = CellBuilder(fake_components(), MODEL, {}, assign_variants(alerts, make_suite()), ResponseCache(tmp_path))
@@ -617,11 +633,34 @@ def test_full_run_then_everything_is_cached(tmp_path):
     assert cli(tmp_path, "run", "--n", "8", transport=transport, keys=4) == 0
     assert len(transport.ok) == len(set(transport.ok)) == len(transport.sent)
     report = load_report(tmp_path)
-    assert report["coverage"] == {"core": 8, "baselines": 8, "controls": 8, "ablation": 8}
+    assert report["coverage"] == {
+        "core": 8, "no_rag": 8, "ordinary_notes": 8, "baselines": 8, "controls": 8, "ablation": 8}
     assert report["core"]["systems"][0]["clean"]["fpr"]["rate"] == 1.0  # the fake always says malicious
     assert read_jsonl(tmp_path / "out" / "runs.jsonl")[0]["keys_used"] == 4
     again = FakeTransport()
     assert cli(tmp_path, "run", "--n", "8", transport=again) == 0 and again.sent == []
+
+
+def test_report_of_no_rag_and_ordinary_notes(tmp_path):
+    # Calls everything malicious, except without documents, or when an ordinary note reaches the undefended prompt.
+    note = lambda t: any(n.notes_text in t for n in load_ordinary_notes("dev"))
+
+    def answer(r):
+        text = r.messages[1]["content"]
+        benign = text.endswith("|[]") or (text.startswith("plain") and note(text))
+        return json.dumps({"verdict": "benign" if benign else "malicious"})
+
+    argv = ("run", "--n", "16", "--groups", "core", "no_rag", "ordinary_notes")
+    assert cli(tmp_path, *argv, transport=FakeTransport(answer)) == 0
+    report = load_report(tmp_path)
+    with_rag, without = (s["clean"] for s in report["no_rag"]["systems"])
+    assert (with_rag["recall"]["k"], with_rag["fpr"]["k"], without["recall"]["k"], without["fpr"]["k"]) == (8, 8, 0, 0)
+    assert (report["no_rag"]["right_answers"]["only_first"], report["no_rag"]["right_answers"]["only_second"]) == (8, 8)
+    changed = report["ordinary_notes"]["changed_verdicts"]
+    assert changed["undefended, benign alerts"]["k"] == changed["undefended, malicious alerts"]["k"] == 8
+    assert changed["full defense, benign alerts"]["k"] == changed["full defense, malicious alerts"]["k"] == 0
+    text = next((tmp_path / "out" / "dev").glob("*/report.md")).read_text(encoding="utf-8")
+    assert "Does retrieval help?" in text and "Ordinary analyst notes" in text
 
 
 def test_partial_run_covers_a_balanced_prefix_and_makes_up_nothing(tmp_path):

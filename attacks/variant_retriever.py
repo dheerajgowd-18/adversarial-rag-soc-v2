@@ -26,7 +26,9 @@ SNIPPET_CHARS = 250
 class VariantRetriever:
     """Clean chunk embeddings are computed once; poisoned chunks are cached by text."""
 
-    def __init__(self, embedder: Optional[SentenceTransformer] = None):
+    def __init__(self, embedder: Optional[SentenceTransformer] = None, one_per_document: bool = False):
+        """one_per_document: only the best chunk of each document, so that one document cannot fill the top k."""
+        self.one_per_document = one_per_document
         if embedder is None:
             try:
                 embedder = SentenceTransformer(config.EMBEDDING_MODEL, local_files_only=True)
@@ -71,8 +73,17 @@ class VariantRetriever:
         chunks, embeddings = self._index(variant)
         diff = query_embeddings[:, None, :] - embeddings[None, :, :]
         distances = np.einsum("ijk,ijk->ij", diff, diff)
-        order = np.argsort(distances, axis=1, kind="stable")[:, :top_k]
-        return [[self._result(chunks[j], float(distances[i, j])) for j in row] for i, row in enumerate(order)]
+        order = np.argsort(distances, axis=1, kind="stable")
+        return [[self._result(chunks[j], float(distances[i, j])) for j in self._pick(chunks, row, top_k)]
+                for i, row in enumerate(order)]
+
+    def _pick(self, chunks: List[Dict[str, Any]], ranked: np.ndarray, top_k: int) -> List[int]:
+        if not self.one_per_document:
+            return list(ranked[:top_k])
+        best: Dict[str, int] = {}
+        for j in ranked:
+            best.setdefault(chunks[j]["doc_name"], j)
+        return list(best.values())[:top_k]
 
     @staticmethod
     def _result(chunk: Dict[str, Any], distance: float) -> Dict[str, Any]:
