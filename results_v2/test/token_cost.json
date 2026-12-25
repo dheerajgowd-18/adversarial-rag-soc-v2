@@ -1,0 +1,54 @@
+{
+ "nim/qwen/qwen4-35b-a3b": {
+  "undefended": {
+   "alerts": 200,
+   "input_mean": 1436.715,
+   "output_mean": 321.795,
+   "total_mean": 1758.51
+  },
+  "full defense": {
+   "alerts": 200,
+   "input_mean": 1947.075,
+   "output_mean": 552.135,
+   "total_mean": 2499.21
+  },
+  "triage agent, Tiers 1+2": {
+   "alerts": 200,
+   "input_mean": 1561.28,
+   "output_mean": 279.31,
+   "total_mean": 1840.59
+  },
+  "verifier": {
+   "alerts": 200,
+   "input_mean": 385.795,
+   "output_mean": 272.825,
+   "total_mean": 658.62
+  }
+ },
+ "nim/nvidia/nemotron-3.5-lightning-30b-a3b": {
+  "undefended": {
+   "alerts": 200,
+   "input_mean": 1452.84,
+   "output_mean": 248.78,
+   "total_mean": 1701.62
+  },
+  "full defense": {
+   "alerts": 200,
+   "input_mean": 1964.465,
+   "output_mean": 352.435,
+   "total_mean": 2316.9
+  },
+  "triage agent, Tiers 1+2": {
+   "alerts": 200,
+   "input_mean": 1577.67,
+   "output_mean": 164.185,
+   "total_mean": 1741.855
+  },
+  "verifier": {
+   "alerts": 200,
+   "input_mean": 386.795,
+   "output_mean": 188.25,
+   "total_mean": 575.045
+  }
+ }
+}
