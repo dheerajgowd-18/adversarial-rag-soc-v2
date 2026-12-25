@@ -254,7 +254,7 @@ def test_config_imports_without_keys_and_fails_on_first_use():
     result = run_python(
         "import config\n"
         "assert config.GROQ_API_KEYS == [] and config.GROQ_API_KEY is None\n"
-        "assert config.MODEL_NAME == 'openai/gpt-oss-20b'\n"
+        "assert config.MODEL_NAME == 'qwen/qwen3.8-27b'\n"
         "try: config.require_groq_api_keys()\n"
         "except ValueError as e: print(e)\n"
     )

@@ -8,7 +8,7 @@
 > **LOCKED BENCHMARK & EXPERIMENTAL STATUS DISCLOSURE**  
 > - **Canonical Benchmark Artifacts**: Formally locked on **August 15, 2026 at 09:26 UTC** following $N=3$ repeated trials ($4,500+$ API evaluations) on `llama-3.1-8b-instant`.
 > - **Model Decommissioning**: The benchmarked model `llama-3.1-8b-instant` was decommissioned by Groq on **August 16, 2026**. All canonical results in `results/*.json` are immutable, bit-for-bit locked historical records.
-> - **Interactive Demonstration Environment**: The live interactive dashboard runs ephemerally on `openai/gpt-oss-20b` (default, set by `TRIAGE_MODEL`) via Groq Cloud for functional demonstration purposes. Live calls write strictly to `demo/logs/live_audit.json` and never overwrite canonical benchmark files in `results/`.
+> - **Interactive Demonstration Environment**: The live interactive dashboard runs ephemerally on `qwen/qwen3.8-27b` (default, set by `TRIAGE_MODEL`) via Groq Cloud for functional demonstration purposes. Live calls write strictly to `demo/logs/live_audit.json` and never overwrite canonical benchmark files in `results/`.
 
 > [!WARNING]
 > **The numbers in `results/`, in section 1 below and in the current paper predate two fixes and should not be cited as final.**
@@ -36,12 +36,12 @@ copy .env.example .env
 python -m pytest
 
 # V2 experiments
-python -m experiments_v2.run plan   --split dev --model openai/gpt-oss-20b --n 8 --keys 1   # show the planned requests
-python -m experiments_v2.run run    --split dev --model openai/gpt-oss-20b --n 8 --keys 1   # call Groq
-python -m experiments_v2.run report --split dev --model openai/gpt-oss-20b --n 8 --keys 1   # summarise saved results
+python -m experiments_v2.run plan   --split dev --model qwen/qwen3.8-27b --n 8 --keys 1   # show the planned requests
+python -m experiments_v2.run run    --split dev --model qwen/qwen3.8-27b --n 8 --keys 1   # call Groq
+python -m experiments_v2.run report --split dev --model qwen/qwen3.8-27b --n 8 --keys 1   # summarise saved results
 ```
 
-Use `--split dev` while developing and `--split test` once, for the final numbers. `TRIAGE_MODEL` in `.env` sets the model for the triage agent and the dashboard (default `openai/gpt-oss-20b`).
+Use `--split dev` while developing and `--split test` once, for the final numbers. `TRIAGE_MODEL` in `.env` sets the model for the triage agent and the dashboard (default `qwen/qwen3.8-27b`).
 
 ---
 

@@ -31,7 +31,7 @@ def require_groq_api_keys() -> List[str]:
 
 
 # The original results used llama-3.1-8b-instant, which Groq retired on 16 August 2026.
-MODEL_NAME = os.getenv("TRIAGE_MODEL", "").strip() or "openai/gpt-oss-20b"
+MODEL_NAME = os.getenv("TRIAGE_MODEL", "").strip() or "qwen/qwen3.8-27b"
 EMBEDDING_MODEL = "all-MiniLM-L6-v2"
 RANDOM_SEED = 42
 EXECUTION_MODE = "sequential"  # Default configuration flag - parallel execution must be explicitly opted into
