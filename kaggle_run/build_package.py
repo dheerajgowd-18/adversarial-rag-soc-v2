@@ -40,7 +40,12 @@ def main():
             z.writestr(f"soc-project/{n}", data)
         z.writestr("soc-project/SOURCE_COMMIT", git("rev-parse", "HEAD").strip())
 
-    cells = [
+    write_notebook("run_experiment.ipynb", KAGGLE_CELLS)
+    write_notebook("run_experiment_colab.ipynb", COLAB_CELLS, {"accelerator": "GPU", "colab": {"provenance": [], "gpuType": "T4"}})
+    print(f"{OUT}: {len(names)} files, {(OUT / 'soc-project.zip').stat().st_size / 1e6:.2f} MB")
+
+
+KAGGLE_CELLS = [
         note("# SOC triage experiment\n\nBefore running: **Accelerator = GPU T4 x2**, **Internet = On**, and the project dataset added as input."),
         code('MODE = "trial"   # change to "full" for the final run, only after the design is fixed'),
         code('''
@@ -61,11 +66,35 @@ print("Project ready, commit", (work / "soc-project/SOURCE_COMMIT").read_text()[
         code("!pip install -q groq python-dotenv chromadb==1.5.9 sentence-transformers 2>&1 | tail -3"),
         code("!cd /kaggle/temp/soc/soc-project && python -u kaggle_run/run_on_kaggle.py {MODE}"),
         note("When it is finished, download **results.zip** from the Output section."),
-    ]
+]
+COLAB_CELLS = [
+    note("# SOC triage experiment (Google Colab)\n\nBefore running: **Runtime > Change runtime type > T4 GPU**. "
+         "In Google Drive, make a folder **soc** and put **soc-project.zip** in it.\n\n"
+         "If Colab disconnects, choose Run all again: it continues from the answers saved in your Drive."),
+    code('MODE = "trial"   # change to "full" for the final run, only after the design is fixed'),
+    code('''
+import pathlib, shutil, zipfile
+from google.colab import drive
+drive.mount("/content/drive")
+save = pathlib.Path("/content/drive/MyDrive/soc")
+archive = save / "soc-project.zip"
+assert archive.exists(), "Put soc-project.zip into a folder named soc in your Google Drive."
+work = pathlib.Path("/content/work")
+shutil.rmtree(work, ignore_errors=True)
+zipfile.ZipFile(archive).extractall(work)
+print("Project ready, commit", (work / "soc-project/SOURCE_COMMIT").read_text()[:7])
+'''),
+    code("!pip install -q groq python-dotenv chromadb==1.5.9 sentence-transformers 2>&1 | tail -3"),
+    code("!cd /content/work/soc-project && python -u kaggle_run/run_on_kaggle.py {MODE} "
+         "--model qwen3.5:9b-q4_K_M --save-dir /content/drive/MyDrive/soc"),
+    note("When it is finished, download **results.zip** from the **soc** folder in your Google Drive."),
+]
+
+
+def write_notebook(name, cells, extra=None):
     notebook = {"cells": cells, "nbformat": 4, "nbformat_minor": 4, "metadata": {
-        "kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"}, "language_info": {"name": "python"}}}
-    (OUT / "run_experiment.ipynb").write_text(json.dumps(notebook, indent=1), encoding="utf-8")
-    print(f"{OUT}: {len(names)} files, {(OUT / 'soc-project.zip').stat().st_size / 1e6:.2f} MB")
+        "kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"}, "language_info": {"name": "python"}, **(extra or {})}}
+    (OUT / name).write_text(json.dumps(notebook, indent=1), encoding="utf-8")
 
 
 if __name__ == "__main__":
