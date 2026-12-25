@@ -1,7 +1,7 @@
-# Design summary for approval
+# Design summary
 
 **Project:** Adversarial Robustness of Agentic RAG-Based SOC Triage Pipelines
-**Status:** the design is built and is being tested on practice alerts. The final test on 200 alerts has not started with this design. We ask for your comments first, because later changes would mean repeating the test.
+**Status (25 December 2026):** the design is built and tested on practice alerts. The final test on 200 alerts uses exactly this design. Later changes to it would mean repeating the test.
 
 ![System design](figures/system_design.png)
 
@@ -26,6 +26,33 @@ pipeline, and how much of this does a three-part defense prevent, at what cost i
 | Retrieval validation | **Not in the main tests** |
 | Docker, OpenSearch, Ollama, Ubuntu, Colab/Kaggle, Python 3.11+ | **Not used in the final tests.** Python 3.10 on Windows, exact in-memory vector search, model on NVIDIA's free API |
 
+## What the final test compares
+
+All systems see the same alerts. The main comparison uses 200 alerts, the additional tests the first 120 of them.
+
+| Test | Question it answers |
+|---|---|
+| No defense against full defense, clean and under 4 attacks | How much do the attacks change, and what does the defense prevent and cost? |
+| Spotlighting (a published defense) | Is our defense better than a simple known one? |
+| Without retrieved documents | Do the documents help at all? |
+| Harmless analyst note | Does any extra text change the decision, or only an attack? |
+| Same question again | How often does the model change its answer by itself? |
+| Parts of the combined attack alone | Which part of it does the damage? |
+| Tier 1 alone and Tier 2 alone | Which part of the defense does the work? |
+
+## Results on practice alerts
+
+These numbers were used to check the design. They are not the final results.
+
+| 40 practice alerts, Qwen | No defense | Full defense |
+|---|---|---|
+| Attacks called malicious (recall) | 16 of 20 | 20 of 20 |
+| False alarms | 2 of 20 | 6 of 20 |
+| Accuracy | 85% | 85% |
+| Decisions changed to benign by an attack | 36 of 64 | 3 of 80 |
+
+The defense stops most attacks but raises false alarms. The fixed rules alone also reach 85% on these alerts.
+
 ## Please decide
 
 1. **Incident reports.** We have no real company reports. The 40 reports are generated from labelled CICIDS2017 traffic
@@ -36,5 +63,5 @@ pipeline, and how much of this does a three-part defense prevent, at what cost i
 
 ## Known limits
 
-One dataset from 2017; so far one language model, with a second one planned; no reference severity in the dataset;
+One dataset from 2017; two language models, both run without their reasoning mode; no reference severity in the dataset;
 fixed attack texts; similar papers were published in 2026, so the contribution must be stated carefully.
