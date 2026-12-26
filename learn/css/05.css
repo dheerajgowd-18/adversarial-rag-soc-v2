@@ -1,0 +1,37 @@
+.c5-sources { max-width: 42rem; } .c5-sources td:first-child { font-weight: 640; width: 3.5rem; }
+.c5-effect { max-width: 42rem; }
+
+/* the list of all entries */
+#c5-browse { max-width: 46rem; margin-top: var(--s5); }
+.c5-tools { display: flex; flex-wrap: wrap; gap: var(--s3) var(--s4); align-items: end; }
+.c5-find { flex: 1 1 14rem; } .c5-find span { display: block; font-size: var(--t-small); color: var(--ink-3); margin-bottom: .25rem; }
+.c5-find input { width: 100%; font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--line-2); border-radius: var(--radius); padding: .45rem .75rem; min-height: 42px; }
+.c5-count { margin-top: var(--s4); }
+.c5-list { margin-top: var(--s2); border-top: 1px solid var(--line-2); }
+.c5-list details { border-bottom: 1px solid var(--line); }
+.c5-list summary { cursor: pointer; list-style: none; padding: .6rem 0; display: grid; grid-template-columns: 9.5rem minmax(0, 1fr) auto; gap: 0 var(--s4); align-items: baseline; }
+.c5-list summary::-webkit-details-marker { display: none; }
+.c5-list summary:hover { color: var(--guard-ink); } .c5-list [open] > summary { font-weight: 620; }
+.c5-list code { font-size: .8125rem; color: var(--ink-3); overflow-wrap: anywhere; }
+.c5-list summary .small { color: var(--ink-3); font-weight: 400; }
+.c5-list .c5-text { padding: 0 0 var(--s4) calc(9.5rem + var(--s4)); font-size: .9688rem; line-height: 1.55; } .c5-text p + p { margin-top: var(--s2); }
+.c5-more { margin-top: var(--s4); }
+
+/* the five places in the question */
+.c5-places { max-width: 42rem; display: grid; gap: 6px; }
+.c5-places > div { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: var(--s4); align-items: baseline; }
+.c5-places > div + .c5-first { margin-top: var(--s3); }
+.c5-places .c5-kind { font-size: var(--t-small); color: var(--ink-3); }
+.c5-places .c5-doc { background: var(--surface); border: 1px solid var(--line-2); padding: .5rem .75rem; font-family: var(--mono); font-size: .875rem; overflow-wrap: anywhere; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--s4); }
+.c5-about { font-family: var(--sans); color: var(--ink-2); }
+.c5-places .c5-false { background: var(--hatch), var(--attack-wash); border-color: var(--attack); color: var(--attack-ink); }
+.c5-false .c5-about { color: inherit; font-weight: 620; }
+
+@media (max-width: 600px) {
+  .c5-tools .seg button { padding: .5rem .55rem; font-size: .875rem; }
+  .c5-list summary { grid-template-columns: minmax(0, 1fr) auto; } .c5-list summary > :nth-child(2) { grid-row: 1; grid-column: 1 / -1; }
+  .c5-list .c5-text { padding-left: 0; }
+  .c5-places > div { grid-template-columns: 1fr; gap: 2px; } .c5-places > div:not(.c5-first) .c5-kind { display: none; }
+  .c5-effect { font-size: .875rem; } .c5-effect th, .c5-effect td { padding-right: .75rem; }
+}
+.more-in li { max-width: 64ch; }

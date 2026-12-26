@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The project in short</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/02.css">
+</head>
+<body data-chapter="2">
+  <main id="main">
+    <header class="open">
+      <h1>The project in short</h1>
+      <p class="lead">An AI that reads security alerts can be fooled by text. We measured how often, and how much a defense helps.</p>
+    </header>
+
+    <section id="question">
+      <h2>The question</h2>
+      <div class="body">
+        <p>An AI reads a security <button class="term" data-term="alert">alert</button> and decides: <button class="term" data-term="malicious">malicious</button> or <button class="term" data-term="benign">benign</button>. To decide, it reads three things: the numbers of the network connection, a note from a person, and documents that a search has found.</p>
+        <p>The numbers come from a machine. The note and the documents are text, and <b>somebody can write a lie into them</b>.</p>
+        <p>So we asked: how easily can such an AI be fooled, and how much does a defense help?</p>
+      </div>
+    </section>
+
+    <section id="system">
+      <h2>The system</h2>
+      <div class="body">
+        <ol>
+          <li>An alert arrives: nine numbers, and perhaps a note.</li>
+          <li>A search finds five documents that fit.</li>
+          <li>The first AI reads everything and decides.</li>
+          <li>With our defense, a second AI checks the numbers alone.</li>
+          <li>The system suggests what a person should do next.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="attack" data-side="attack">
+      <h2>The attack</h2>
+      <div class="body">
+        <p>We tested two AI models. A <button class="term" data-term="model">model</button> is one particular AI. Ours are called Qwen and Nemotron.</p>
+        <p>We took real attack traffic that the AI had judged correctly. Then we added false text and asked again. We used four kinds of false text.</p>
+        <figure class="bars" id="bars-attack"></figure>
+        <p>With the Qwen model, <b data-v="q.none.asr.r"></b> of the correct answers changed to “benign”. A real attack would have been ignored.</p>
+      </div>
+    </section>
+
+    <section id="defense" data-side="guard">
+      <h2>The defense</h2>
+      <div class="body">
+        <p>Our defense has three layers. The first removes suspicious sentences. The second tells the AI which text it must not trust. The third asks a second AI that sees <b>only the numbers</b>. If the two AIs disagree, the alert counts as malicious.</p>
+        <figure class="bars" id="bars-defense"></figure>
+        <p>With Qwen, successful attacks fall from <b data-v="q.none.asr.r"></b> to <b data-v="q.full.asr.r"></b>.</p>
+      </div>
+    </section>
+
+    <section id="price">
+      <h2>The price</h2>
+      <div class="body">
+        <p>A careful system also raises more <button class="term" data-term="fpr">false alarms</button>. With Qwen they rise from <b data-v="q.none.fpr.r"></b> to <b data-v="q.full.fpr.r"></b> of the harmless alerts.</p>
+        <p>On our second model, Nemotron, no attack succeeds any more. But false alarms rise from <b data-v="n.none.fpr.r"></b> to <b data-v="n.full.fpr.r"></b>. A system that shouts “attack” almost every time does not help anybody. There, <b>the defense is not usable</b>.</p>
+        <p class="limit"><b>What we learned</b>Never say only “our defense stops the attacks”. Always show the false alarms next to it, and test every model again.</p>
+        <div class="quiz">
+          <p>Why does our second AI not read the note?</p>
+          <ul>
+            <li>Because notes are too long for it</li>
+            <li data-right>Because a text it never sees cannot fool it</li>
+            <li>Because notes are always written by attackers</li>
+          </ul>
+          <p class="why">What the second AI does not read cannot influence it. The price is that it knows less, so it makes mistakes of its own.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="../js/words.js"></script>
+  <script src="../js/data.js"></script>
+  <script src="../js/shell.js"></script>
+  <script src="../js/02.js"></script>
+</body>
+</html>

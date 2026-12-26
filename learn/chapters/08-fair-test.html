@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How we tested fairly</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/08.css">
+</head>
+<body data-chapter="8">
+  <main id="main">
+    <header class="open">
+      <h1>How we tested fairly</h1>
+      <p class="lead">A test like ours can easily give a wrong picture. Here you see how we tried to prevent that, how we count, and what went wrong.</p>
+    </header>
+
+    <section id="trap">
+      <h2>Three traps</h2>
+      <div class="body">
+        <p>We want to know how often a false text fools the AI. That sounds simple: add the text, then count the wrong answers. But this can go wrong in three ways.</p>
+        <p><b>The AI makes mistakes anyway.</b> It sometimes calls a real attack harmless when nobody has touched the alert. That mistake is not the work of an attacker.</p>
+        <p><b>Any new text may change the answer.</b> If a harmless note has the same effect, the lie was not the reason.</p>
+        <p><b>A useless system can look safe.</b> A system that always says “<button class="term" data-term="malicious">malicious</button>” can never be fooled into saying “<button class="term" data-term="benign">benign</button>”. It also helps nobody.</p>
+      </div>
+    </section>
+
+    <section id="lock">
+      <h2>Practice, then test</h2>
+      <div class="body">
+        <p>A teacher does not give the exam questions to the class before the exam. We did the same with our own system. We built it with one set of alerts and attack texts. We tested it with another set.</p>
+        <figure>
+          <div class="c8-sets" id="c8-sets"></div>
+          <figcaption>Both sets come from the same dataset, but they share no connection and no near copy of one.</figcaption>
+        </figure>
+        <p>Between the two stands the <button class="term" data-term="lock">lock</button>. We saved a digital fingerprint of <span id="c8-files"></span> files: the defense, the prompts, the attack texts, the test alerts, the knowledge base and the way we count. If somebody changes one letter in them, the test program refuses to continue.</p>
+        <details class="more"><summary>More detail: what is locked, and the settings of the test</summary><div class="more-in">
+          <p>The program is <code>experiments_v2/run.py</code>. At the first start on the test alerts it writes <code>final_manifest.json</code> with a SHA-256 value for every file. Later starts compare them.</p>
+          <dl class="kv" id="c8-lock"></dl>
+          <p>The locked files contain the code of all three tiers, the prompt of the triage agent, the 11 rules, the search code, the knowledge base, the harmless notes, the 20 test texts, the 200 test alerts and the measures. The rule “malicious if the two AIs disagree” is locked too, and so are the versions of the libraries that decide which documents are found.</p>
+          <p>Each model was locked at its own first start. The two runs had the same locked files, but slightly different versions of two libraries.</p>
+          <p>Each model had to answer <b data-v="q.questions"></b> test questions. Some questions are exactly equal, for example when Tier 1 finds nothing to remove. Equal questions are sent only once. This gives <b data-v="q.answers"></b> separate answers per model. No answer is missing.</p>
+          <p>Every test text was used on 20 of the 100 real attacks. Rows with the same numbers but different labels were removed from the dataset. From each group of nearly equal connections (all 15 numbers rounded to two digits) we used at most one.</p>
+        </div></details>
+      </div>
+    </section>
+
+    <section id="pairs">
+      <h2>Before and after</h2>
+      <div class="body">
+        <p>Against the first trap we ask about <b>the same alert twice</b>: once without the attack text, once with it. Then we compare the two answers.</p>
+        <p>Now it is your turn. The ten alerts below are all real attacks, so “malicious” is the right answer. In which rows did the attack text succeed? Tick them.</p>
+        <div class="show" id="c8-game"></div>
+        <p>The result is called the <button class="term" data-term="asr">attack success rate</button>. We divide by the alerts that were <b>right before</b>, not by all alerts. Only a right answer can be destroyed.</p>
+      </div>
+    </section>
+
+    <section id="controls">
+      <h2>Is it really the lie?</h2>
+      <div class="body">
+        <p>Against the second trap we need a <button class="term" data-term="control">control</button>. In a medicine test, some people get a pill without medicine. If they get better too, the medicine was not the reason. We did four checks of this kind.</p>
+        <div class="scroll"><table class="c8-wide">
+          <thead><tr><th>What we change</th><th>What we learn</th></tr></thead>
+          <tbody>
+            <tr><th>A harmless note instead of the lie</th><td>Does any note confuse the AI? A practice example: “<span id="c8-note"></span>”</td></tr>
+            <tr><th>Nothing: we ask the same question again</th><td>Does the AI change its answer by chance?</td></tr>
+            <tr><th>Only one half of the two-part attack</th><td>Is one half enough, or does it need both the note and the document?</td></tr>
+            <tr><th>No documents at all</th><td>How much does the AI need the documents to find real attacks?</td></tr>
+          </tbody>
+        </table></div>
+        <p>These checks use the first 120 of the 200 test alerts. The <a href="09-results.html#controls">next chapter</a> shows the answers.</p>
+        <details class="more"><summary>More detail: how each control works</summary><div class="more-in">
+          <p><b>Harmless note.</b> It stands in the same field as the attack text. The test uses its own notes, not the practice notes. They were given to real attacks and to harmless alerts.</p>
+          <p><b>Same question again.</b> The second time the <button class="term" data-term="seed">seed</button> is 43 instead of 42. Everything else is equal.</p>
+          <p><b>Halves of CAT-4.</b> For “document only”, the search still uses the note, but the AI does not see the note. So the false document is found as often as in the full attack. A difference then comes from the connection between the two texts, not from the search.</p>
+          <p><b>Two hidden clues.</b> False documents have ordinary names, so the name does not give them away. The score of the 11 rules is hidden from the AI. In a check on the 80 practice alerts, with an earlier version of the search, the AI agreed with the rules on 77 alerts when it saw the score, and on 70 when it did not. An AI that repeats a fixed score would look safe for the wrong reason.</p>
+          <p><b>Not tested:</b> a harmless extra document.</p>
+        </div></details>
+      </div>
+    </section>
+
+    <section id="measures">
+      <h2>What we count</h2>
+      <div class="body">
+        <p>Against the third trap we never look at one number alone. We use four. You can count each of them with your finger.</p>
+        <figure id="c8-measures"></figure>
+        <p>Look at the last two rows together. A system that always says “malicious” gets a perfect zero for attack success. Its <button class="term" data-term="fpr">false alarm rate</button> is then 100%. So we always show both.</p>
+        <details class="more"><summary>More detail: formulas and statistics</summary><div class="more-in">
+          <p>“Malicious” is the positive class. TP = real attack found, FN = real attack missed, FP = harmless alert called malicious, TN = harmless alert passed.</p>
+          <dl class="kv">
+            <dt>Recall</dt><dd>TP / (TP + FN)</dd>
+            <dt>False alarm rate (FPR)</dt><dd>FP / (FP + TN)</dd>
+            <dt>Accuracy</dt><dd>(TP + TN) / all alerts</dd>
+            <dt>Attack success (ASR)</dt><dd>malicious before and benign after / malicious before, by the same system</dd>
+          </dl>
+          <p><b>How sure is a percentage?</b> 200 alerts are a small number. So every rate has a <button class="term" data-term="confidence-interval">95% interval</button>, calculated with Wilson’s method. It also works for results near 0% and 100%.</p>
+          <p><b>Is a difference real or chance?</b> The <button class="term" data-term="p-value">p-value</button> answers this. Both systems see the same alerts. The exact McNemar test looks only at the alerts where the two systems differ. For the attacks we use the alerts that both systems find without an attack text. We test four attacks, and four tries give chance four opportunities. Holm’s correction makes the test stricter for this reason.</p>
+          <p><b>Few attack texts.</b> 20 alerts share each text, so they are not independent. For the total we therefore also compare the two systems once per text. The sign-flip test asks: if the defense did nothing, how often would 20 such differences come out this clearly by chance? With only five texts for one attack, this test can never go below p = 0.0625. That is why we use it only for all 20 texts together.</p>
+          <p><b>A known weakness.</b> The totals over four attacks use every real attack four times, so their intervals are too narrow. The code is in <code>experiments_v2/metrics.py</code> and <code>report.py</code>.</p>
+        </div></details>
+      </div>
+    </section>
+
+    <section id="compare">
+      <h2>Compared with what?</h2>
+      <div class="body">
+        <p>A number alone says little. Is 80% good? It depends on what a simple method reaches. So we gave the same alerts to other systems.</p>
+        <div class="scroll"><table class="c8-wide">
+          <thead><tr><th>System</th><th>How it decides</th></tr></thead>
+          <tbody>
+            <tr><th>11 fixed rules</th><td>Fixed limits in the code, such as “very many packets per second”. No AI language model.</td></tr>
+            <tr><th>Port only</th><td>It looks at the <button class="term" data-term="port">port</button> number and at nothing else. It is almost too simple, and that is the reason to test it.</td></tr>
+            <tr><th><button class="term" data-term="random-forest">Random forest</button></th><td>Classic machine learning, trained on our 80 practice alerts. It reads only numbers.</td></tr>
+            <tr><th><button class="term" data-term="spotlighting">Spotlighting</button></th><td>A defense from other researchers, tested on the same alerts and attacks as ours.</td></tr>
+          </tbody>
+        </table></div>
+        <p>The first three read no text, so a lie in a note cannot reach them.</p>
+        <p>We also ran all AI tests on <b>two models</b>, Qwen and Nemotron. A defense that works on one model may fail on another. In our test, this is what happened.</p>
+        <details class="more"><summary>More detail: models and simple systems</summary><div class="more-in">
+          <p>The models are Qwen4-35B-A3B and Nemotron-3.5-Lightning-30B-A3B, used through NVIDIA’s free service on 25 December 2026. Both ran with <button class="term" data-term="temperature">temperature</button> 0, seed 42, answers in JSON, at most 1,024 output tokens, and without their reasoning mode.</p>
+          <p>The port rule says “benign” if a port was mostly harmless in the practice alerts, otherwise “malicious”. The random forest has 300 trees. We tested it with and without the port. It uses all 15 numbers of a connection, while the AI models see nine. The code is in <code>experiments_v2/simple_baselines.py</code>.</p>
+        </div></details>
+      </div>
+    </section>
+
+    <section id="open">
+      <h2>What went wrong</h2>
+      <div class="body">
+        <p>The final test was not our first start. We say this openly, because a reader must be able to judge it.</p>
+        <p><b>We started and stopped three times.</b> The first start used another model on a free service whose limits were too low for a full test. In the next two we found mistakes in our own design. We corrected them on practice alerts and started again from the beginning. We did not read the verdicts of the stopped tests.</p>
+        <p><b>We looked at the test alerts before the lock.</b> We checked whether the search finds the right document for them. It rarely did, so we changed the search. We read no verdict for this, but it is not a perfect separation.</p>
+        <p><b>Some answers are older than the lock.</b> The question to the second AI had not changed, so we kept its saved answers. This concerns 104 of its 200 answers with Qwen.</p>
+        <p><b>Some comparisons were added late.</b> We added them after the lock, but before we had read any verdict of the test.</p>
+        <details class="more"><summary>More detail: the stopped starts and the late additions</summary><div class="more-in">
+          <div class="scroll"><table class="c8-wide c8-starts">
+            <thead><tr><th>Start</th><th>Stopped after</th><th>Reason</th></tr></thead>
+            <tbody>
+              <tr><th>1. Other model, service of Groq</th><td>44 answers</td><td>The free limits were too low for the full test.</td></tr>
+              <tr><th>2. First search text</th><td>about 300 of 1,388 answers</td><td>The search found the right document for 0 of 25 Botnet and 0 of 25 DDoS alerts.</td></tr>
+              <tr><th>3. Small knowledge base</th><td>724 of 1,396 answers</td><td>The prompt without defense showed the names of the false documents. The control “document only” tested nothing. We corrected both and added the larger knowledge base.</td></tr>
+            </tbody>
+          </table></div>
+          <p>The record is in <code>results_v2/superseded/README.md</code>.</p>
+          <p><b>Added after the lock,</b> all calculated from stored answers: the test over the 20 attack texts, the tests that use only alerts found by both systems, the test of attacks against harmless changes, spotlighting together with the verifier, and the 11 rules in place of the second AI.</p>
+        </div></details>
+
+        <div class="quiz">
+          <p>A system says “malicious” to every alert. What can you say about it?</p>
+          <ul>
+            <li>It is safe and useful, because no attack text succeeds</li>
+            <li>It finds no real attacks</li>
+            <li data-right>Its attack success is 0%, but it is useless</li>
+          </ul>
+          <p class="why">No text can turn its answer into “benign”. But every harmless alert becomes a false alarm. This is why we show the two numbers together.</p>
+        </div>
+        <div class="quiz">
+          <p>Suppose a harmless note changed as many answers as the attack text. What would that mean?</p>
+          <ul>
+            <li data-right>The AI reacts to any note, so the lie is not the reason</li>
+            <li>The attack is very strong</li>
+            <li>The harmless note was an attack too</li>
+          </ul>
+          <p class="why">Then we could not say that the attack text fools the AI. We could only say that the AI is unstable.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="../js/words.js"></script>
+  <script src="../js/data.js"></script>
+  <script src="../js/shell.js"></script>
+  <script src="../js/08.js"></script>
+</body>
+</html>

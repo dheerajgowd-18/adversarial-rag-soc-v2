@@ -1,0 +1,6 @@
+/* 100 squares: one per 100 correct answers */
+.bars { display: flex; flex-wrap: wrap; gap: var(--s5) var(--s6); }
+.bars > div { width: 15rem; } .bars b { display: block; margin-bottom: var(--s2); }
+.bars .grid { display: grid; grid-template-columns: repeat(20, 1fr); gap: 2px; } .bars i { aspect-ratio: 1; background: var(--line); }
+.bars i.turned { background: var(--attack); }
+.bars figcaption { width: 100%; margin-top: 0; }

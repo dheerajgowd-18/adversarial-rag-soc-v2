@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The dashboard</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/10.css">
+</head>
+<body data-chapter="10">
+  <main id="main">
+    <header class="open">
+      <h1>The dashboard</h1>
+      <p class="lead">Our demo program shows an attack while it happens. After this chapter you can start it, read its five pages and show it to others.</p>
+    </header>
+
+    <section id="what">
+      <h2>What it is</h2>
+      <div class="body">
+        <p>The dashboard is a web page, but it is not on the internet. A small program on your own computer makes the page, and your browser shows it. Other computers cannot open it.</p>
+        <p>You are now reading a different thing, the learning site. The two belong together:</p>
+        <div class="scroll">
+          <table>
+            <thead><tr><th scope="col"></th><th scope="col">This learning site</th><th scope="col">The dashboard</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Job</th><td>Explains the project, chapter by chapter</td><td>Shows the project at work, in front of a guide or a panel</td></tr>
+              <tr><th scope="row">Start</th><td>Double-click <code>index.html</code></td><td>Start a program first, then open the page</td></tr>
+              <tr><th scope="row">AI</th><td>Never asks an AI</td><td>Shows saved AI answers, and can also ask an AI live</td></tr>
+              <tr><th scope="row">Results</th><td colspan="2">Both take the results of the final test from the same report files. Nobody typed them in.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tour">
+      <h2>The five pages</h2>
+      <div class="body">
+        <p>These are real pictures of the dashboard. Choose a page. Then press a number to see which part it explains.<span class="c10-hint"> The pictures are wide: move them sideways with your finger.</span></p>
+        <div class="c10-tour" id="c10-tour">
+
+          <article class="c10-page" data-name="Overview">
+            <h3>Overview: what is this project?</h3>
+            <p>The first page tells the whole story with one saved example.</p>
+            <div class="c10-frame"><div class="c10-pic"><img src="../img/10-overview.webp" width="1404" height="932" loading="lazy" alt="Top of the Overview page: a headline, two buttons, and one network alert with three verdicts side by side: malicious, benign, malicious."></div></div>
+            <ol>
+              <li data-at="63.9 0 34.2 8" data-mark="61.8 4"><b>Menu.</b> It leads to the five pages and is always at the top.</li>
+              <li data-at="2 51.2 96 6.5"><b>The alert.</b> Some numbers of one network connection. At the right you see the truth: it is an attack.</li>
+              <li data-at="34.1 57.7 63.9 15.7"><b>The attacker’s note.</b> It claims that a boss has approved the traffic. Orange stripes always mean: the attacker wrote this.</li>
+              <li data-at="2 73.5 31.8 19.2"><b>Without the note.</b> The AI says <button class="term" data-term="malicious">malicious</button>. That is right.</li>
+              <li data-at="34.1 73.5 31.8 19.2"><b>With the note, no defense.</b> The same AI now says <button class="term" data-term="benign">benign</button>. The attack worked.</li>
+              <li data-at="66.2 73.5 31.8 19.2"><b>With the note and the defense.</b> The verdict is malicious again.</li>
+            </ol>
+            <p class="small soft">Further down: the main result with its price in false alarms, a small picture of the system, and what the tests do not show.</p>
+          </article>
+
+          <article class="c10-page" data-name="Demo">
+            <h3>Demo: how does an attack work?</h3>
+            <p>One <button class="term" data-term="alert">alert</button> travels from left to right through two systems, one without and one with our defense.</p>
+            <div class="c10-frame"><div class="c10-pic"><img src="../img/10-demo.webp" width="1404" height="999" loading="lazy" alt="The Demo page after a run: controls at the top, two rows that show the same alert passing six stations, and the two final verdicts below."></div></div>
+            <ol>
+              <li data-at="1.9 15 24.4 8.8" data-mark="9.6 16.3"><b>Recorded or live.</b> Saved answers, or a new question to an AI. The section below explains the difference.</li>
+              <li data-at="27.9 15 70.2 8.8" data-mark="34.2 16.3"><b>Model, alert and attack.</b> Choose what you want to see. “No attack” is also a choice.</li>
+              <li data-at="1.2 24.7 74 3.9" data-mark="77 26.5"><b>Cases to look at.</b> Four good examples, ready to press. One of them shows our defense failing.</li>
+              <li data-at="59.3 31.6 37.1 4.6" data-mark="57.4 33.9"><b>Play.</b> The alert moves on by itself. With Next you move it one station at a time and can talk about each.</li>
+              <li data-at="2 42.7 96 13.4"><b>No defense.</b> The orange band is the attacker’s text. It reaches AI 1, and nobody checks the answer.</li>
+              <li data-at="2 56.1 96 18.9"><b>Full defense.</b> The band gets thinner after Tier 1. The blue line goes around the text: AI 2 sees only the numbers.</li>
+              <li data-at="1.2 77.3 97.6 22" data-mark="76 78.8"><b>Details.</b> The text for the chosen station. Here it is the verdict. Press “Note” or “Documents” to read what the AI got.</li>
+            </ol>
+          </article>
+
+          <article class="c10-page" data-name="Results">
+            <h3>Results: how good is it, and what does it cost?</h3>
+            <p>All results of the final test, as pictures and as exact numbers.</p>
+            <div class="c10-frame"><div class="c10-pic"><img src="../img/10-results.webp" width="1404" height="1002" loading="lazy" alt="Top of the Results page: a table that compares both models without and with defense in four measures, each with two dots on a line."></div></div>
+            <ol>
+              <li data-at="1.2 43.2 60.5 5.5" data-mark="64 46"><b>Jump links.</b> The page is long. These words lead to its parts.</li>
+              <li data-at="30 50.8 68.1 13.5"><b>Two models, side by side.</b> The headline says the most important thing first: with Nemotron the defense is not usable.</li>
+              <li data-at="1.2 64.3 97.6 8.8" data-mark="28 68.7"><b>Changed to benign.</b> How many real attacks were hidden by the attacker’s text. The dot moves from orange (no defense) to blue (full defense).</li>
+              <li data-at="1.2 73.1 97.6 8.8" data-mark="28 77.5"><b>False alarms.</b> The price. Always read this row together with the row above it.</li>
+              <li data-at="1.2 81.9 97.6 17.6" data-mark="28 86.3"><b>Attacks found and accuracy.</b> How well each system works when nobody attacks it.</li>
+            </ol>
+            <p class="small soft">Further down: each attack alone, each defense tier alone, the comparisons without an attack, simple methods without an AI, and the statistics. “Show the table” opens the exact numbers under every chart.</p>
+          </article>
+
+          <article class="c10-page" data-name="System">
+            <h3>System: what is inside?</h3>
+            <p>A picture of the whole system. Every box is a button: press it, and the page tells you what goes in, what comes out, what an attacker can do there, and in which file the code is.</p>
+            <div class="c10-frame"><div class="c10-pic"><img src="../img/10-system.webp" width="1404" height="1010" loading="lazy" alt="The System page: boxes and arrows from the analyst note, the knowledge base and the alert, through search, AI 1 and AI 2, to the result."></div></div>
+            <ol>
+              <li data-at="1.9 25.6 49 5.3" data-mark="53 28.3"><b>Switches.</b> Turn the defense off and see which boxes disappear. Hide or show the attacker’s places.</li>
+              <li data-at="2.2 36.9 30.4 10.7"><b>Note and Tier 1.</b> The note may come from the attacker. Tier 1 removes suspicious sentences.</li>
+              <li data-at="2.2 52.6 30.4 23.6"><b>Knowledge base.</b> Four kinds of documents. The stripes show the only kind that our attacker can add to.</li>
+              <li data-at="35.7 36.9 17 39.4"><b>Search.</b> It finds five texts for every alert.</li>
+              <li data-at="56.1 36.9 15.4 39.4"><b>AI 1 inside Tier 2.</b> The first AI reads everything. Tier 2 marks the texts as not trusted.</li>
+              <li data-at="56.1 82.6 15.4 15.8"><b>AI 2.</b> The line to it comes from the alert only. No text reaches it.</li>
+              <li data-at="18.9 88.6 22.2 9.8"><b>Detection agent.</b> Fixed rules for comparison. Its arrow ends here: the score goes to no AI.</li>
+            </ol>
+            <p class="small soft">Further down: all attack texts from practice, each tier with an example, a search through the knowledge base, the fixed rules, and what “agentic” means here.</p>
+          </article>
+
+          <article class="c10-page" data-name="Method">
+            <h3>Method: can we trust it?</h3>
+            <p>This page says how we tested, what went wrong and what is missing.</p>
+            <div class="c10-frame"><div class="c10-pic"><img src="../img/10-method.webp" width="1404" height="961" loading="lazy" alt="Top of the Method page: the research question in large type, three short answers beside it, and links to nine parts."></div></div>
+            <ol>
+              <li data-at="1.2 33.4 51 43.4" data-mark="14.8 35.1"><b>Research question.</b> The whole study in one sentence, with the three difficult words below it.</li>
+              <li data-at="55.8 33.4 42.8 38" data-mark="65.5 35.6"><b>Three short answers.</b> Is it fair, can it be repeated, what went wrong?</li>
+              <li data-at="1.2 84.4 97.6 13.9" data-mark="37.5 93.6"><b>Nine parts.</b> Two are most useful before an exam: “Limits” and “Questions and answers”.</li>
+            </ol>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="recorded">
+      <h2>Recorded or live</h2>
+      <div class="body">
+        <p>In the Demo you choose where the answers come from.</p>
+        <p><b>Recorded answers</b> are the normal choice. The two models gave these answers in our practice test, and we saved them. The dashboard only plays them again, like a video. You need no internet and no password.</p>
+        <p><b>Ask the AI live</b> sends the alert to an AI now. This needs the internet and a secret key for the AI service. One run asks three times: once without defense and twice with it. The first run takes longer, because the search must be loaded. If the service is slow, go back to the recorded answers.</p>
+        <p class="limit"><b>One demo is not proof</b>A demo shows how an attack works. It does not show how often. The recorded cases are practice alerts, and the final test used other alerts and other attack texts. The proof is on the Results page.</p>
+        <details class="more"><summary>More detail: how many answers are recorded, and settings for live answers</summary><div class="more-in">
+          <p>There are recordings of 40 practice alerts for Qwen and 16 for Nemotron, without an attack and with each attack that was tested on them. They are in <code>results_v2/demo_recordings/</code>. The command <code>python -m dashboard.recordings</code> makes them again from the saved answers, without a new AI call.</p>
+          <p>For live answers, the file <code>.env</code> in the project folder must hold a key. It can also name a model; without a name, the first one in this table is used. Never show this file to anybody.</p>
+          <div class="scroll"><table>
+            <thead><tr><th scope="col">TRIAGE_MODEL</th><th scope="col">Key</th><th scope="col">What we saw on 25 December 2026</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">qwen/qwen3.8-27b</td><td class="mono">GROQ_API_KEY</td><td>Fast. But it is not one of the two models of our final test, and the page says so.</td></tr>
+              <tr><td class="mono">nim/qwen/qwen4-35b-a3b</td><td class="mono">NVIDIA_API_KEY</td><td>The main model of the final test. The free service was very slow: no answer within 100 seconds.</td></tr>
+            </tbody>
+          </table></div>
+          <p>A live run uses the same instructions, documents and attack texts as the experiments. The steps run through <button class="term" data-term="langgraph">LangGraph</button>. Nothing is stored. To try the live path without an AI, start with <code>--fake-model</code>. Then every answer is a fixed text, and the page says that it is not a result.</p>
+        </div></details>
+      </div>
+    </section>
+
+    <section id="colours">
+      <h2>The colours</h2>
+      <div class="body">
+        <p>The dashboard and this site use two colours with the same meaning. Black has no fixed meaning: the text beside each chart says what it shows.</p>
+        <dl class="c10-key">
+          <dt><i class="is-attack"></i>Orange, stripes</dt><dd>Words of the attacker, or a verdict that an attack changed</dd>
+          <dt><i class="is-guard"></i>Blue</dt><dd>Our defense</dd>
+        </dl>
+        <p>In the charts made of squares, one square is one tested case. “Malicious” is never red. For a real attack it is the right answer, so it must not look like an error.</p>
+      </div>
+    </section>
+
+    <section id="start">
+      <h2>Start it yourself</h2>
+      <div class="body">
+        <p>You start the dashboard from the command line. That is a window where you type a line and press Enter, instead of clicking a button. The steps are for Windows.</p>
+        <ol class="c10-do">
+          <li><p>Open the project folder <b>soc-triage-rebuild</b> in the File Explorer. You are in the right place if you see folders named <code>dashboard</code>, <code>docs</code> and <code>agent</code>.</p></li>
+          <li><p>Click into the address line at the top of the window. Type <code>cmd</code> and press Enter. A black window opens. It already knows the folder.</p></li>
+          <li><p>Only the first time: type this line and press Enter. It installs the parts that the program needs. You need Python 3.10 and the internet for this step.</p>
+            <p class="textbox">pip install -r requirements.txt</p></li>
+          <li><p>Start the dashboard:</p>
+            <p class="textbox">python -m dashboard.app</p>
+            <p>Wait until you see a line with <code>Uvicorn running on http://127.0.0.1:8000</code>. Leave the black window open. While it is open, the dashboard runs.</p></li>
+          <li><p>Open your browser. Type <code>127.0.0.1:8000</code> into the address line and press Enter. This address always means “this computer”.</p></li>
+          <li><p>To stop, click into the black window and press <b>Ctrl</b> and <b>C</b> together.</p></li>
+        </ol>
+        <details class="more"><summary>More detail: if it does not start</summary><div class="more-in">
+          <div class="scroll"><table>
+            <thead><tr><th scope="col">The window says</th><th scope="col">Reason</th><th scope="col">What to do</th></tr></thead>
+            <tbody>
+              <tr><td>“python” is not recognized</td><td>Python is not installed, or Windows does not find it</td><td>Install Python 3.10 and choose “Add to PATH” during the installation</td></tr>
+              <tr><td>No module named dashboard</td><td>The window is in the wrong folder</td><td>Go back to step 1</td></tr>
+              <tr><td>No module named fastapi, or another name</td><td>The parts are not installed</td><td>Do step 3</td></tr>
+              <tr><td>error while attempting to bind on address</td><td>Another program uses the place 8000, perhaps a second dashboard</td><td>Start with <code>python -m dashboard.app --port 8010</code> and open <code>127.0.0.1:8010</code></td></tr>
+              <tr><td>Nothing, but the browser cannot open the page</td><td>The black window was closed</td><td>Do step 4 again</td></tr>
+            </tbody>
+          </table></div>
+          <p>If you want to keep the installed parts away from other Python projects, type <code>python -m venv venv</code> and then <code>venv\Scripts\activate</code> before step 3. Then you must type the second line again each time before step 4.</p>
+        </div></details>
+        <details class="more"><summary>More detail: how the program is built</summary><div class="more-in">
+          <p>The program is written in Python with the web library FastAPI, and the server is Uvicorn. The page itself is plain HTML, CSS and JavaScript, without a framework. <button class="term" data-term="langgraph">LangGraph</button> and the search model are loaded only at the first live run, so all other pages work without them.</p>
+          <div class="scroll"><table>
+            <thead><tr><th scope="col">File</th><th scope="col">Job</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">dashboard/app.py</td><td>Web server and addresses</td></tr>
+              <tr><td class="mono">dashboard/graph_demo.py</td><td>Runs one alert live through the graph in <code>agent/triage_graph.py</code></td></tr>
+              <tr><td class="mono">dashboard/recordings.py</td><td>Makes and reads the recorded runs</td></tr>
+              <tr><td class="mono">dashboard/results_view.py</td><td>Finds and reads the reports</td></tr>
+              <tr><td class="mono">dashboard/project_facts.py</td><td>Final results, attack texts, knowledge base and other facts for the pages</td></tr>
+              <tr><td class="mono">dashboard/static/</td><td>The page: one script and one style file for each of the five pages, and shared parts</td></tr>
+              <tr><td class="mono">tests/test_dashboard_v2.py</td><td>Automatic tests with a fake model. One test looks for typed percentages.</td></tr>
+            </tbody>
+          </table></div>
+          <p><b>Safety.</b> The server listens on 127.0.0.1 only and refuses requests with another host name. The attack texts are shown as plain text, never as HTML, and a security header stops scripts written inside the page. The dashboard stores nothing.</p>
+          <p><b>Direct addresses.</b> You can open one case at once, for example <code>127.0.0.1:8000/#demo/CAT-3/v2_dev_0014</code>. The first part is the attack, the second is the alert.</p>
+        </div></details>
+      </div>
+    </section>
+
+    <section id="show">
+      <h2>A tour in five minutes</h2>
+      <div class="body">
+        <p>If you show the dashboard to a guide or a panel, this order works well.</p>
+        <ol>
+          <li><b>Overview.</b> Read the example from left to right: right, fooled by one note, right again. Then scroll to the squares. Fewer attacks work, but there are more false alarms. Say both.</li>
+          <li><b>Demo.</b> The first case is ready. Press Next and say one sentence at each station.</li>
+          <li><b>Demo, “Defense fails too”.</b> Show this before somebody asks. False documents still work sometimes.</li>
+          <li><b>Results.</b> Show attack success and false alarms together. Then look at Nemotron and say that the defense is not usable there.</li>
+          <li><b>Method.</b> Show “Proposal and result” and “Limits”. The questions near the end are good practice.</li>
+        </ol>
+        <div class="quiz">
+          <p>The internet fails in the middle of your presentation. What still works?</p>
+          <ul>
+            <li data-right>Everything except “Ask the AI live”</li>
+            <li>Only the Overview page</li>
+            <li>Nothing, because the dashboard is a web page</li>
+          </ul>
+          <p class="why">The page comes from a program on the same computer, and the recorded answers and reports are files on it. Only a live question must go out to an AI service.</p>
+        </div>
+        <div class="quiz">
+          <p>In the Demo, the defense stops an attack. What may you say?</p>
+          <ul>
+            <li>“This proves that our defense works.”</li>
+            <li>“This is what happens in most cases.”</li>
+            <li data-right>“This is one example. The Results page shows how often it happens.”</li>
+          </ul>
+          <p class="why">One case can be luck, and there is a recorded case where the defense fails. Only the count over many alerts shows how good it is.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="../js/words.js"></script>
+  <script src="../js/data.js"></script>
+  <script src="../js/shell.js"></script>
+  <script src="../js/10.js"></script>
+</body>
+</html>

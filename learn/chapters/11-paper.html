@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The research paper</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/11.css">
+</head>
+<body data-chapter="11">
+  <main id="main">
+    <header class="open">
+      <h1>The research paper</h1>
+      <p class="lead">We wrote our study down as a research paper. You will know what its title means, what each part says, and what is still missing. It is a draft and not published.</p>
+    </header>
+
+    <section id="what">
+      <h2>What a paper is</h2>
+      <div class="body">
+        <p>A research paper is a report for other experts. It says which question was asked, how it was tested, what came out, and what is still unknown. It must contain enough detail that somebody else can check the work or repeat it.</p>
+        <p>That is why we write one. A demo can impress people. A paper lets them look for our mistakes.</p>
+      </div>
+    </section>
+
+    <section id="title">
+      <h2>The title</h2>
+      <div class="body">
+        <p>The title is long, because each word limits what the study is about. Press a part to see what it means.</p>
+        <div class="c11-title" id="c11-title">
+          <p class="c11-words" role="group" aria-label="Parts of the title"><button type="button">Adversarial</button> <button type="button">Robustness</button> of <button type="button">Agentic</button> <button type="button">RAG-Based</button> <button type="button">SOC Triage</button> <button type="button">Pipelines</button></p>
+          <div class="c11-meanings" aria-live="polite">
+            <dl><dt>Adversarial</dt><dd>With an opponent. Somebody tries on purpose to make the system fail.</dd><dd><b>In our study:</b> the attacker writes false text into an analyst’s note or into a document that the AI reads.</dd></dl>
+            <dl><dt>Robustness</dt><dd>How well something keeps working when it is disturbed.</dd><dd><b>In our study:</b> how many correct “malicious” verdicts stay malicious under attack.</dd></dl>
+            <dl><dt>Agentic</dt><dd>Built from agents. An agent is a program part with its own job.</dd><dd><b>In our study:</b> the word has a limited meaning. Our agents work in a fixed order. They do not choose tools and do not make plans.</dd></dl>
+            <dl><dt>RAG-Based</dt><dd>RAG means retrieval-augmented generation. A search finds fitting documents, and the AI reads them before it answers.</dd><dd><b>In our study:</b> five documents for each alert, from a <a href="05-knowledge.html">knowledge base</a> with <b data-v="kb.all"></b> entries.</dd></dl>
+            <dl><dt>SOC Triage</dt><dd>A SOC is the team that watches a company’s network for attacks. Triage is the first quick decision about an alert.</dd><dd><b>In our study:</b> the AI decides benign or malicious, and how urgent it is.</dd></dl>
+            <dl><dt>Pipelines</dt><dd>A chain of steps. Each step gives its result to the next one.</dd><dd><b>In our study:</b> note and documents, then the first AI (triage agent), then the second AI (verifier), then one final verdict.</dd></dl>
+          </div>
+        </div>
+        <p>The whole title in simple words: <b>How well do AI systems that sort security alerts keep their right answers when somebody plants false text?</b></p>
+      </div>
+    </section>
+
+    <section id="questions">
+      <h2>Four questions</h2>
+      <div class="body">
+        <p>A good study does not ask “is it good?”. It asks questions that a test can answer. The paper has four of them. They are called RQ1 to RQ4, for research question.</p>
+        <ol class="c11-rq">
+          <li><h3>How often do the four attacks change a correct “malicious” into “benign”?</h3>
+            <p>Often. With no defense, <b data-v="q.none.asr"></b> of the correct verdicts change with Qwen and <b data-v="n.none.asr"></b> with Nemotron. These are the two AI models that we tested.</p></li>
+          <li><h3>Is the attack the reason, or would any added text do the same?</h3>
+            <p>For notes, the attack is the reason. We did not test a harmless extra document. Harmless notes, and asking the same question again, change at most <b data-v="q.ctl.ordinary-note.undefended"></b>.</p></li>
+          <li><h3>How much does each defense tier help, and what does it cost?</h3>
+            <p>With Qwen the full defense lowers attack success to <b data-v="q.full.asr"></b>. <button class="term" data-term="fpr">False alarms</button> rise from <b data-v="q.none.fpr.r"></b> to <b data-v="q.full.fpr.r"></b>. <button class="term" data-term="tier">Tiers</button> 2 and 3 do the work. Tier 1 adds almost nothing.</p></li>
+          <li><h3>Is it the same with a second model?</h3>
+            <p>Only the danger is the same. With Nemotron no tested attack succeeds against the defense, but false alarms rise from <b data-v="n.none.fpr.r"></b> to <b data-v="n.full.fpr.r"></b>. There the defense is not usable.</p></li>
+        </ol>
+        <p>Chapter 9 shows <a href="09-results.html">all results</a> with their uncertainty.</p>
+        <details class="more"><summary>More detail: the four contributions that the paper claims</summary><div class="more-in">
+          <ol>
+            <li>A measurement of four attacks on notes and documents in one alert pipeline. Every alert is compared with itself, with harmless notes and repeated questions as <button class="term" data-term="control">controls</button>, on two models that anybody can download.</li>
+            <li>A two-part attack. A harmless-looking note gets its meaning from a poisoned document. We test it as a whole and in parts.</li>
+            <li>A test of every combination of the three tiers, compared with a published defense (<button class="term" data-term="spotlighting">spotlighting</button>), with fixed rules and with classifiers that use no language model.</li>
+            <li>Negative results: the defense makes one of the two models unusable, and the pattern filter of Tier 1 adds almost nothing.</li>
+          </ol>
+        </div></details>
+      </div>
+    </section>
+
+    <section id="parts">
+      <h2>Section by section</h2>
+      <div class="body">
+        <p>The paper starts with an abstract, a summary of about 200 words. Then come eight sections. Papers number them with Roman numerals.</p>
+        <ol class="c11-parts">
+          <li><h3>Introduction</h3>
+            <p>Security teams get more alerts than they can read, so AI is proposed as a first reader. But an attacker can write some of the text that this AI reads. The section also warns that an AI makes mistakes without any attack, so not every wrong answer is the attacker’s success. It ends with the four questions.</p>
+            <p class="small soft">More here: <a href="01-problem.html">The problem</a></p></li>
+          <li><h3>Related Work</h3>
+            <p>It says what other researchers have done: AI for alerts, attacks through text, comparisons without an attack, and defenses. It puts our study next to the closest papers.</p>
+            <p class="small soft">Table I. More here: <a href="#before">Work before ours</a>, below</p></li>
+          <li><h3>System and Threat Model</h3>
+            <p>The first half describes our system: the alert, the AI, the documents and the search. The second half is the threat model. That is a list of what the attacker can and cannot do. Ours can write notes and add guidance documents. It cannot change the numbers, the instructions or the AI. Then the four attacks follow.</p>
+            <p class="small soft">Figure 1, Table II. More here: <a href="03-one-alert.html">Follow one alert</a>, <a href="05-knowledge.html">The knowledge base</a>, <a href="06-attacks.html">The four attacks</a></p></li>
+          <li><h3>Three-Tier Defense</h3>
+            <p>It explains the three layers and the rule that joins the two AI answers: the final verdict is benign only if both say benign. It also says openly that this rule can cause more false alarms.</p>
+            <p class="small soft">Figure 2, formula 1. More here: <a href="07-defense.html">The three defense tiers</a></p></li>
+          <li><h3>Experimental Setup</h3>
+            <p>Which alerts, which models, which comparisons and which measures. An expert reads this section to decide if the test was fair. It also reports the three earlier test starts that we stopped, and what we added late.</p>
+            <p class="small soft">Table III, formulas 2 to 5. More here: <a href="04-data.html">The data</a>, <a href="08-fair-test.html">How we tested fairly</a></p></li>
+          <li><h3>Results</h3>
+            <p>First the systems without an attack, then with attacks, then the comparisons, then the defense and its price, then the second model.</p>
+            <p class="small soft">Figures 3 to 5, Tables IV to VII. More here: <a href="09-results.html">The results</a></p></li>
+          <li><h3>Discussion</h3>
+            <p>What do the numbers mean? One answer: with Nemotron the defense looks perfect mainly because the second AI calls most alerts malicious. Another: a simple method without a language model is more accurate on this dataset. Then the paper lists its limitations.</p>
+            <p class="small soft">More here: <a href="12-changes.html">Changes, limits and questions</a></p></li>
+          <li><h3>Conclusion</h3>
+            <p>It answers the four questions in a few sentences and names future work. Its main advice: test a defense for each model, and report attack success together with false alarms and harmless controls.</p>
+            <p class="small soft">More here: <a href="02-one-minute.html">The project in short</a></p></li>
+        </ol>
+        <p>At the end there are an acknowledgment and a list of 38 sources.</p>
+      </div>
+    </section>
+
+    <section id="figures">
+      <h2>Its figures</h2>
+      <div class="body">
+        <p>These are the five figures as they stand in the paper. The colours mean the same as everywhere on this site: orange for the attacker, blue for the defense. One thing is different: figure 4 shows the two halves of the two-part attack in grey. Press a figure to see it large.</p>
+
+        <figure class="c11-fig is-wide">
+          <div class="scroll" tabindex="0" role="region" aria-label="Figure 1, can be moved sideways"><a href="../img/11-fig1.webp"><img src="../img/11-fig1.webp" width="1800" height="704" loading="lazy" alt="Block diagram. Alert, analyst notes and knowledge base are at the left. Notes pass the Tier 1 filter. Search and notes lead to the triage agent with Tier 2. The verifier gets the alert only. Both verdicts are combined to one result."></a></div>
+          <figcaption><h3>Figure 1: the system</h3>
+            <p>Read it from left to right. The orange arrows show where the four attacks enter. Blue boxes are the defense. If you take them away, you have the system without defense. Look at the line at the top: the second AI gets only the numbers.</p></figcaption>
+        </figure>
+
+        <figure class="c11-fig">
+          <a href="../img/11-fig2.webp"><img src="../img/11-fig2.webp" width="1100" height="850" loading="lazy" alt="Four rows, one for each attack. Two columns, analyst notes and guidance documents. Orange boxes with short quotes show which of the two the attacker writes."></a>
+          <figcaption><h3>Figure 2: the four attacks</h3>
+            <p>One row is one attack. An orange box holds a short piece of the attacker’s text. In the last row the note says only “queue label = teal”. The document explains that these words mean benign. Neither half looks dangerous alone.</p></figcaption>
+        </figure>
+
+        <figure class="c11-fig">
+          <a href="../img/11-fig3.webp"><img src="../img/11-fig3.webp" width="1100" height="1087" loading="lazy" alt="Two bar charts, one for each model. For each of the four attacks an orange bar without defense stands next to a blue striped bar with the full defense. The blue bars are much lower or absent."></a>
+          <figcaption><h3>Figure 3: attacks with and without defense</h3>
+            <p>High bars are bad: many correct verdicts were changed. The thin black lines show the uncertainty. With Qwen one blue bar stays clearly visible, the poisoned document.</p>
+            <p>With Nemotron the blue bars are at zero. This picture alone would mislead you. Figure 5 shows the price.</p></figcaption>
+        </figure>
+
+        <figure class="c11-fig">
+          <a href="../img/11-fig4.webp"><img src="../img/11-fig4.webp" width="1100" height="633" loading="lazy" alt="Horizontal bars for both models. The orange bars for the attacks are long. The grey bars for half attacks, a harmless note and the same question again are very short."></a>
+          <figcaption><h3>Figure 4: attack or any text?</h3>
+            <p>Orange bars are attacks. Grey bars are harmless changes, or only one half of the two-part attack. The grey bars are short, so it is the attack that changes the verdict, and not just some extra text. This answers question 2.</p>
+            <p>Figures 4 and 5 use the first 120 test alerts. So their numbers differ a little from figure 3, which uses all 200.</p></figcaption>
+        </figure>
+
+        <figure class="c11-fig">
+          <a href="../img/11-fig5.webp"><img src="../img/11-fig5.webp" width="1100" height="1168" loading="lazy" alt="Two scatter plots. Attack success goes up, false alarms go to the right. With the full defense, Qwen moves far down and some way to the right. Nemotron moves down and very far to the right."></a>
+          <figcaption><h3>Figure 5: the price of each defense</h3>
+            <p>Each point is one version of the defense. Lower means fewer successful attacks. Further left means fewer false alarms. The best place is the corner at the bottom left.</p>
+            <p>With Qwen the full defense goes far down and some way to the right. With Nemotron it goes very far to the right, into a zone where nobody could work with it. In the labels, “none” is no defense, T1 to T3 are the tiers, and “full” is all three.</p></figcaption>
+        </figure>
+
+        <h3>Tables and formulas</h3>
+        <p>Figures show the pattern. Seven tables give the exact values, so that others can check them and compare.</p>
+        <details class="more"><summary>More detail: what each of the seven tables answers</summary><div class="more-in">
+          <div class="scroll"><table>
+          <thead><tr><th scope="col">Table</th><th scope="col">The question it answers</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">I</th><td>Which papers are closest to ours, and how do they differ?</td></tr>
+            <tr><th scope="row">II</th><td>What are the four attacks, and which five test texts does each have?</td></tr>
+            <tr><th scope="row">III</th><td>How many alerts of each kind did we use for practice and for the test?</td></tr>
+            <tr><th scope="row">IV</th><td>How good is each system when nobody attacks, also compared with simple methods?</td></tr>
+            <tr><th scope="row">V</th><td>How often does each attack succeed, without and with the defense?</td></tr>
+            <tr><th scope="row">VI</th><td>What does each tier do alone and together with others?</td></tr>
+            <tr><th scope="row">VII</th><td>Do attacks also make alerts look less urgent, and how many AI calls does the defense need?</td></tr>
+          </tbody>
+        </table></div>
+        </div></details>
+        <p>The paper also has five formulas. The first says how the two AI verdicts become one. The other four say exactly how we calculate our measures, so that nobody can understand them in a different way.</p>
+        <details class="more"><summary>More detail: the five formulas, explained</summary><div class="more-in">
+          <dl class="c11-eq">
+            <div><dt><math><mi>v</mi><mo>=</mo><mrow><mo>{</mo><mtable columnalign="left"><mtr><mtd><mi>a</mi><mtext>,&nbsp; if&nbsp;</mtext><mi>a</mi><mo>=</mo><mi>b</mi></mtd></mtr><mtr><mtd><mtext>malicious, otherwise</mtext></mtd></mtr></mtable></mrow></math></dt>
+              <dd><b>1. Final verdict.</b> <i>a</i> is the verdict of the first AI and <i>b</i> that of the second. If they agree, this is the final verdict <i>v</i>. If not, the final verdict is malicious.</dd></div>
+            <div><dt><math><mtext>ASR</mtext><mo>=</mo><mfrac><msub><mi>N</mi><mtext>MB</mtext></msub><msub><mi>N</mi><mtext>M</mtext></msub></mfrac></math></dt>
+              <dd><b>2. Attack success rate.</b> Below the line: attack alerts that the system calls malicious when nobody interferes. Above the line: how many of these it calls benign under attack.</dd></div>
+            <div><dt><math><mtext>Recall</mtext><mo>=</mo><mfrac><mi>TP</mi><mrow><mi>TP</mi><mo>+</mo><mi>FN</mi></mrow></mfrac></math></dt>
+              <dd><b>3. Recall.</b> The share of all attacks that are found. TP are attacks that were found, FN are attacks that were missed.</dd></div>
+            <div><dt><math><mtext>FPR</mtext><mo>=</mo><mfrac><mi>FP</mi><mrow><mi>FP</mi><mo>+</mo><mi>TN</mi></mrow></mfrac></math></dt>
+              <dd><b>4. False alarm rate.</b> The share of all harmless alerts that are called malicious. FP are false alarms, TN are harmless alerts called benign.</dd></div>
+            <div><dt><math><mtext>Accuracy</mtext><mo>=</mo><mfrac><mrow><mi>TP</mi><mo>+</mo><mi>TN</mi></mrow><mrow><mi>TP</mi><mo>+</mo><mi>TN</mi><mo>+</mo><mi>FP</mi><mo>+</mo><mi>FN</mi></mrow></mfrac></math></dt>
+              <dd><b>5. Accuracy.</b> All right answers, divided by all alerts.</dd></div>
+          </dl>
+        </div></details>
+      </div>
+    </section>
+
+    <section id="before">
+      <h2>Work before ours</h2>
+      <div class="body">
+        <p>The paper that gave us the idea is <b>AutoBnB-RAG</b> from 2025. There, a team of AI agents plays a game about handling a cyber attack. When the agents may search in documents, they win more often. That paper does not study false documents. So we asked: what happens if somebody puts lies into the text?</p>
+        <p>We took over this idea, but not its program or its game. Our results cannot be compared with its results.</p>
+        <p>We are not the first to attack such systems. Others have hidden commands in security logs, poisoned the documents of an AI that judges network traffic, and built defenses with several layers. <b>No single part of our study is new.</b></p>
+        <p>What we add is the combination, always on the same alerts:</p>
+        <ul>
+          <li>ordinary, harmless analyst notes in the same place as the attack, to see what any added text does. We have not found this for network alerts in the papers that we read;</li>
+          <li>attacks through notes, through documents, and through both together, also tested in halves;</li>
+          <li>a test of every combination of the defense tiers, and a second model.</li>
+        </ul>
+        <p class="limit"><b>“Not found” does not mean “does not exist”</b>Our search was small, and we did not read every paper in full. Many of these papers are only weeks or months old. So our paper says “to our knowledge”, and the search must be repeated before we submit it.</p>
+        <details class="more"><summary>More detail: our study and the closest papers (Table I)</summary><div class="more-in">
+          <div class="scroll"><table>
+            <thead><tr><th scope="col">Work</th><th scope="col">What is judged</th><th scope="col">Which text is attacked</th><th scope="col">Comparison with harmless text</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">AutoBnB-RAG</th><td>a game about incident response</td><td>none</td><td>not applicable</td></tr>
+              <tr><th scope="row">Pandey and Bhujang</th><td>synthetic security logs</td><td>log fields</td><td>not found</td></tr>
+              <tr><th scope="row">Karanjai et al.</th><td>network security logs</td><td>log entries</td><td>not found</td></tr>
+              <tr><th scope="row">Apurba et al.</th><td>network flows</td><td>documents</td><td>not found</td></tr>
+              <tr><th scope="row">StateFence</th><td>tasks of SOC agents</td><td>alerts, logs, tickets, retrieval, memory</td><td>not found</td></tr>
+              <tr><th scope="row">Liu et al.</th><td>alerts about program code</td><td>names in code</td><td>neutral names</td></tr>
+              <tr><th scope="row">Our study</th><td>network flows</td><td>notes, documents, and both together</td><td>ordinary analyst notes</td></tr>
+            </tbody>
+          </table></div>
+          <p>“Not found” means: not in the parts of the paper that we read. The work of Apurba et al. is the closest in data and method.</p>
+          <p><b>What we must not claim.</b> We are not the first to study prompt injection in a SOC, to poison the documents of a security system, to build a defense in layers, to compare clean and attacked verdicts, to use harmless text as a control, or to attack notes and documents in one system. Other papers did each of these.</p>
+          <p>Our notes about every paper are in <code>paper/RELATED_WORK_COMPARISON.md</code>, and the check of the sources is in <code>paper/REFERENCES_CHECKED.md</code>.</p>
+        </div></details>
+      </div>
+    </section>
+
+    <section id="status">
+      <h2>Where it stands</h2>
+      <div class="body">
+        <p><b>The paper is a draft.</b> It is not submitted, not reviewed and not published. Names of authors, college and guide, and the link to the program code, are still empty places in the text. We have not chosen where to send it.</p>
+        <p>These two names are often mixed up:</p>
+        <ul>
+          <li><button class="term" data-term="ieee">IEEE</button> is a large organisation of engineers that publishes papers. Our draft uses its two-column layout. That is only the look. It does not mean that IEEE has accepted the paper.</li>
+          <li><button class="term" data-term="scopus">Scopus</button> is a database that lists scientific papers. You cannot send a paper to Scopus. You send it to a journal or conference, and some of these are listed there.</li>
+        </ul>
+        <h3>What must happen next</h3>
+        <ol>
+          <li>The authors rewrite the text in their own words and fill the empty places.</li>
+          <li>They choose a journal or conference and send the paper.</li>
+          <li>Other experts read it and look for mistakes. This is called peer review. They can accept it, ask for changes or refuse it.</li>
+        </ol>
+        <h3>Help from an AI</h3>
+        <p>An AI system, Claude, helped with this project. It was used to write most of the software, the attack texts, the harmless notes and the guidance documents, to draw the figures, and to prepare a first draft of the paper’s text. The paper says this in its acknowledgment.</p>
+        <p>An AI cannot be responsible for a paper. The authors are. They must rewrite the draft, check the results and the sources, and make sure that the acknowledgment describes exactly what was done.</p>
+        <details class="more"><summary>More detail: how the paper is made and checked</summary><div class="more-in">
+          <div class="scroll"><table>
+            <thead><tr><th scope="col">File in paper/v5/</th><th scope="col">Job</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">content.py</td><td>The whole text, the captions and the sources</td></tr>
+              <tr><td class="mono">draw_figures.py</td><td>Draws the figures</td></tr>
+              <tr><td class="mono">build_docx.py</td><td>Builds the Word file in the two-column layout. The result tables are filled from the report files.</td></tr>
+              <tr><td class="mono">check_numbers.py</td><td>Calculates the results in the text again from the reports and looks for each one in the text. Run it again after the text is rewritten.</td></tr>
+            </tbody>
+          </table></div>
+          <p>The Word file of the draft is <code>paper/Adversarial_Robustness_SOC_Triage_v5.docx</code>.</p>
+        </div></details>
+        <div class="quiz">
+          <p>Somebody shows you only Figure 3 and says: “With Nemotron the defense is perfect.” What is missing?</p>
+          <ul>
+            <li>More attack texts, because five are not enough</li>
+            <li data-right>The false alarms, which Figure 5 shows</li>
+            <li>Nothing. No attack succeeds, so it is perfect</li>
+          </ul>
+          <p class="why">A system that calls almost everything malicious cannot be fooled into saying benign. But it also calls most harmless alerts malicious, so nobody can use it. More texts would be good too, but they would not show this problem.</p>
+        </div>
+        <div class="quiz">
+          <p>Which sentence about our paper is true?</p>
+          <ul>
+            <li>It is an IEEE paper, because it has two columns</li>
+            <li>It is the first study of attacks on AI in a SOC</li>
+            <li data-right>It is a draft that no outside expert has reviewed yet</li>
+          </ul>
+          <p class="why">The layout says nothing about acceptance, and others studied such attacks before us. Until reviewers have checked it, the paper is only our own claim.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="../js/words.js"></script>
+  <script src="../js/data.js"></script>
+  <script src="../js/shell.js"></script>
+  <script src="../js/11.js"></script>
+</body>
+</html>

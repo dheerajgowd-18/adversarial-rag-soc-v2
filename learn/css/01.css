@@ -1,0 +1,9 @@
+/* the desk: one alert at a time, then all five side by side */
+.c1-desk { display: grid; gap: var(--s5); }
+.c1-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s4); }
+.c1-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s6); }
+.c1-desk .kv { grid-template-columns: 1fr auto; } .c1-desk .kv dd { font-weight: 560; text-align: right; }
+.c1-act { display: flex; flex-wrap: wrap; gap: var(--s3); align-content: start; } .c1-act p { flex: 1 0 100%; }
+.c1-desk table { min-width: 41rem; } .c1-desk tr > :first-child { padding-left: var(--s2); } .c1-desk .c1-pair { background: var(--quiet); }
+.c1-prompt { margin: 0; }
+@media (max-width: 860px) { .c1-split { grid-template-columns: 1fr; gap: var(--s5); } .c1-desk .kv { gap: .5rem var(--s4); } .c1-desk .kv dd { margin: 0; } .c1-act { min-height: 11.5rem; } }

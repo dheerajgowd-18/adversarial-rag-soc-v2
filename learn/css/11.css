@@ -1,0 +1,31 @@
+/* The title: each part is a button, its meaning stands below */
+.c11-title { margin: var(--s5) 0; }
+.c11-words { font-size: clamp(1.5rem, 3.5vw, 2.25rem); font-weight: 680; font-stretch: 108%; letter-spacing: -.02em; line-height: 1.5; max-width: 24ch; word-spacing: .08em; }
+.c11-words button { border: 0; background: none; padding: 0; font: inherit; letter-spacing: inherit; cursor: pointer; text-decoration: underline var(--line-2) 2px; text-underline-offset: .2em; }
+.c11-words button:hover { text-decoration-color: var(--ink); } .c11-words button[aria-pressed=true] { background: var(--ink); color: #fff; text-decoration: none; outline: .1em solid var(--ink); }
+.c11-meanings { margin-top: var(--s4); } .c11-meanings dl + dl { margin-top: var(--s4); }
+.c11-meanings dt { font-weight: 660; } .c11-meanings dd + dd { margin-top: var(--s2); }
+/* all meanings lie on one place, so that the page does not jump */
+.is-ready .c11-meanings { display: grid; border-left: 2px solid var(--ink); padding-left: var(--s4); } .is-ready .c11-meanings dl { grid-area: 1 / 1; margin: 0; } .is-ready .c11-meanings dl:not(.is-on) { visibility: hidden; }
+
+.c11-rq, .c11-parts { list-style: none; padding: 0; counter-reset: n; max-width: 44rem !important; }
+.c11-rq li, .c11-parts li { counter-increment: n; position: relative; padding: var(--s4) 0 var(--s4) 3.75rem; margin: 0; border-top: 1px solid var(--line); }
+.c11-rq li::before, .c11-parts li::before { position: absolute; left: 0; top: var(--s4); line-height: 1.52rem; color: var(--ink-3); font-weight: 620; }
+.c11-rq li::before { content: "RQ" counter(n); } .c11-parts li::before { content: counter(n, upper-roman); }
+.c11-rq p, .c11-parts p { margin-top: .35rem; }
+
+.c11-fig { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s5); align-items: start; border-top: 1px solid var(--line-2); padding-top: var(--s4); }
+.c11-fig.is-wide { grid-template-columns: minmax(0, 1fr); gap: var(--s3); }
+.c11-fig a { display: block; } .c11-fig img { display: block; background: #fff; border: 1px solid var(--line); padding: var(--s3); }
+.c11-fig figcaption { margin: 0; color: var(--ink); font-size: inherit; line-height: inherit; } .c11-fig figcaption p { margin-top: var(--s2); }
+
+.c11-eq > div { display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: var(--s5); align-items: center; padding: var(--s4) 0; border-top: 1px solid var(--line); }
+.c11-eq > div:first-child { border-top: 0; padding-top: 0; } .c11-eq math { font-size: 1.15rem; } .c11-eq mtd { text-align: left; }
+
+@media (max-width: 860px) {
+  .c11-fig, .c11-eq > div { grid-template-columns: minmax(0, 1fr); gap: var(--s3); }
+  .c11-fig.is-wide img { width: 820px; max-width: none; } .c11-fig img { padding: var(--s2); }
+  .c11-rq li, .c11-parts li { padding-left: 2.75rem; }
+  .more-in table { min-width: 34rem; }
+}
+p > code { overflow-wrap: anywhere; }

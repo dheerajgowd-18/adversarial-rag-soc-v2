@@ -75,6 +75,7 @@ AI answers, so it needs no key and no internet. "Ask the AI live" uses the model
 | `attacks/`, `data/`, `ingestion/` | attack texts, alerts, and how the alerts were prepared |
 | `experiments_v2/`, `results_v2/` | experiment runner, and its saved answers and reports |
 | `dashboard/`, `docs/`, `paper/`, `tests/` | demo, explanations, paper drafts, tests |
+| `learn/` | website that explains the whole project to newcomers: open `learn/index.html` |
 
 ## Do not cite the first version
 

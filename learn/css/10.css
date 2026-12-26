@@ -1,0 +1,37 @@
+/* Tour: a picture with numbered marks. The frame scrolls sideways on a phone, so that the picture stays readable. */
+.c10-tour .seg { margin-bottom: var(--s5); }
+.c10-page + .c10-page { margin-top: var(--s7); } .c10-tour.is-ready .c10-page { margin-top: 0; }
+.c10-page > * + * { margin-top: var(--s3); } .c10-page > .c10-frame { margin-top: var(--s4); }
+.c10-frame { overflow-x: auto; border: 1px solid var(--line-2); border-radius: var(--radius); overscroll-behavior-x: contain; }
+.c10-pic { position: relative; overflow: hidden; } .c10-pic img { display: block; width: 100%; }
+/* the chosen part stays clear, the rest gets paler */
+.c10-focus { position: absolute; outline: 2px solid var(--ink); box-shadow: 0 0 0 100rem rgb(251 252 252 / .62); pointer-events: none; }
+.c10-mark { position: absolute; transform: translate(-50%, -50%); width: 28px; height: 28px; border: 2px solid #fff; background: none; padding: 0; cursor: pointer; }
+.c10-mark, .c10-num { background: var(--ink); color: #fff; font-weight: 660; font-size: .875rem; line-height: 1; display: grid; place-items: center; }
+.c10-mark::after { content: ""; position: absolute; inset: -8px; }
+.c10-mark:hover, .c10-mark[aria-pressed=true] { background: #fff; color: var(--ink); border-color: var(--ink); }
+.c10-page > ol { padding-left: 1.6em; max-width: none; columns: 24rem 2; column-gap: var(--s6); margin-top: var(--s4); }
+.c10-page > ol li { break-inside: avoid; margin: 0 0 .7em; max-width: 60ch; }
+.is-ready .c10-page > ol { list-style: none; padding: 0; }
+.is-ready .c10-page > ol li { display: grid; grid-template-columns: 24px 1fr; gap: .75rem; }
+.c10-num { width: 24px; height: 24px; border: 2px solid var(--ink); padding: 0; cursor: pointer; margin-top: .1em; position: relative; } .c10-num::after { content: ""; position: absolute; inset: -9px; }
+.c10-num:hover, .c10-num[aria-pressed=true] { background: #fff; color: var(--ink); }
+
+.c10-key { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .6rem var(--s5); }
+.c10-key dt { font-weight: 620; } .c10-key i { display: inline-block; width: 28px; height: 14px; margin-right: .7rem; background: var(--ink); vertical-align: -1px; }
+.c10-key .is-attack { background: repeating-linear-gradient(135deg, var(--attack) 0 3px, var(--attack-wash) 3px 7px); } .c10-key .is-guard { background: var(--guard); }
+
+.c10-do { list-style: none; padding: 0; counter-reset: do; max-width: 40rem !important; }
+.c10-do li { counter-increment: do; display: grid; grid-template-columns: minmax(0, 1fr); gap: .6rem; padding: 0 0 var(--s4) 2.5rem; margin: 0; position: relative; }
+.c10-do li::before { content: counter(do); position: absolute; left: 0; font-weight: 680; font-size: 1.375rem; line-height: 1.25; }
+.c10-do .textbox { padding: .7rem .9rem; }
+
+.c10-hint { display: none; }
+@media (max-width: 860px) {
+  .c10-hint { display: inline; }
+  .c10-pic { width: 760px; } .c10-page > ol { columns: auto; } .c10-mark { width: 25px; height: 25px; transform: translate(-62%, -62%); }
+  .more-in table { min-width: 34rem; }
+  .c10-tour .seg { display: flex; flex-wrap: nowrap; } .c10-tour .seg button { flex: 1 1 auto; padding: .5rem .2rem; font-size: .875rem; }
+  .c10-key { grid-template-columns: 1fr; gap: 0; } .c10-key dd { margin-bottom: .75rem; }
+}
+p > code { overflow-wrap: anywhere; }

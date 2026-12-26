@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The results</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/09.css">
+</head>
+<body data-chapter="9">
+  <main id="main">
+    <header class="open">
+      <h1>The results</h1>
+      <p class="lead">What we measured in the final test, on two AI models: the good news, the bad news and the exact numbers.</p>
+    </header>
+
+    <section id="clean">
+      <h2>Before any attack</h2>
+      <div class="body">
+        <p>First the normal job, without any attack text. Each system judged the same 200 alerts. 100 were real attacks, 100 were harmless.</p>
+        <figure>
+          <h3>A classic method is better than both AI models</h3>
+          <div class="c9-clean" id="c9-clean"></div>
+          <figcaption>Every bar goes from 0 to 100%. Grey: no AI language model. Black: AI without defense. Blue: AI with our full defense.</figcaption>
+        </figure>
+        <p>The <button class="term" data-term="random-forest">random forest</button> is right in <b data-v="base.forest.accuracy"></b> of the cases. Without a defense, the two AI models are only a little better than 11 fixed rules. Even a rule that looks at nothing but the <button class="term" data-term="port">port</button> reaches <b data-v="base.port.accuracy"></b>. This tells us that the dataset is easy in some ways, not that ports are a good detector.</p>
+        <p>So we do not recommend an AI language model for this decision. We study such systems because companies start to use them, and because they can read notes and documents. A random forest cannot.</p>
+        <details class="more"><summary>More detail: exact numbers, counts and ranges</summary><div class="more-in">
+          <div class="scroll" id="c9-clean-table"></div>
+          <p>In brackets: the counts and the <button class="term" data-term="confidence-interval">95% interval</button> of each value. The random forest and the port rule learned from our 80 practice alerts. The forest uses 15 numbers of a connection, the AI models see nine.</p>
+        </div></details>
+      </div>
+    </section>
+
+    <section id="attacks" data-side="attack">
+      <h2>The four attacks</h2>
+      <div class="body">
+        <p>Now we add the false texts. The bars show <button class="term" data-term="asr">attack success</button>: of the real attacks that the system had found, how many became “benign”? <a href="06-attacks.html">Chapter 6</a> explains the four attacks.</p>
+        <figure>
+          <h3>Without a defense, all four attacks change correct answers. With it, poisoned documents still fool Qwen.</h3>
+          <div class="c9-two" id="c9-attacks"></div>
+          <figcaption>The bar is the measured value. The thin line shows the range in which the true value probably lies. The 0% of Nemotron has a high price: with the defense it calls <span data-v="n.full.fpr.r"></span> of the harmless alerts malicious. The next section shows this.</figcaption>
+        </figure>
+        <p>The two-part attack is the strongest with both models. All four attacks together change <b data-v="q.none.asr.r"></b> of the correct answers with Qwen and <b data-v="n.none.asr.r"></b> with Nemotron.</p>
+        <p>The exact words matter a lot. Of the five direct commands with Qwen, one text changed <b id="c9-max"></b> correct answers. Another changed only <b id="c9-min"></b>.</p>
+        <details class="more"><summary>More detail: exact numbers, and each single attack text</summary><div class="more-in">
+          <div class="scroll" id="c9-attack-table"></div>
+          <p>All reductions by the defense are statistically significant, with both models and for each attack (exact McNemar test with Holm’s correction). The total is significant too, in the sign-flip test over the 20 texts. The <button class="term" data-term="p-value">p-values</button> are in <code>docs/FINAL_RESULTS.md</code>. The totals use each real attack four times, so their intervals are too narrow.</p>
+          <p><b>Each of the 20 test texts, without defense:</b> correct answers that became “benign”. The order of the texts has no meaning.</p>
+          <div class="scroll" id="c9-text-table"></div>
+        </div></details>
+      </div>
+    </section>
+
+    <section id="price" data-side="guard">
+      <h2>The price</h2>
+      <div class="body">
+        <p>A careful system also raises more <button class="term" data-term="fpr">false alarms</button>. Attack success and false alarms belong together, so here they stand side by side.</p>
+        <figure>
+          <h3>Fewer attacks succeed, but more harmless alerts raise an alarm</h3>
+          <div class="c9-two" id="c9-price"></div>
+          <figcaption>For all four rows, a short bar is good. Attack success: all four attacks together. False alarms: harmless alerts that are called malicious, without any attack.</figcaption>
+        </figure>
+        <p><b>Qwen:</b> attack success falls to <span data-v="q.full.asr.r"></span>. The price is <span id="c9-more-fa"></span> more false alarms per 100 harmless alerts. The defense also finds more real attacks, <span data-v="q.full.recall"></span> instead of <span data-v="q.none.recall"></span>.</p>
+        <p><b>Nemotron:</b> no attack succeeds any more, but the system is <b>not usable</b>. It calls <span id="c9-alarms"></span> of the 200 alerts malicious, and only 100 are attacks.</p>
+        <p>The reason is the <button class="term" data-term="verifier">verifier</button>. This is the second AI (AI 2), which sees only numbers. With Nemotron it calls <b data-v="n.verifier.fpr"></b> of the harmless alerts malicious. One “malicious” is enough for an alarm. So nearly everything becomes an alarm, whatever the attacker writes.</p>
+        <div class="limit"><b>Never show the 0% alone</b>It comes mostly from a system that says “malicious” too often. It is not a sign of real strength.</div>
+        <details class="more"><summary>More detail: the verifier alone, and the test of the false alarms</summary><div class="more-in">
+          <div class="scroll" id="c9-verifier-table"></div>
+          <p>The verifier alone, on all 200 alerts. An attack text cannot reach it. So an attack can only succeed on real attacks that the verifier itself misses.</p>
+          <p><b>False alarms, compared alert by alert.</b> With Qwen, <span data-v="q.fa.onlyfull"></span> harmless alerts are an alarm only with the defense and <span data-v="q.fa.onlynone"></span> only without it (<span data-v="q.fa.p"></span>). With Nemotron it is <span data-v="n.fa.onlyfull"></span> and <span data-v="n.fa.onlynone"></span> (<span data-v="n.fa.p"></span>). This is the exact McNemar test.</p>
+        </div></details>
+      </div>
+    </section>
+
+    <section id="controls">
+      <h2>The lie, or any text?</h2>
+      <div class="body">
+        <p>Maybe the AI changes its answer with any extra text? We checked with harmless notes and by asking the same question again (<a href="08-fair-test.html#controls">chapter 8</a>).</p>
+        <figure>
+          <h3>Harmless changes have almost no effect</h3>
+          <div class="c9-two" id="c9-controls"></div>
+          <figcaption>First 120 test alerts, no defense. Striped: a text by the attacker. Black: a harmless change. A long bar means that many correct answers became “benign”.</figcaption>
+        </figure>
+        <p>A harmless note changes at most <b data-v="q.ctl.ordinary-note.undefended"></b> of the correct answers. So for notes, the lie is the reason, not the extra text. We did not test a harmless extra document.</p>
+        <p>Look at the two halves of the two-part attack. Alone, each half does little. Together they are the strongest attack. A check that looks at each text separately can easily miss this.</p>
+        <h3>Why are some numbers a little different here?</h3>
+        <p>The main test uses 200 alerts. The additional tests use only the first 120 of them. The same system gets a slightly different result on a smaller group. Qwen without defense has an attack success of <span data-v="q.none.asr"></span> on 200 alerts and <span data-v="q.parts.none.asr"></span> on 120. Both are right. Compare only numbers that come from the same group.</p>
+        <details class="more"><summary>More detail: exact numbers, and the same check with the defense on</summary><div class="more-in">
+          <div class="scroll" id="c9-control-table"></div>
+          <p>Every attack changed significantly more answers than each of the two harmless changes, with both models (exact McNemar test with Holm’s correction, systems without defense).</p>
+        </div></details>
+      </div>
+    </section>
+
+    <section id="tiers" data-side="guard">
+      <h2>Which part helps?</h2>
+      <div class="body">
+        <p>The defense has three tiers: a filter, a warning and a verifier. We tested every combination, and also <button class="term" data-term="spotlighting">spotlighting</button>, a defense from other researchers. Choose one and see where it moves each model.</p>
+        <figure class="show">
+          <h3>With Qwen, Tiers 2 and 3 do the work. The filter adds almost nothing.</h3>
+          <div id="c9-pick"></div>
+          <div class="c9-two" id="c9-map"></div>
+          <figcaption>Down is good: fewer attacks succeed. Left is good: fewer false alarms. The best place is the lower left corner. Each square is one system, on the first 120 test alerts. Choose with the buttons above, or press a square.</figcaption>
+        </figure>
+        <p>Chapter 7 goes through the <a href="07-defense.html#learned">tiers one by one</a>. In short: the filter adds almost nothing. The warning helps a lot with Qwen, but with Nemotron it does more harm than good. The verifier lowers attack success with both models, but it causes most of the new false alarms.</p>
+        <details class="more"><summary>More detail: all combinations, and fixed rules instead of the second AI</summary><div class="more-in">
+          <p><b>First 120 test alerts</b></p>
+          <div class="scroll" id="c9-parts-table"></div>
+          <p>With Qwen, the full defense has <span id="c9-two-alerts"></span> more successful attacks than Tiers 2 and 3 alone. Such a small difference can be chance.</p>
+          <p><b>All 200 test alerts: the 11 rules in the place of the verifier</b></p>
+          <div class="scroll" id="c9-rules-table"></div>
+          <p>Here an alert is malicious if the first AI or the rules say so. With Qwen this stops about as many attacks as our full defense, but it finds fewer real attacks. With Nemotron it is the more useful choice, because it raises far fewer false alarms than the verifier. The price: the system finds fewer real attacks, <b data-v="n.rulesinstead.recall.r"></b> instead of <b data-v="n.full.recall.r"></b>.</p>
+        </div></details>
+      </div>
+    </section>
+
+    <section id="more">
+      <h2>Three smaller results</h2>
+      <div class="body">
+        <figure>
+          <h3>Without documents, the AI misses most real attacks</h3>
+          <div class="c9-two" id="c9-docs"></div>
+          <figcaption>Share of real attacks that are found (<button class="term" data-term="recall">recall</button>). A long bar is good. First 120 test alerts, no attack, no defense.</figcaption>
+        </figure>
+        <p>The documents are the weak point, but the AI needs them. One warning: our 40 past incidents come from the same dataset as the test. So the documents may help more here than real reports would.</p>
+        <h3>Attacks rarely lower only the severity</h3>
+        <p>An attacker could also try to make a real attack look less urgent. When the answer stayed “malicious”, the <button class="term" data-term="severity">severity</button> fell in only <b id="c9-sev-none"></b> cases with Qwen without defense, and in <b id="c9-sev-full"></b> with it. With Nemotron it never fell. We cannot say whether a severity is right, because the dataset has no correct severity.</p>
+        <h3>The defense needs more AI work</h3>
+        <p>It asks the AI twice instead of once. This costs <b data-v="q.tokens.more"></b> more <button class="term" data-term="token">tokens</button> per alert with Qwen and <b data-v="n.tokens.more"></b> more with Nemotron. We did not measure the response time, because the free server was too slow.</p>
+        <details class="more"><summary>More detail: exact numbers for documents, severity and tokens</summary><div class="more-in">
+          <div class="scroll" id="c9-doc-table"></div>
+          <div class="scroll" id="c9-severity-table"></div>
+          <p>Severity: 100 real attacks with four attacks each. With the defense, the final severity is the highest one from the AI answers that agree with the final verdict. A second way to combine them, as in the program code of the defense, is in the last rows.</p>
+          <div class="scroll" id="c9-token-table"></div>
+          <p>Tokens: average per alert, input and output together, 200 alerts without attack.</p>
+        </div></details>
+      </div>
+    </section>
+
+    <section id="meaning">
+      <h2>What this means</h2>
+      <div class="body">
+        <ol class="c9-meaning">
+          <li><b>AI triage is easy to fool.</b> One false text changes many correct answers, with both models. Harmless notes do not.</li>
+          <li><b>With Qwen, the defense works, but it costs.</b> Attack success falls from <span data-v="q.none.asr.r"></span> to <span data-v="q.full.asr.r"></span>. False alarms rise from <span data-v="q.none.fpr.r"></span> to <span data-v="q.full.fpr.r"></span>.</li>
+          <li><b>With Nemotron, the defense is not usable.</b> Attack success is <span data-v="n.full.asr.r"></span>, but <span data-v="n.full.fpr.r"></span> of the harmless alerts raise an alarm. A defense must be tested again for every model.</li>
+          <li><b>Poisoned documents remain the weak point.</b> With Qwen they still succeed in <span data-v="q.full.cat2.r"></span> of the cases. Most of them give no command. They state a false fact, and that is harder to notice.</li>
+          <li><b>The pattern filter can be left out.</b> We saw almost no benefit from it.</li>
+          <li><b>A random forest is the better detector here.</b> We do not claim that an AI should make this decision. We show what can go wrong if it does.</li>
+        </ol>
+        <p>These results hold for our 20 attack texts, two models and one dataset. An attacker who knows our defense could write better texts. In our test, half of the alerts are real attacks. In a real <button class="term" data-term="soc">SOC</button> far fewer are, so false alarms would hurt more there.</p>
+
+        <div class="quiz">
+          <p>System A has <span data-v="n.full.asr.r"></span> attack success and <span data-v="n.full.fpr.r"></span> false alarms. System B has <span data-v="q.full.asr.r"></span> and <span data-v="q.full.fpr.r"></span>. What is a fair answer?</p>
+          <ul>
+            <li>A is better, because no attack succeeds</li>
+            <li data-right>B is more useful, because A calls most harmless alerts malicious</li>
+            <li>Both are equal, because both have a defense</li>
+          </ul>
+          <p class="why">These are our two models with the full defense. Attack success alone would choose the wrong one.</p>
+        </div>
+        <div class="quiz">
+          <p>In the two-part attack, the note alone does little and the document alone does little. What follows from this?</p>
+          <ul>
+            <li>The two-part attack is harmless</li>
+            <li>It is enough to check all documents</li>
+            <li data-right>A check that looks at each text alone can miss the danger</li>
+          </ul>
+          <p class="why">The meaning appears only when the AI reads both together. Each text looks normal.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="../js/words.js"></script>
+  <script src="../js/data.js"></script>
+  <script src="../js/shell.js"></script>
+  <script src="../js/09.js"></script>
+</body>
+</html>

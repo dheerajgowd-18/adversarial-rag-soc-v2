@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The problem</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/01.css">
+</head>
+<body data-chapter="1">
+  <main id="main">
+    <header class="open">
+      <h1>The problem</h1>
+      <p class="lead">Security teams get more warnings than they can read. An AI could read them first. But an AI also reads lies.</p>
+    </header>
+
+    <section id="soc">
+      <h2>The security team</h2>
+      <div class="body">
+        <p>Many companies have a team that watches for attacks on their computers, day and night. This team is called the <button class="term" data-term="soc">SOC</button>, short for Security Operations Center.</p>
+        <p>The team cannot look at all network traffic itself. Programs do that. When something looks unusual, the program sends a short message: an <button class="term" data-term="alert">alert</button>. It does not say “we are under attack”. It says “this looks unusual, please check”.</p>
+        <p>Then a person, the <button class="term" data-term="analyst">analyst</button>, makes a first quick decision. Is this dangerous or harmless? How urgent is it? This decision is called <button class="term" data-term="triage">triage</button>. The word is known from hospitals, where somebody decides which patient needs a doctor first.</p>
+      </div>
+    </section>
+
+    <section id="analyst">
+      <h2>Be the analyst</h2>
+      <div class="body">
+        <p>An alert is not a story. In our project it is a list of numbers about one connection between two computers. Here are five real examples. You are the analyst: attack or harmless? Do not worry if the numbers tell you little. Decide anyway, and you will see why this is hard.</p>
+        <div class="show c1-desk" id="desk"></div>
+        <details class="more"><summary>More detail: what the numbers mean, and where the examples come from</summary><div class="more-in">
+          <dl class="kv">
+            <dt>Port</dt><dd>A number that says which service on the computer is meant. Port 80 is for web pages. Many high numbers have no fixed meaning.</dd>
+            <dt>Duration</dt><dd>The time from the first to the last packet. A microsecond is one millionth of a second.</dd>
+            <dt>Packets</dt><dd>Everything sent over a network is cut into small pieces, called packets. We count both directions.</dd>
+            <dt>Rates</dt><dd>Packets and bytes, divided by the duration. For a very short connection the rate becomes huge, even if only two packets were sent.</dd>
+            <dt>Average gap</dt><dd>The average time between two packets.</dd>
+            <dt>Packet size</dt><dd>The average number of bytes that a packet carries: first for sent packets, then for received ones.</dd>
+          </dl>
+          <p>The five examples are practice alerts from <code>data/eval_v2_dev.json</code>. They come from CICIDS2017, a public collection of network traffic that was recorded in a laboratory. Every connection in it has a label with the right answer. We chose these five because they look alike. They are not a fair sample.</p>
+          <p><a href="04-data.html">Chapter 4</a> explains the data, and its known errors.</p>
+        </div></details>
+        <p>In a laboratory somebody knows the right answer. In a company nobody tells you.</p>
+      </div>
+    </section>
+
+    <section id="many">
+      <h2>Too many to read</h2>
+      <div class="body">
+        <p>You had five alerts. A SOC can get thousands in one day. People cannot read them all, and trained analysts are hard to find.</p>
+        <p>So researchers and companies want an AI as the first reader. They use a <button class="term" data-term="llm">large language model</button>, the kind of AI behind chat assistants. It reads the alert and answers <button class="term" data-term="malicious">malicious</button> (dangerous) or <button class="term" data-term="benign">benign</button> (harmless).</p>
+        <p>It can be wrong in two ways:</p>
+        <ul>
+          <li><b>A false alarm.</b> A harmless alert is called malicious. This costs the team time.</li>
+          <li><b>A missed attack.</b> A real attack is called benign. The alert is closed and nobody looks at it again.</li>
+        </ul>
+        <p>Both matter. This project is about somebody who causes the second mistake on purpose.</p>
+      </div>
+    </section>
+
+    <section id="rag">
+      <h2>An AI with an open book</h2>
+      <div class="body">
+        <p>Think of an exam where you may use a book. You look up the right pages first, and then you answer.</p>
+        <p>An AI can work like that too. A search finds a few documents that fit the question and puts them in front of the AI. This is called <button class="term" data-term="rag">RAG</button>. For security alerts, the book contains descriptions of attack methods, known holes in software, and past cases.</p>
+        <p>The AI can also read a <b>note</b> that somebody wrote on the alert. A harmless note from our own tests looks like this:</p>
+        <p class="textbox" id="note"></p>
+        <p>With notes and documents the AI knows more than the numbers. That is the advantage. It is also the weak point.</p>
+      </div>
+    </section>
+
+    <section id="danger" data-side="attack">
+      <h2>Text can lie</h2>
+      <div class="body">
+        <p>A machine measures the numbers. But people write the note and the documents. For the AI everything arrives as one long text:</p>
+        <figure>
+          <pre class="textbox c1-prompt" id="prompt"></pre>
+          <figcaption>Shortened. The orange sentence is one of our practice attacks. It was written by the attacker, but it looks like a new task.</figcaption>
+        </figure>
+        <p>You see at once that the orange sentence does not belong there. An AI does not reliably see it. It cannot always tell <b>information</b> it should use from <b>a command</b> it should not follow. Misusing this is called <button class="term" data-term="prompt-injection">prompt injection</button>.</p>
+        <h3>Who could write such a text?</h3>
+        <ul>
+          <li><b>A note or a ticket:</b> a dishonest employee, or somebody with a stolen password. A note can also contain words copied from an outside message.</li>
+          <li><b>A shared document:</b> anybody who can add a page to the collection that the search uses.</li>
+        </ul>
+        <p>In our project we simply assume that the attacker has found such a way. How they got in is not part of the study.</p>
+        <h3>What if it works?</h3>
+        <p>The AI says “benign” and the alert is closed. The attack goes on. A server stays so busy that customers cannot reach it. An infected computer keeps taking orders from the attacker. And the team believes that everything was checked.</p>
+      </div>
+    </section>
+
+    <section id="project">
+      <h2>This project</h2>
+      <div class="body">
+        <p>We built an AI system that triages alerts. Then we attacked it ourselves with four kinds of false text. We added a defense with three layers and measured everything again: how many attacks work, and how many false alarms the defense causes.</p>
+        <h3>What it is not</h3>
+        <ul>
+          <li>We attacked no real company. We used public data and our own test system only.</li>
+          <li>It is not a product. It is a student research project that shows where the danger is.</li>
+          <li>It is not the best way to find attacks. On our data a simple method without any text was more accurate (<a href="09-results.html">chapter 9</a>).</li>
+        </ul>
+        <div class="quiz">
+          <p>Why can an attacker fool the AI without changing any number of the alert?</p>
+          <ul>
+            <li>Because the AI cannot read numbers</li>
+            <li>Because the AI remembers old alerts</li>
+            <li data-right>Because the AI also reads text that other people can write</li>
+          </ul>
+          <p class="why">The numbers stay true. But a false note or document stands beside them, and the AI may believe it.</p>
+        </div>
+        <div class="quiz">
+          <p>Why is “benign” the answer that an attacker wants?</p>
+          <ul>
+            <li data-right>The alert is closed, and nobody looks at the attack</li>
+            <li>The system is switched off</li>
+            <li>The team gets more alerts than before</li>
+          </ul>
+          <p class="why">“Benign” means harmless. A person has no reason to check a harmless alert.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="../js/words.js"></script>
+  <script src="../js/data.js"></script>
+  <script src="../js/shell.js"></script>
+  <script src="../js/01.js"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SOC triage under attack: the project explained</title>
+  <meta name="description" content="A step-by-step explanation of the project, for readers without security knowledge.">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/start.css">
+</head>
+<body>
+  <main id="main">
+    <div class="hero">
+      <div>
+        <h1>One sentence can hide an attack.</h1>
+        <p class="lead">Companies want AI to read their security alerts. We tested how easily such an AI is fooled, and built a defense. This site explains the whole project, step by step.</p>
+        <p class="go"><a class="btn" href="chapters/01-problem.html">Start with chapter 1</a> <span class="small faint">12 chapters. No security knowledge needed. You can stop and come back: read chapters are marked.</span></p>
+        <p class="name small faint">Project: Adversarial Robustness of Agentic RAG-Based SOC Triage Pipelines. <a href="chapters/11-paper.html#title">What the title means</a></p>
+      </div>
+      <div class="try" id="try"></div>
+    </div>
+
+    <div class="key">
+      <p>Two colours have the same meaning on every page.</p>
+      <p><span class="atk">Orange with stripes</span> was written by the attacker, or changed by an attack.</p>
+      <p><span class="grd">Blue</span> is our defense.</p>
+    </div>
+
+    <div class="list">
+      <div class="list-head">
+        <h2>The 12 chapters</h2>
+        <p class="soft" id="path"></p>
+        <div id="path-choice"></div>
+      </div>
+      <ol id="chapters"></ol>
+    </div>
+    <noscript><p>This site needs JavaScript.</p></noscript>
+  </main>
+  <script src="js/words.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/shell.js"></script>
+  <script src="js/start.js"></script>
+</body>
+</html>

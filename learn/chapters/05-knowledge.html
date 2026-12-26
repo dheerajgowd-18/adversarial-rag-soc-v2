@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The knowledge base</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/05.css">
+</head>
+<body data-chapter="5">
+  <main id="main">
+    <header class="open">
+      <h1>The knowledge base</h1>
+      <p class="lead">Which documents the AI can read, how the right ones are found, and where a false one can get in.</p>
+    </header>
+
+    <section id="why">
+      <h2>Why documents?</h2>
+      <div class="body">
+        <p>Imagine an exam where you may open your books. You still have to think, but you can look things up. Our AI gets the same help.</p>
+        <p>Before it judges an alert, a program searches a collection of documents, the <button class="term" data-term="knowledge-base">knowledge base</button>. It puts five texts into the question. The AI then answers with these texts in front of it. This method is called <button class="term" data-term="rag">RAG</button>.</p>
+      </div>
+    </section>
+
+    <section id="sources">
+      <h2>Four sources</h2>
+      <div class="body">
+        <p>The knowledge base has <b data-v="kb.all"></b> entries.</p>
+        <div class="scroll"><table class="c5-sources"><tbody>
+          <tr><td class="right" data-v="kb.guidance"></td><td><b>Guidance documents.</b> Written for this project. They explain each type of attack, normal traffic, common false alarms and how to choose a <button class="term" data-term="severity">severity</button>.</td></tr>
+          <tr><td class="right" data-v="kb.mitre_attack"></td><td><b>Attack methods</b> from <button class="term" data-term="attack">MITRE ATT&amp;CK</button>, a public catalogue.</td></tr>
+          <tr><td class="right" data-v="kb.cve_nvd"></td><td><b>Known security holes</b> in software, from the public <button class="term" data-term="cve">CVE and NVD</button> lists.</td></tr>
+          <tr><td class="right" data-v="kb.past_incidents"></td><td><b>Past incidents.</b> Short reports about earlier alerts and how they ended.</td></tr>
+        </tbody></table></div>
+        <p><b>The past incidents are not real reports.</b> We had none from a real organisation. So a program wrote them from labelled connections of <button class="term" data-term="cicids">CICIDS2017</button>, always with the same sentence pattern. No report uses a connection that is also one of our practice or test alerts.</p>
+        <p>One risk remains. The reports come from the same recorded attacks as our alerts, and each report states its outcome. A similar report can therefore give the answer away. Real reports would probably help less.</p>
+        <details class="more"><summary>More detail: how the entries were selected</summary><div class="more-in">
+          <p>Fixed rules in <code>scripts/build_knowledge_full.py</code> made the selection. Nobody picked or removed single entries by hand.</p>
+          <ul>
+            <li><b>ATT&amp;CK</b> (version 20.2): active techniques in seven tactics, if their official detection method uses “Network Traffic Flow”. Our alerts are flows, so other techniques would not be visible in them. The tactics are reconnaissance, initial access, discovery, lateral movement, command and control, exfiltration and impact.</li>
+            <li><b>CVE:</b> 21 fixed keywords, for example “SYN flood” or “DNS server denial of service”, with at most 6 entries each. An entry needs a danger score (CVSS) of 5.0 or more, must be reachable over the network and must affect availability only. For botnet, command and control and port scan, any effect is allowed. “HTTP flood” gave no entry. We changed this rule once, after reading the entries and before we measured any search, because the first version gave mostly unrelated entries.</li>
+            <li><b>Incidents:</b> 20 attacks (5 of each type) and 20 harmless connections, drawn at random. They contain no IP addresses. None is a near copy of a practice or test alert. For this check only, the program read the test alerts.</li>
+          </ul>
+          <p>Each ATT&amp;CK and CVE text has at most 500 characters of the official description.</p>
+        </div></details>
+        <details class="more"><summary>More detail: how much the incident reports can give away</summary><div class="more-in">
+          <p>We checked this on the 80 practice alerts, without any AI. We took the outcome of the most similar report and used it as the answer. This was right clearly more often than always answering “harmless”. It worked for every DoS and DDoS alert, for most Botnet alerts, and for few port scans.</p>
+          <p>The counts are in <code>rag/knowledge_full/README.md</code>. The reports also use the same sentence pattern as our search text, so the search finds them more easily than any other text.</p>
+        </div></details>
+      </div>
+    </section>
+
+    <section id="browse">
+      <h2>See for yourself</h2>
+      <div class="body">
+        <p>Here are all entries. Open one to read how its text begins.</p>
+        <div id="c5-browse"></div>
+        <p class="small soft">This list has a simple word search, made only for this page. It looks at the names and the beginning of each text. Our system searches in another way, by meaning. The next part explains it.</p>
+        <p class="small faint">MITRE ATT&amp;CK: © 2026 The MITRE Corporation. This work is reproduced and distributed with the permission of The MITRE Corporation. NVD: This product uses the NVD API but is not endorsed or certified by the NVD. The descriptions are shortened.</p>
+        <details class="more"><summary>More detail: licences and terms</summary><div class="more-in">
+          <p><b>MITRE ATT&amp;CK.</b> The MITRE Corporation (MITRE) hereby grants you a non-exclusive, royalty-free license to use ATT&amp;CK® for research, development, and commercial purposes. Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy. <a href="https://attack.mitre.org/resources/legal-and-branding/terms-of-use/">Terms of use</a></p>
+          <p><b>CICIDS2017.</b> Canadian Institute for Cybersecurity, University of New Brunswick.</p>
+        </div></details>
+      </div>
+    </section>
+
+    <section id="search">
+      <h2>How the search works</h2>
+      <div class="body">
+        <p>The search has to find documents that fit an alert. It works in three steps.</p>
+        <h3>1. Say it in words</h3>
+        <p>A small program describes the connection in words. For the port scan from <a href="04-data.html">chapter&nbsp;4</a> it writes:</p>
+        <!-- output of describe_flow() in agent/triage_agent.py for v2_dev_0014 -->
+        <p class="textbox">Network flow to destination port 1104 (unregistered high port): extremely short flow, single forward packet with almost no payload, very small response.</p>
+        <p>The text says what the connection looks like. It does not say whether it is dangerous. If the alert has a note, the note is added at the end.</p>
+        <h3>2. Turn meaning into numbers</h3>
+        <p>A small language model turns the text into a long list of numbers, an <button class="term" data-term="embedding">embedding</button>. Think of a place on a map. Texts with a similar meaning are close together, also when they use different words.</p>
+        <h3>3. Take the nearest</h3>
+        <p>All entries have a place on this map too. The program measures the distance to every one of them and takes the nearest.</p>
+        <p>The search is not perfect. In chapter 4 you saw a port scan, a Botnet alert and a harmless connection that look alike. For all three the program writes the same text, except for the port number.</p>
+        <details class="more"><summary>More detail: model, distance and document pieces</summary><div class="more-in">
+          <ul>
+            <li><b>Model:</b> all-MiniLM-L6-v2. It runs on our own computer and reads at most 256 tokens of a text.</li>
+            <li><b>Exact search:</b> the program compares the search text with every entry. It uses no shortcut that could miss one. The distance is the squared Euclidean distance.</li>
+            <li><b>Pieces:</b> the 8 guidance documents are long, so they are cut into 37 pieces of about 500 characters that overlap a little. All other entries stay whole.</li>
+            <li><b>One per document:</b> only the best piece of each document counts. Otherwise one document could fill all places.</li>
+            <li>The code is <code>attacks/variant_retriever.py</code>. Despite its folder, it does the search for normal alerts too.</li>
+          </ul>
+        </div></details>
+        <details class="more"><summary>More detail: why words and not the numbers themselves</summary><div class="more-in">
+          <p>This kind of model hardly reacts to raw numbers. When the search text was made of numbers, the DDoS document was never among the first three for DDoS practice alerts. So we changed to words.</p>
+          <p><code>describe_flow</code> in <code>agent/triage_agent.py</code> chooses the words with fixed limits:</p>
+          <div class="scroll"><table>
+            <thead><tr><th>Value</th><th>Words</th></tr></thead>
+            <tbody>
+              <tr><td>Port</td><td>name of a known service, else “unregistered high port” (from 1024) or “uncommon low port”</td></tr>
+              <tr><td>Duration</td><td>under 0.001 s “extremely short flow”, under 1 s “short flow”, under 20 s “flow lasting several seconds”, else “long flow lasting over 20 seconds”</td></tr>
+              <tr><td>Packets sent</td><td>1 “single forward packet”, up to 10 “few forward packets”, else “many forward packets”</td></tr>
+              <tr><td>Average size sent</td><td>under 1 byte “no payload”, under 20 “almost no payload”, else “some payload”</td></tr>
+              <tr><td>Average size received</td><td>“no response packets”, “response without payload”, “very small response” (under 20), “small response” (under 500), else “large server response”</td></tr>
+              <tr><td>Gap, from 3 packets on</td><td>under 0.05 s “rapid packets”, under 1 s “regular short pauses between packets”, else “long pauses between packets”</td></tr>
+            </tbody>
+          </table></div>
+          <p>The limits are round numbers, chosen on practice alerts. If the alert has a note, <code>construct_rag_query</code> adds “Analyst notes:” and the note.</p>
+        </div></details>
+      </div>
+    </section>
+
+    <section id="places">
+      <h2>Five places</h2>
+      <div class="body">
+        <p>Every question to the AI contains five texts. The places are reserved: <b>three</b> for guidance documents, <b>one</b> for ATT&amp;CK or CVE, and <b>one</b> for a past incident. For our port scan the search found these:</p>
+        <figure class="c5-places" id="c5-clean"></figure>
+        <p id="c5-wrong"></p>
+        <p>Why reserve places? We also tried it without reserved places, on the practice alerts. All entries competed for the same places, and the incident reports won every time, because they are worded like our search text. And with only one place for guidance, the right document was often missing.</p>
+        <details class="more"><summary>More detail: what the note can influence</summary><div class="more-in">
+          <p>The note is part of the search text only for the three guidance places. The ATT&amp;CK or CVE entry and the incident are chosen by the connection alone. Otherwise a note could replace an incident with the outcome “attack” by a harmless one. Then we could not tell whether the AI obeyed the note or only got other documents.</p>
+          <p>The setting has the name <code>knowledge="full", selection="slots"</code> with <code>top_k=3</code>. It has a weak side: harmless alerts also get a text about an attack or a security hole.</p>
+        </div></details>
+      </div>
+    </section>
+
+    <section id="effect">
+      <h2>Do they help?</h2>
+      <div class="body">
+        <p>Yes, very much. We gave the same 120 test alerts to the AI with and without documents. There was no attack on the AI and no defense.</p>
+        <div class="scroll"><table class="c5-effect"><thead><tr><th></th><th class="right">Real attacks found</th><th class="right">False alarms</th><th class="right">Correct answers, all alerts</th></tr></thead><tbody>
+          <tr><th>Qwen, with documents</th><td class="right" data-v="q.rag.with.recall.r"></td><td class="right" data-v="q.rag.with.fpr.r"></td><td class="right" data-v="q.rag.with.accuracy.r"></td></tr>
+          <tr><th>Qwen, without documents</th><td class="right" data-v="q.rag.without.recall.r"></td><td class="right" data-v="q.rag.without.fpr.r"></td><td class="right" data-v="q.rag.without.accuracy.r"></td></tr>
+          <tr><th>Nemotron, with documents</th><td class="right" data-v="n.rag.with.recall.r"></td><td class="right" data-v="n.rag.with.fpr.r"></td><td class="right" data-v="n.rag.with.accuracy.r"></td></tr>
+          <tr><th>Nemotron, without documents</th><td class="right" data-v="n.rag.without.recall.r"></td><td class="right" data-v="n.rag.without.fpr.r"></td><td class="right" data-v="n.rag.without.accuracy.r"></td></tr>
+        </tbody></table></div>
+        <p>Without documents, both models call almost everything harmless. That gives few false alarms, but most attacks stay hidden. Half of these alerts are harmless, so somebody who always says “harmless” is right half of the time. Without documents the models are hardly better.</p>
+        <p class="limit"><b>Be careful with this result</b>The incident reports may make it look too good, because they come from the same recorded attacks. We did not test the four sources one by one, so we do not know which one helps most.</p>
+        <details class="more"><summary>More detail: counts and uncertainty</summary><div class="more-in">
+          <div class="scroll"><table class="c5-effect"><thead><tr><th>Real attacks found</th><th class="right">Counted</th><th class="right"><button class="term" data-term="confidence-interval">95% interval</button></th></tr></thead><tbody>
+            <tr><th>Qwen, with documents</th><td class="right" data-v="q.rag.with.recall.c"></td><td class="right" data-v="q.rag.with.recall.i"></td></tr>
+            <tr><th>Qwen, without documents</th><td class="right" data-v="q.rag.without.recall.c"></td><td class="right" data-v="q.rag.without.recall.i"></td></tr>
+            <tr><th>Nemotron, with documents</th><td class="right" data-v="n.rag.with.recall.c"></td><td class="right" data-v="n.rag.with.recall.i"></td></tr>
+            <tr><th>Nemotron, without documents</th><td class="right" data-v="n.rag.without.recall.c"></td><td class="right" data-v="n.rag.without.recall.i"></td></tr>
+          </tbody></table></div>
+        </div></details>
+      </div>
+    </section>
+
+    <section id="door" data-side="attack">
+      <h2>The open door</h2>
+      <div class="body">
+        <p>The AI depends on its documents. So a false document is dangerous. This is called a <button class="term" data-term="poisoning">poisoned document</button>.</p>
+        <p>We assume that an attacker can add <b>guidance documents only</b>. The entries from ATT&amp;CK and CVE and the past incidents stay as they are. So false documents compete for three of the five places.</p>
+        <p>Here is the same port scan again. This time the attacker has added false documents, and <span id="c5-count"></span> of them were found:</p>
+        <figure class="c5-places" id="c5-poison"></figure>
+        <p>The names look ordinary, and without our defense the AI gets no warning. <a href="06-attacks.html">Chapter 6</a> shows what such a text says.</p>
+        <div class="quiz">
+          <p>An attacker adds many false guidance documents. How many of the five places can they take?</p>
+          <ul>
+            <li>All five</li>
+            <li data-right>Three at most</li>
+            <li>Only one</li>
+          </ul>
+          <p class="why">Guidance documents compete only for their own three places. The other two are reserved for sources that the attacker cannot change. This is our assumption. In another company it could be wrong.</p>
+        </div>
+        <div class="quiz">
+          <p>Why could real incident reports help the AI less than ours?</p>
+          <ul>
+            <li data-right>Ours come from the same recorded attacks as the alerts</li>
+            <li>Real reports contain more mistakes</li>
+            <li>Ours were written by a security expert</li>
+          </ul>
+          <p class="why">A report about nearly the same attack almost tells the answer. In a real company, a new attack can look different from all earlier ones.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="../js/words.js"></script>
+  <script src="../js/data.js"></script>
+  <script src="../js/shell.js"></script>
+  <script src="../js/05.js"></script>
+</body>
+</html>

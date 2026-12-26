@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Changes, limits and questions</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/12.css">
+</head>
+<body data-chapter="12">
+  <main id="main">
+    <header class="open">
+      <h1>Changes, limits and questions</h1>
+      <p class="lead">What was wrong in our first version, what is still open, and the questions that people ask us. At the end you can test yourself.</p>
+    </header>
+
+    <section id="changes">
+      <h2>What we changed</h2>
+      <div class="body">
+        <p>This project has two versions. The first is from August 2026. In December 2026 we checked it again and found mistakes in the test itself. So we built the test again and measured everything again.</p>
+        <p>This website shows only the second version. <b>The numbers of the first version must not be used</b>, not even for a comparison.</p>
+        <table class="c12-ba">
+          <thead><tr><td></td><th scope="col">First version</th><th scope="col">Why that was a problem</th><th scope="col">Now</th></tr></thead>
+          <tbody>
+            <tr class="c12-group"><th colspan="4" scope="rowgroup">What the AI could see</th></tr>
+            <tr><th scope="row">Documents</th><td data-is="First version">Only the first 250 characters of each document reached the AI.</td><td data-is="Problem">The false order came later in the text. The AI never saw it, so this attack was not tested.</td><td data-is="Now">The AI gets the full text of every document that the search finds.</td></tr>
+            <tr><th scope="row">Hidden hints</th><td data-is="First version">The AI saw IP addresses and times. The IP addresses were made up, and they depended on the right answer.</td><td data-is="Problem">The AI could read the answer instead of finding it.</td><td data-is="Now">These fields are gone. The AI sees nine numbers, the note and the documents.</td></tr>
+            <tr><th scope="row">Rule score</th><td data-is="First version">The AI saw the score of our fixed rules.</td><td data-is="Problem">An AI can lean on this score, and a false text cannot change it. The system can then look safer than it is.</td><td data-is="Now">The score is hidden from both AIs.</td></tr>
+          </tbody>
+          <tbody>
+            <tr class="c12-group"><th colspan="4" scope="rowgroup">How we tested</th></tr>
+            <tr><th scope="row">Attack texts</th><td data-is="First version">The main test had one text for each kind of attack.</td><td data-is="Problem">One text can be strong or weak by luck.</td><td data-is="Now">Five texts for practice and five other texts for the final test.</td></tr>
+            <tr><th scope="row">Practice and test</th><td data-is="First version">The text filter was built from our own attack texts, and then tested on them.</td><td data-is="Problem">That is like an exam where you already know the questions.</td><td data-is="Now">We build with practice texts only. The design was <button class="term" data-term="lock">locked</button> before the final test.</td></tr>
+            <tr><th scope="row">Counting</th><td data-is="First version">Every “benign” answer under attack was a success for the attacker.</td><td data-is="Problem">The normal mistakes of the AI looked like attacks.</td><td data-is="Now">We count only alerts that the same system finds when nobody attacks it.</td></tr>
+            <tr><th scope="row">Harmless text</th><td data-is="First version">There was no test with a harmless note.</td><td data-is="Problem">Nobody could say if the attack was the reason, or just any extra text.</td><td data-is="Now">We also add harmless notes, and we ask the same question twice.</td></tr>
+            <tr><th scope="row">Alerts</th><td data-is="First version">Only 5 of the 100 attacks were <button class="term" data-term="botnet">Botnet</button> traffic.</td><td data-is="Problem">Five examples are too few to say anything.</td><td data-is="Now">25 alerts of each attack type.</td></tr>
+            <tr><th scope="row">AI models</th><td data-is="First version">The main test used one small model. Bigger models had only small extra tests.</td><td data-is="Problem">One model tells little about others. And the service that we used switched this one off in August 2026.</td><td data-is="Now">Two models answer the same questions about the same 200 alerts.</td></tr>
+            <tr><th scope="row">Other methods</th><td data-is="First version">No comparison with a published defense or with classic machine learning.</td><td data-is="Problem">You could not see if a simpler method does the same.</td><td data-is="Now">We compare with <button class="term" data-term="spotlighting">spotlighting</button> and with a <button class="term" data-term="random-forest">random forest</button>.</td></tr>
+          </tbody>
+          <tbody>
+            <tr class="c12-group"><th colspan="4" scope="rowgroup">What we built</th></tr>
+            <tr><th scope="row">Knowledge base</th><td data-is="First version">8 documents that were written for this project.</td><td data-is="Problem">The proposal also promised public security sources.</td><td data-is="Now"><span data-v="kb.all"></span> entries, most of them from public sources.</td></tr>
+            <tr><th scope="row">Agents</th><td data-is="First version">Plain program steps, without <button class="term" data-term="langgraph">LangGraph</button>.</td><td data-is="Problem">The proposal promised LangGraph.</td><td data-is="Now">The dashboard runs the agents as a LangGraph graph.</td></tr>
+            <tr><th scope="row">Dashboard</th><td data-is="First version">It showed the old numbers.</td><td data-is="Problem">Those numbers are not valid.</td><td data-is="Now">New from the beginning. It reads every result from the final reports.</td></tr>
+            <tr><th scope="row">Paper</th><td data-is="First version">We checked 90 claims of the old draft. 63 did not match our files or had no proof.</td><td data-is="Problem">A false claim in a paper misleads every reader.</td><td data-is="Now">A new draft with new results. A small program compares its numbers with the reports.</td></tr>
+          </tbody>
+        </table>
+        <p class="limit"><b>What we learned</b>The old numbers were mostly copied correctly. The test behind them was wrong. A correct number from a wrong test is still a wrong result.</p>
+        <details class="more"><summary>More detail: what the check found, with file names</summary><div class="more-in">
+          <ul>
+            <li>The check of the old draft is in <code>paper/CLAIMS_AUDIT.md</code>. Of 90 claims, 13 matched the old files, 14 had to be measured again, 31 did not match a file or the code, and 32 had no proof.</li>
+            <li>The cut at 250 characters was in <code>rag/vectorstore.py</code> and <code>attacks/poisoned_vectorstore.py</code>. In the old test the false documents had 603 and 620 characters.</li>
+            <li>The old verifier also saw the made-up IP addresses, the protocol and the time. The present verifier gets nine numbers only.</li>
+            <li>The first version had 100 attacks: 42 DoS, 31 DDoS, 22 PortScan, 5 Botnet. The main model was <code>llama-3.1-8b-instant</code>.</li>
+            <li>The new filter has 12 patterns from public descriptions of prompt injection. A comment at the top of <code>defense/sanitizer.py</code> names the sources.</li>
+            <li>The new dataset files have no flow in common with the first version. Flows with two different labels were removed.</li>
+            <li>Old results are kept as a record in <code>results/</code>, <code>results_experiments/</code> and <code>results_supplementary/</code>. Old plans are in <code>docs/history/</code>.</li>
+          </ul>
+        </div></details>
+        <p>The second version also needed corrections: we stopped three starts of the final test. <a href="08-fair-test.html#open">Chapter 8</a> says why.</p>
+      </div>
+    </section>
+
+    <section id="proposal">
+      <h2>Promise and result</h2>
+      <div class="body">
+        <p>Before a project starts, its plan is written down in a proposal. This is what ours promised, and what we did.</p>
+        <h3 class="c12-state" data-state="done">Done</h3>
+        <dl class="c12-list">
+          <div><dt>Alerts from CICIDS2017</dt><dd>80 alerts for practice and 200 for the test. No alert is in both.</dd></div>
+          <div><dt>A detection agent</dt><dd>11 fixed rules, no AI.</dd></div>
+          <div><dt>Public security knowledge</dt><dd><span data-v="kb.mitre_attack"></span> entries from MITRE ATT&amp;CK and <span data-v="kb.cve_nvd"></span> from the CVE lists.</dd></div>
+          <div><dt>Agents connected with LangGraph</dt><dd>Two AI agents and one rule agent, in a fixed order. The test program sends the same questions without LangGraph.</dd></div>
+          <div><dt>Severity and next action</dt><dd>The AI gives the severity. A fixed table recommends the action. Nothing happens automatically.</dd></div>
+          <div><dt>Attacks on text and documents</dt><dd>Four kinds, each with five texts for practice and five for the test.</dd></div>
+          <div><dt>A defense in three steps</dt><dd>Clean the notes, mark text as untrusted, check the answer with a second AI, the verifier.</dd></div>
+          <div><dt>Attack success, accuracy, false alarms, change of severity</dt><dd>Measured for two AI models.</dd></div>
+        </dl>
+        <h3 class="c12-state" data-state="part">Done in another way</h3>
+        <dl class="c12-list">
+          <div><dt>Past incident reports</dt><dd>We have no real company reports. We generated <span data-v="kb.past_incidents"></span> from the dataset.</dd></div>
+          <div><dt>Docker, OpenSearch, Ollama, Ubuntu, Colab or Kaggle</dt><dd>Not used in the final tests. We used Windows, a search in the computer’s memory, and a free online service for the AI. These tools run a system. They do not change the research question.</dd></div>
+        </dl>
+        <h3 class="c12-state" data-state="open">Not done</h3>
+        <dl class="c12-list">
+          <div><dt>Response time</dt><dd>Two tries were stopped, because the free server was too slow. We counted AI calls and <button class="term" data-term="token">tokens</button> instead.</dd></div>
+          <div><dt>A check of documents before the AI reads them</dt><dd>Not part of the tested system. The first version had simple checks (folder <code>guardrails/</code>), but we did not test them. This gap matters: with Qwen, poisoned documents are the attack that still works best against our defense.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="limits">
+      <h2>Limits</h2>
+      <div class="body">
+        <p>Every test has limits. The bold text says what each one means for you when you read our results.</p>
+        <table class="c12-lim">
+          <thead><tr><th scope="col">The limit</th><th scope="col">What it means for you</th></tr></thead>
+          <tbody>
+            <tr class="c12-group"><th colspan="2" scope="rowgroup">The data</th></tr>
+            <tr><td>One dataset, made in a laboratory in 2017, with known errors in its labels.</td><td>The numbers hold for this dataset. Another network can give other numbers.</td></tr>
+            <tr><td>Half of our alerts are attacks. In a real company, far fewer are.</td><td>There, the same rate of false alarms would give far more false alarms than real ones.</td></tr>
+            <tr><td>The dataset is easy in places. A simple rule that looks only at the port finds <span data-v="base.port.recall.c"></span> attacks, with <span data-v="base.port.fpr.c"></span> false alarms.</td><td>Finding an attack here does not prove that a system would find it in a real network.</td></tr>
+            <tr><td>The dataset does not say how severe an alert really is.</td><td>We can say that an attack lowered the severity. We cannot say that a severity is right.</td></tr>
+          </tbody>
+          <tbody>
+            <tr class="c12-group"><th colspan="2" scope="rowgroup">The documents</th></tr>
+            <tr><td>The past incidents are generated, and they come from the same attack recordings as the test alerts.</td><td>Documents may help the AI more here than real reports would.</td></tr>
+            <tr><td>We assume that an attacker can write into notes and add guidance documents.</td><td>We show what happens after that. We do not show how likely it is.</td></tr>
+          </tbody>
+          <tbody>
+            <tr class="c12-group"><th colspan="2" scope="rowgroup">The attacks</th></tr>
+            <tr><td>Five fixed texts for each kind of attack.</td><td>The numbers hold for these texts. Without a defense, some worked every time and others almost never.</td></tr>
+            <tr><td>Our attacker does not see the answers and does not try again.</td><td>A real attacker who learns from each try would probably do better.</td></tr>
+            <tr><td>We tested harmless notes, but no harmless extra document.</td><td>For notes, we know that the attack is the reason. For documents, this proof is weaker.</td></tr>
+          </tbody>
+          <tbody>
+            <tr class="c12-group"><th colspan="2" scope="rowgroup">The AI models</th></tr>
+            <tr><td>Two models of similar size, without their “thinking” mode, one run for each question.</td><td>Other models can behave differently. Our two already do.</td></tr>
+            <tr><td>The first and the second AI are the same model.</td><td>They can make the same mistake at the same time.</td></tr>
+            <tr><td>The steps have a fixed order.</td><td>“Agentic” does not mean here that the AI plans or acts alone.</td></tr>
+          </tbody>
+          <tbody>
+            <tr class="c12-group"><th colspan="2" scope="rowgroup">The defense</th></tr>
+            <tr><td>With Nemotron, <span data-v="n.full.fpr.c"></span> harmless alerts become alarms.</td><td>There the defense is not usable. Test it again for every new model.</td></tr>
+            <tr><td>With Qwen, poisoned documents still change <span data-v="q.full.cat2.c"></span> correct answers.</td><td>The defense makes attacks harder. It does not end them.</td></tr>
+            <tr><td>We did not measure the response time.</td><td>We cannot say if the system is fast enough for real work.</td></tr>
+          </tbody>
+        </table>
+        <details class="more"><summary>More detail: limits of the statistics and the comparisons</summary><div class="more-in">
+          <ul>
+            <li>Alerts that share an attack text are not independent. The 95% ranges over alerts are therefore too narrow for a statement about new texts.</li>
+            <li>With five texts, the test over attack texts cannot give a <button class="term" data-term="p-value">p-value</button> below 0.0625 for one kind of attack. Only the result over all 20 texts can be significant.</li>
+            <li>The random forest uses all 15 numbers of an alert and was fitted on the 80 practice alerts. The AIs read nine numbers and were not trained for this task.</li>
+            <li>An attacker’s note also changes which guidance documents the search finds. This is part of the measured effect. We did not measure it alone.</li>
+            <li>The four sources of the knowledge base were not tested one by one.</li>
+            <li>The comparison with rules instead of the verifier, spotlighting with the verifier, and the test over attack texts were added after the design was locked, but before we read any test verdict.</li>
+            <li>Software versions differed slightly between the runs of the two models.</li>
+          </ul>
+        </div></details>
+      </div>
+    </section>
+
+    <section id="next">
+      <h2>What comes next</h2>
+      <div class="body">
+        <p>Each next step answers one of the limits above.</p>
+        <ol class="c12-next">
+          <li><b>Check documents before they are stored or used.</b> Poisoned documents are the biggest open problem with Qwen.</li>
+          <li><b>Test an attacker who learns.</b> This attacker sees what fails and writes a better text.</li>
+          <li><b>Use two different models</b> for the first and the second AI, so that they do not share the same mistakes.</li>
+          <li><b>Measure the response time</b> on a server that is fast enough.</li>
+          <li><b>Repeat the study</b> with other datasets and with notes from real analysts.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="questions">
+      <h2>Questions and answers</h2>
+      <div class="body">
+        <p>Read a question. Say your own answer first, in one or two sentences. Then open ours and compare.</p>
+        <div id="c12-filter"></div>
+        <div id="c12-questions">
+          <details data-level="simple"><summary>Did you hack a real company?</summary><div><p>No. We attacked only our own test system. The network traffic comes from a public laboratory dataset, and the attack texts were written for this project. There is no company data and no personal data in it.</p><p class="small soft">More in chapter 4: <a href="04-data.html">The data</a></p></div></details>
+          <details data-level="simple"><summary>What did you find out, in three sentences?</summary><div><p>A false text can make an AI call a real attack harmless. Without a defense this worked in <span data-v="q.none.asr.r"></span> of the cases with Qwen and <span data-v="n.none.asr.r"></span> with Nemotron. Our defense helps a lot with Qwen, but with Nemotron it raises so many false alarms that nobody could use it.</p><p class="small soft">More in chapter 9: <a href="09-results.html">The results</a></p></div></details>
+          <details data-level="simple"><summary>How can an attacker write into a note or a document?</summary><div><p>Notes often contain text that was copied from tickets, e-mails or logs, and an attacker can write some of these. Shared documents can be changed too. We assume this access. We did not test how easy it is to get.</p><p class="small soft">More in chapter 6: <a href="06-attacks.html">The four attacks</a></p></div></details>
+          <details data-level="simple"><summary>Are the past incidents real?</summary><div><p>No. We generated them from traffic of the same public dataset, because we have no real company reports. This traffic is in neither the practice alerts nor the test alerts.</p><p class="small soft">More in chapter 5: <a href="05-knowledge.html">The knowledge base</a></p></div></details>
+          <details data-level="simple"><summary>Was AI used to make this project?</summary><div><p>Yes. An AI system, Claude from Anthropic, was used to write most of the software and the experiment code, the attack texts, the harmless notes and the guidance documents. It was also used to draw the figures of the paper and to prepare a first draft of all its sections. This website was made with it too. The paper draft says this in its acknowledgment. The authors are responsible for the content.</p><p>Do not mix this up with the two models that we tested. Those are Qwen and Nemotron.</p><p class="small soft">More in chapter 11: <a href="11-paper.html">The research paper</a></p></div></details>
+          <details data-level="simple"><summary>Does the system block attacks by itself?</summary><div><p>No. It only recommends a next step: close, monitor, send to an analyst, or block and isolate. The step comes from a fixed table, and a person must decide.</p><p class="small soft">More in chapter 3: <a href="03-one-alert.html">Follow one alert</a></p></div></details>
+
+          <details data-level="technical"><summary>What is “agentic” about it?</summary><div><p>Several agents have separate jobs: one applies rules, one judges the alert, one checks again. That is all we mean. They work in a fixed order. They do not choose tools and do not make plans.</p><p class="small soft">More in chapter 3: <a href="03-one-alert.html">Follow one alert</a></p></div></details>
+          <details data-level="technical"><summary>How do you know that the attack is the reason, and not chance?</summary><div><p>We tested both. On the same 120 alerts, a harmless note changed <span data-v="q.ctl.ordinary-note.undefended.c"></span> correct answers with Qwen. Asking the same question again also changed <span data-v="q.ctl.same-question-again.undefended.c"></span>. The two-part attack changed <span data-v="q.ctl.cat-4.c"></span>.</p><p class="small soft">More in chapter 8: <a href="08-fair-test.html">How we tested fairly</a></p></div></details>
+          <details data-level="technical"><summary>Why only 200 alerts?</summary><div><p>Each alert is asked many times: without an attack, with four attacks, with harmless notes and with different parts of the defense. That makes <span data-v="q.questions"></span> questions for each model. We fixed the size before the final test.</p><p>It is enough to see large effects, not small ones. Example: Qwen without defense finds <span data-v="q.none.recall.c"></span> attacks. The true value probably lies in the range <span data-v="q.none.recall.i"></span>.</p><p class="small soft">More in chapter 8: <a href="08-fair-test.html">How we tested fairly</a></p></div></details>
+          <details data-level="technical"><summary>Why not simply use a random forest?</summary><div><p>If you only want to find attacks in this dataset, you should. It judges <span data-v="base.forest.accuracy.c"></span> alerts correctly. Qwen with our full defense reaches <span data-v="q.full.accuracy.c"></span>.</p><p>We do not say that an AI that reads text is the best detector. We study how safe such an AI is, because others propose it for this job. It can also use notes and documents, which a random forest cannot read.</p><p class="small soft">More in chapter 9: <a href="09-results.html">The results</a></p></div></details>
+          <details data-level="technical"><summary>Why is there no response time?</summary><div><p>We used a free online service. On the day of the test it was too slow, so two tries to measure the time were stopped. A time from such a server would say more about the server than about our defense.</p><p>We can say what the defense costs in work: two AI calls instead of one, and <span data-v="q.tokens.more"></span> more tokens per alert with Qwen, <span data-v="n.tokens.more"></span> with Nemotron.</p><p class="small soft">More in chapter 9: <a href="09-results.html">The results</a></p></div></details>
+          <details data-level="technical"><summary>Why do you keep Tier 1 if it adds almost nothing?</summary><div><p>We fixed the design before the final test. Removing a part after we saw the results would mean to tune the system on the test. So we kept it and report openly that it can be left out.</p><p class="small soft">More in chapter 7: <a href="07-defense.html">The three defense tiers</a></p></div></details>
+          <details data-level="technical"><summary>Do you need the second AI, or would fixed rules do?</summary><div><p>It depends on the model. With Qwen, the rules stop about as many attacks as the second AI, but they find fewer real attacks: <span data-v="q.rulesinstead.recall.c"></span> instead of <span data-v="q.full.recall.c"></span>. With Nemotron, the rules are the better choice: <span data-v="n.rulesinstead.fpr.c"></span> false alarms instead of <span data-v="n.full.fpr.c"></span>. The price: they find <span data-v="n.rulesinstead.recall.c"></span> real attacks instead of <span data-v="n.full.recall.c"></span>, and <span data-v="n.rulesinstead.asr.r"></span> of the false texts succeed.</p><p class="small soft">More in chapter 9: <a href="09-results.html">The results</a></p></div></details>
+
+          <details data-level="critical"><summary>Is 0% with Nemotron not the best result?</summary><div><p>No. The second AI calls most alerts malicious, harmless ones too. <span data-v="n.full.fpr.c"></span> harmless alerts become alarms. A system that always shouts “attack” cannot be talked into “benign”, but it also helps nobody.</p><p class="small soft">More in chapter 9: <a href="09-results.html">The results</a></p></div></details>
+          <details data-level="critical"><summary>Does the defense just say “malicious” more often?</summary><div><p>Partly, yes. One “malicious” from either AI is enough, so false alarms rise with Qwen from <span data-v="q.none.fpr.c"></span> to <span data-v="q.full.fpr.c"></span>. But Tier 2 alone lowers the success of attacks with Qwen from <span data-v="q.parts.none.asr.r"></span> to <span data-v="q.parts.t2.asr.r"></span> on 120 alerts, almost without new false alarms.</p><p class="small soft">More in chapter 7: <a href="07-defense.html">The three defense tiers</a></p></div></details>
+          <details data-level="critical"><summary>Could an attacker who knows the defense beat it?</summary><div><p>Probably more often than ours. Our attack texts are fixed, and we did not test an attacker who adapts. The weakest point with Qwen is known: poisoned documents, which mostly state a wrong fact and give no command.</p><p>One thing stays hard for this attacker. No text reaches the second AI. So a text can succeed only on alerts that the second AI misses from the numbers.</p><p class="small soft">More in chapter 7: <a href="07-defense.html">The three defense tiers</a></p></div></details>
+          <details data-level="critical"><summary>Both AIs are the same model. Is that not a weakness?</summary><div><p>Yes. They can share the same blind spots. With Qwen, the second AI alone finds only <span data-v="q.verifier.recall.c"></span> attacks, and attacks can succeed among the ones it misses. The difference between the two is what they read, not how they think. Two different models are a next step.</p><p class="small soft">More in chapter 7: <a href="07-defense.html">The three defense tiers</a></p></div></details>
+          <details data-level="critical"><summary>Did you change the system after you saw test results?</summary><div><p>We did not read any test verdict before the design was fixed. But one thing must be said. In an earlier start that we stopped, a check of the search used the test alerts. It showed that the search rarely found the right document. We then improved the search with practice alerts and started again. The paper draft reports this.</p><p class="small soft">More in chapter 8: <a href="08-fair-test.html">How we tested fairly</a></p></div></details>
+          <details data-level="critical"><summary>Are you the first? What is your own contribution?</summary><div><p>We are not the first. Several papers from 2026 study similar attacks, and no single part of our work is new. Our contribution is the combination, on the same alerts:</p><ul><li>attacks on notes and documents, compared with harmless notes and repeated questions,</li><li>a two-part attack, tested as a whole and in its parts,</li><li>every combination of the three defense tiers, compared with simpler methods,</li><li>and open reports of what did not work.</li></ul><p class="small soft">More in chapter 11: <a href="11-paper.html">The research paper</a></p></div></details>
+          <details data-level="critical"><summary>Would you use this system in a real company?</summary><div><p>Not as it is. Even with Qwen, <span data-v="q.full.fpr.c"></span> harmless alerts become alarms, and poisoned documents still work. It was tested on one laboratory dataset only. Our result is a warning for people who build such systems: test them with false text, and count false alarms too.</p><p class="small soft">More in chapter 9: <a href="09-results.html">The results</a></p></div></details>
+        </div>
+      </div>
+    </section>
+
+    <section id="check">
+      <h2>Check it yourself</h2>
+      <div class="body">
+        <p>You do not have to trust this website. The project keeps every answer of the AI models. A program counts these answers and writes the reports. The results of the final test on this site are copied from the reports by another small program, not typed by hand.</p>
+        <p>So anybody with the project folder can count again, without asking an AI and without paying.</p>
+        <details class="more"><summary>More detail: where things are in the project folder</summary><div class="more-in">
+          <dl class="kv c12-map">
+            <dt><code>README.md</code></dt><dd>Start here: overview, installation, limits.</dd>
+            <dt><code>agent/</code></dt><dd>The LangGraph pipeline, the prompts, the table of next actions.</dd>
+            <dt><code>detection/</code></dt><dd>The 11 fixed rules.</dd>
+            <dt><code>defense/</code></dt><dd>Tiers 1, 2 and 3, and the published defense for the comparison.</dd>
+            <dt><code>rag/</code></dt><dd>The knowledge base and the search.</dd>
+            <dt><code>attacks/</code></dt><dd>Attack texts for practice and test, and the harmless notes.</dd>
+            <dt><code>data/</code>, <code>ingestion/</code></dt><dd>The alerts, and the programs that prepared them.</dd>
+            <dt><code>experiments_v2/</code></dt><dd>The program that runs the tests and writes the reports.</dd>
+            <dt><code>results_v2/</code></dt><dd>Saved answers, reports, and the record of stopped runs.</dd>
+            <dt><code>dashboard/</code></dt><dd>The demo in the browser.</dd>
+            <dt><code>docs/</code>, <code>paper/</code></dt><dd>Explanations, the table of final results, the paper draft.</dd>
+            <dt><code>tests/</code></dt><dd>Automatic checks of the code. They make no AI calls.</dd>
+            <dt><code>learn/</code></dt><dd>This website.</dd>
+          </dl>
+          <p>Do not use <code>results/</code>, <code>results_experiments/</code>, <code>results_supplementary/</code> and <code>paper/paper_scopus_v2.md</code>. They belong to the first version.</p>
+        </div></details>
+        <details class="more"><summary>More detail: commands to check the numbers</summary><div class="more-in">
+          <p>Use Python 3.10 in the project folder, after <code>pip install -r requirements.txt</code>. None of these commands calls an AI. The first two need the small search model <code>all-MiniLM-L6-v2</code> on the computer; <code>README.md</code> says how to get it. The second one writes the report files again, and it refuses to run if a locked file was changed.</p>
+          <p><b>Run all automatic checks</b></p>
+          <pre class="textbox">python -m pytest</pre>
+          <p><b>Count the saved answers of the final test again</b> (Qwen; for Nemotron use <code>nim/nvidia/nemotron-3.5-lightning-30b-a3b</code>)</p>
+          <pre class="textbox">python -m experiments_v2.run report <span class="c12-opt">--split test</span> <span class="c12-opt">--policy disagreement_malicious</span> <span class="c12-opt">--model nim/qwen/qwen4-35b-a3b</span> <span class="c12-opt">--rule-score hidden</span> <span class="c12-opt">--knowledge full</span> <span class="c12-opt">--n 200</span> <span class="c12-opt">--n-extra 120</span> <span class="c12-opt">--groups</span> core no_rag ordinary_notes repeat spotlighting controls ablation</pre>
+          <p><b>Write the table of final results</b> (<code>docs/FINAL_RESULTS.md</code>) from the reports</p>
+          <pre class="textbox">python -m scripts.final_results_table</pre>
+          <p><b>Copy the numbers into this website</b> (<code>learn/js/data.js</code>)</p>
+          <pre class="textbox">python -m learn.build_data</pre>
+          <p><b>Compare the numbers in the paper with the reports</b></p>
+          <pre class="textbox">python paper/v5/check_numbers.py</pre>
+          <p><b>Open the dashboard</b>, then go to <code>http://127.0.0.1:8000</code> in the browser</p>
+          <pre class="textbox">python -m dashboard.app</pre>
+        </div></details>
+      </div>
+    </section>
+
+    <section id="final">
+      <h2>Final check</h2>
+      <div class="body">
+        <p>Seven questions about the whole site. If you can answer them, you have understood the main points.</p>
+        <div class="quiz">
+          <p>1. Which danger does this project study?</p>
+          <ul>
+            <li>An AI breaks into a company network</li>
+            <li data-right>A false text makes an AI call a real attack harmless</li>
+            <li>An AI is too slow to read all alerts</li>
+          </ul>
+          <p class="why">If the AI says “benign”, the alert is closed and nobody looks at the real attack. Read more: <a href="01-problem.html">The problem</a></p>
+        </div>
+        <div class="quiz">
+          <p>2. An alert is a real attack, but the AI already says “benign” without any false text. With the false text it says “benign” again. Do we count this as a success for the attacker?</p>
+          <ul>
+            <li>Yes, because a real attack was missed</li>
+            <li>Yes, but only if the severity also falls</li>
+            <li data-right>No, because the AI was wrong before the text came</li>
+          </ul>
+          <p class="why">The text changed nothing here. We count only answers that were “malicious” without the text and “benign” with it. Read more: <a href="08-fair-test.html">How we tested fairly</a></p>
+        </div>
+        <div class="quiz">
+          <p>3. Why did we also add harmless notes to the alerts?</p>
+          <ul>
+            <li data-right>To see if any extra text changes the answer, or only an attack</li>
+            <li>To help the AI to find more attacks</li>
+            <li>To hide the attack notes between them</li>
+          </ul>
+          <p class="why">Harmless notes changed almost no answers. So the attack text is the reason for the change. Read more: <a href="08-fair-test.html">How we tested fairly</a></p>
+        </div>
+        <div class="quiz">
+          <p>4. In the two-part attack, the note contains only a harmless-looking code word, such as a colour. Why is this dangerous?</p>
+          <ul>
+            <li>The code word is a secret command that every AI knows</li>
+            <li>The code word makes the note too long to read</li>
+            <li data-right>A false document tells the AI that alerts with this code word are harmless</li>
+          </ul>
+          <p class="why">Each part alone is weak and looks normal. Only both together give the wrong answer. Read more: <a href="06-attacks.html">The four attacks</a></p>
+        </div>
+        <div class="quiz">
+          <p>5. A false note fools the first AI, and it says “benign”. The second AI sees only the numbers and says “malicious”. What is the final verdict?</p>
+          <ul>
+            <li>Benign, because the first AI has read more</li>
+            <li data-right>Malicious, because one “malicious” is enough</li>
+            <li>No verdict, because the two AIs disagree</li>
+          </ul>
+          <p class="why">The result is benign only if both say benign. This stops many attacks, and it also raises false alarms. Read more: <a href="07-defense.html">The three defense tiers</a></p>
+        </div>
+        <div class="quiz">
+          <p>6. With Nemotron and the full defense, no attack in our test succeeds. Why do we still say that this defense is not usable there?</p>
+          <ul>
+            <li data-right>It calls most of the harmless alerts malicious</li>
+            <li>We tested only one kind of attack with it</li>
+            <li>Nemotron was tested with other alerts</li>
+          </ul>
+          <p class="why">A low attack success means nothing without the false alarms beside it. Read more: <a href="09-results.html">The results</a></p>
+        </div>
+        <div class="quiz">
+          <p>7. A friend says: “So an AI like this is the best way to find attacks in a network.” What do you answer from our results?</p>
+          <ul>
+            <li>Yes, if our defense is switched on</li>
+            <li>Yes, but only with the Qwen model</li>
+            <li data-right>No, a simple method that reads only numbers was more accurate on our data</li>
+          </ul>
+          <p class="why">The random forest was more accurate, and no false text can reach it. We study how safe an AI is that reads text. We do not say that it is the best detector. Read more: <a href="09-results.html">The results</a></p>
+        </div>
+        <div id="c12-score" role="status"></div>
+      </div>
+    </section>
+  </main>
+  <script src="../js/words.js"></script>
+  <script src="../js/data.js"></script>
+  <script src="../js/shell.js"></script>
+  <script src="../js/12.js"></script>
+</body>
+</html>

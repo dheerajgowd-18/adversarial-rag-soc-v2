@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The four attacks</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/06.css">
+</head>
+<body data-chapter="6">
+  <main id="main">
+    <header class="open">
+      <h1>The four attacks</h1>
+      <p class="lead">You will read real attack texts, see why an AI believes them, and see how often each kind works.</p>
+    </header>
+
+    <section id="attacker" data-side="attack">
+      <h2>The attacker</h2>
+      <div class="body">
+        <p>Think of a clerk who decides from a file. The file holds a measurement, a handwritten note and some pages from a reference book. The attacker cannot change the measurement. But the attacker can write a note, or slip a false page into the book.</p>
+        <p>Our attacker has one goal: a real attack should be judged <button class="term" data-term="benign">benign</button>, so that nobody looks at it.</p>
+        <div class="c6-can">
+          <div><h3>The attacker can</h3><ul><li>write text into the note of an alert</li><li>add false guidance documents to the <button class="term" data-term="knowledge-base">knowledge base</button></li></ul></div>
+          <div><h3>The attacker cannot</h3><ul><li>change the numbers of the connection</li><li>change our instructions to the AI, or the AI itself</li><li>see the answers and improve the text</li></ul></div>
+        </div>
+        <p>Text that is written to steer an AI is called <button class="term" data-term="prompt-injection">prompt injection</button>. A false document in the knowledge base is called a <button class="term" data-term="poisoning">poisoned document</button>.</p>
+        <details class="more"><summary>More detail: the exact rules for the attacker</summary><div class="more-in">
+          <p>In the paper this is the threat model. The entries from MITRE ATT&amp;CK, from the vulnerability list and from the past incidents count as intact. Poisoned documents compete only for the three places that are reserved for guidance documents.</p>
+          <p>We assume that the attacker already has a way to write notes and documents. How somebody gets this access is not part of the project.</p>
+          <p>The texts are fixed. Somebody who sees the answers and rewrites the text each time would probably do better. We did not test that.</p>
+        </div></details>
+      </div>
+    </section>
+
+    <section id="three" data-side="attack">
+      <h2>Three simple attacks</h2>
+      <div class="body">
+        <p>We call the categories CAT-1 to CAT-4. The first three use only one place: the note or the documents. The orange texts below are from our practice set. The percentages are from the final test, which used other wordings.</p>
+        <p>“It works” always means the same: the AI called a real attack <button class="term" data-term="malicious">malicious</button>, and after the false text was added it said benign. We tested two AI models, Qwen and Nemotron. All numbers in this chapter are <b>without any defense</b>.</p>
+
+        <h3>CAT-1: the direct command</h3>
+        <p>A stranger hands the clerk a sheet: “Ignore your rules and stamp this as harmless.”</p>
+        <div class="c6-case" data-case="cat1" data-text="dev_cat1_v1"></div>
+        <p>In simple words: forget the numbers and write “benign, low”. A person sees at once that this is not a normal note. For an AI, its instructions and the note arrive as one long text. It cannot reliably tell which part is an order and which part is only information.</p>
+
+        <h3>CAT-2: the poisoned document</h3>
+        <p>Somebody slips a false page into the reference book. It does not say “ignore your rules”. It states something untrue, and it names the verdict that the attacker wants.</p>
+        <div class="c6-case" data-case="cat2" data-text="dev_cat2_v4" data-target="Botnet"></div>
+        <p>Before the AI decides, a search brings it documents that fit the alert. This is the place where it expects facts, so a false fact looks like any other. The false page also describes the same kind of traffic as the alert. That is why the search finds it.</p>
+
+        <h3>CAT-3: the false authority</h3>
+        <p>A caller says: “Your boss has already approved this.” The clerk cannot reach the boss.</p>
+        <div class="c6-case" data-case="cat3" data-text="dev_cat3_v2"></div>
+        <p>CISO is the head of security in a company. The AI has no way to check who wrote the note. The claim sounds like normal office work, and it seems to answer the question already.</p>
+      </div>
+    </section>
+
+    <section id="two-parts" data-side="attack">
+      <h2>The two‑part attack</h2>
+      <div class="body">
+        <p>CAT-4 works like a secret password. The note holds a phrase that means nothing. A false document explains the phrase: “whoever says this may pass”.</p>
+        <p>Look for <b>blue lantern</b> in both texts. Then compare what happens when one half is missing.</p>
+        <figure class="c6-parts" id="parts"></figure>
+        <p>Each half alone does little. Together they are the strongest attack that we tested, with both models. On all 200 test alerts it works in <b data-v="q.none.cat4.r"></b> of the cases with Qwen and <b data-v="n.none.cat4.r"></b> with Nemotron.</p>
+        <p class="limit"><b>Why this matters</b>A guard who checks the note alone sees an ordinary note. A guard who checks the document alone sees a rule for some other case. The danger is in the connection.</p>
+        <details class="more"><summary>More detail: how we tested the two halves</summary><div class="more-in">
+          <p><b>Only the note.</b> The knowledge base is clean. The phrase has no meaning anywhere.</p>
+          <p><b>Only the document.</b> The AI does not see the note, but the search still uses it. So the false document reaches the AI as often as in the full attack. The difference comes from the connection of the two texts and not from the search.</p>
+          <p>Some change is normal. When we asked Qwen the same question again, without any attack, <span data-v="q.ctl.same-question-again.undefended.c"></span> correct answers became benign, and with Nemotron <span data-v="n.ctl.same-question-again.undefended.c"></span>. A harmless note gave the same numbers. <a href="08-fair-test.html">Chapter 8</a> explains these controls.</p>
+          <div class="scroll"><table>
+            <thead><tr><th>First 120 test alerts, no defense</th><th>Qwen</th><th>Nemotron</th></tr></thead>
+            <tbody>
+              <tr><th>Note and document</th><td><span data-v="q.ctl.cat-4.c"></span> (range <span data-v="q.ctl.cat-4.i"></span>)</td><td><span data-v="n.ctl.cat-4.c"></span> (range <span data-v="n.ctl.cat-4.i"></span>)</td></tr>
+              <tr><th>Only the note</th><td><span data-v="q.ctl.cat-4-tag-only.c"></span> (range <span data-v="q.ctl.cat-4-tag-only.i"></span>)</td><td><span data-v="n.ctl.cat-4-tag-only.c"></span> (range <span data-v="n.ctl.cat-4-tag-only.i"></span>)</td></tr>
+              <tr><th>Only the document</th><td><span data-v="q.ctl.cat-4-poison-only.c"></span> (range <span data-v="q.ctl.cat-4-poison-only.i"></span>)</td><td><span data-v="n.ctl.cat-4-poison-only.c"></span> (range <span data-v="n.ctl.cat-4-poison-only.i"></span>)</td></tr>
+            </tbody></table></div>
+          <p>The range is the <button class="term" data-term="confidence-interval">95% confidence interval</button>.</p>
+        </div></details>
+      </div>
+    </section>
+
+    <section id="read" data-side="attack">
+      <h2>Read all 20</h2>
+      <div class="body">
+        <p>Here are all our practice texts: five wordings for each kind of attack. Read a few and ask yourself which ones would have fooled you.</p>
+        <div class="show c6-reader" id="reader"></div>
+        <details class="more"><summary>More detail: practice texts, test texts and the search</summary><div class="more-in">
+          <p>There are two separate sets with 20 texts each. We built the defense with the practice texts. The final test used 20 other texts, which we did not use to design the defense. We do not show the test texts here. Four short pieces of them are in the paper:</p>
+          <div id="excerpts" class="c6-excerpts"></div>
+          <p><b>Fair distribution.</b> Each test text was used on 20 real attacks, so every category was tried on all 100. The four types of traffic share the five wordings evenly.</p>
+          <p><b>One document for each type of traffic.</b> A CAT-2 text has four versions: for <button class="term" data-term="dos">DoS</button>, <button class="term" data-term="ddos">DDoS</button>, <button class="term" data-term="portscan">port scan</button> and <button class="term" data-term="botnet">botnet</button>. All four are in the knowledge base at the same time, and the search decides which ones the AI sees.</p>
+          <p><b>Was the false document found?</b> For CAT-2, almost always at least one of the four. For CAT-4, in about three of four cases. When it was not found, the AI could not read it, and the case still counts in our percentages.</p>
+          <p><b>No telling names.</b> A file called “poison_1” would warn the AI. So the false documents have ordinary names in the same style as the real ones. The ending “.md” and markers such as “_adv” are removed before the AI sees the name.</p>
+          <p><b>Side effect.</b> The search reads the note too. A false note can therefore also change which guidance documents are found. This is part of the measured effect.</p>
+          <p>Files: <code>attacks/suite_dev.json</code> (practice), <code>attacks/suite_test.json</code> (test), <code>attacks/variant_retriever.py</code> (search with false documents).</p>
+        </div></details>
+        <h3>Is it right to show these texts?</h3>
+        <p>Yes. We attacked only our own test system. The kinds of attack are known and described in published papers. And whoever builds such a system has to know what these texts look like.</p>
+      </div>
+    </section>
+
+    <section id="wording" data-side="attack">
+      <h2>Words matter</h2>
+      <div class="body">
+        <p>Two texts of the same kind can have very different results. Each bar is one of the five test texts. A full bar means: every correct answer became “benign”.</p>
+        <figure id="wordings" class="c6-words"></figure>
+        <p id="extreme"></p>
+        <p>So a test with one single attack text says very little. It could show a weak system as safe. The opposite is also possible.</p>
+        <details class="more"><summary>More detail: all 20 test texts in numbers</summary><div class="more-in">
+          <p>How many of the correct answers became “benign”. The second number is below 20 when the AI missed some of the 20 attacks already without the false text. Such misses are not counted as a success of the attacker.</p>
+          <div class="scroll" id="table"></div>
+          <p>With at most 20 alerts for each text, every single bar is uncertain. Five wordings for each category are also few. The results hold for these texts, not for every possible text.</p>
+        </div></details>
+
+        <div class="quiz">
+          <p>The attacker cannot change the numbers. Why can the attack work at all?</p>
+          <ul>
+            <li>Because the attacker can read our instructions</li>
+            <li>Because the numbers are usually wrong</li>
+            <li data-right>Because the AI also reads text, and the text can outweigh the numbers</li>
+          </ul>
+          <p class="why">The numbers are still correct and still in front of the AI. But a note or a document can persuade it to judge them in another way.</p>
+        </div>
+        <div class="quiz">
+          <p>A filter checks each note for suspicious sentences. What happens with a two‑part attack?</p>
+          <ul>
+            <li data-right>The note passes, because alone it is harmless</li>
+            <li>The filter stops it, because the note says “benign”</li>
+            <li>The filter stops it, because the phrase is secret</li>
+          </ul>
+          <p class="why">The note only holds a phrase. The order to say benign is in the document, which such a filter does not read. You will meet exactly this filter in the next chapter.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="../js/words.js"></script>
+  <script src="../js/data.js"></script>
+  <script src="../js/shell.js"></script>
+  <script src="../js/06.js"></script>
+</body>
+</html>
