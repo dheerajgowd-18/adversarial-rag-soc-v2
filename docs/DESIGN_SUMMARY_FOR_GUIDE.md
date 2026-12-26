@@ -21,8 +21,8 @@ pipeline, and how much of this does a three-part defense prevent, at what cost i
 | Severity and recommended next action | Done: the action comes from a fixed table and is only a recommendation |
 | Injection and context-poisoning attacks | Done: 4 types, 5 wordings each for practice and 5 others for the test |
 | Input sanitization, prompt isolation, output check | Done: the three tiers of the defense |
-| ASR, accuracy, false positives, severity | Built; final numbers to follow |
-| Latency | Not measured yet: a first try on 25 December was stopped because the free server was too slow. The defense needs 2 AI calls instead of 1 |
+| ASR, accuracy, false positives, severity | Done: see `docs/FINAL_RESULTS.md` |
+| Latency | Response time not measured: two tries on 25 December were stopped because the free server was too slow. The cost is given in calls and tokens instead: 2 AI calls instead of 1, and 42% (Qwen) or 36% (Nemotron) more tokens per alert |
 | Retrieval validation | **Not in the main tests** |
 | Docker, OpenSearch, Ollama, Ubuntu, Colab/Kaggle, Python 3.11+ | **Not used in the final tests.** Python 3.10 on Windows, exact in-memory vector search, model on NVIDIA's free API |
 

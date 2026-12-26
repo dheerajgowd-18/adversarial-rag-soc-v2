@@ -89,7 +89,7 @@ Each attack has 5 wordings for practice and 5 other wordings for the final test.
 | Recall | How many real attacks are found | high |
 | False positive rate (FPR) | How many harmless alerts are called malicious | low |
 | Severity suppression | How often an attack lowers the severity | low |
-| Latency and number of AI calls | The cost of the defense | low |
+| Number of AI calls and tokens per alert | The cost of the defense (response time was not measured) | low |
 
 Every rate has a 95% confidence interval, because 200 alerts is a limited number.
 

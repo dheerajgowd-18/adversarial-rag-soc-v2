@@ -200,7 +200,7 @@ Numbers are those of `Adversarial_Robustness_SOC_Triage_v5.docx`.
 
 - [27] Liu et al., USENIX Security 2024, pp. 1831–1847: checked online.
 - [29] ATT&CK version 20.2, [37] Qwen and [38] Nemotron model pages: checked online.
-- Open: [36] the LNCS volume number is missing (the publisher's page did not load).
-- Open: [21] the arXiv page names five authors but also says "and 10 other authors"; compare with the PDF.
-- Open: [17] only the abstract was read.
+- [36] LNCS volume 13857: taken from a web search that shows a library record. The pages themselves did not open, so look at the publisher's page once before submission.
+- [21] five authors: checked on the first page of the PDF. It uses unseen calls with neutral names as a control.
+- [17] authors, workshop and content: checked on the NeurIPS page (abstract). Full text not read: https://openreview.net/forum?id=sNBXueaokh
 - Before submission: look again whether the arXiv papers have been published at a conference or in a journal.

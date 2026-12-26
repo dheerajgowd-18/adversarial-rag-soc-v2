@@ -209,8 +209,9 @@ BODY = [
           "behind Tiers 1 and 2, ASR over all 200 alerts is 6.5% on Qwen, nearly the same as with the second LLM, but recall is 92% instead of 98%, "
           "with 36% false alarms."),
     ("p", "**Severity and cost.** An attack can also lower the severity without changing the verdict. Table VII shows that this is rare. Most "
-          "falls in severity come from verdicts that became benign. The defense needs two LLM calls per alert instead of one. We did not measure the "
-          "response time."),
+          "falls in severity come from verdicts that became benign. The defense needs two LLM calls per alert instead of one. On the 200 clean "
+          "alerts it uses 42% more tokens per alert on Qwen (2,499 instead of 1,759) and 36% more on Nemotron (2,317 instead of 1,702). We did not "
+          "measure the response time."),
     ("fig", "tradeoff"),
     ("table", "severity"),
     ("h2", "Second Model (RQ4)"),
@@ -321,7 +322,7 @@ REFS = {
     "cicids": "I. Sharafaldin, A. H. Lashkari, and A. A. Ghorbani, “Toward generating a new intrusion detection dataset and intrusion traffic characterization,” in *Proc. 4th Int. Conf. Information Systems Security and Privacy (ICISSP)*, 2018, pp. 108–116, doi: 10.5220/0006639801080116.",
     "engelen": "G. Engelen, V. Rimmer, and W. Joosen, “Troubleshooting an intrusion detection dataset: The CICIDS2017 case study,” in *Proc. IEEE Security and Privacy Workshops (SPW)*, 2021, pp. 7–12, doi: 10.1109/SPW53761.2021.00009.",
     "liuerror": "L. Liu, G. Engelen, T. Lynar, D. Essam, and W. Joosen, “Error prevalence in NIDS datasets: A case study on CIC-IDS-2017 and CSE-CIC-IDS-2018,” in *Proc. IEEE Conf. Communications and Network Security (CNS)*, 2022, pp. 254–262, doi: 10.1109/CNS56114.2022.9947235.",
-    "lanvin": "M. Lanvin, P.-F. Gimenez, Y. Han, F. Majorczyk, L. Mé, and É. Totel, “Errors in the CICIDS2017 dataset and the significant differences in detection performances it makes,” in *Risks and Security of Internet and Systems*, LNCS, Springer, 2023, pp. 18–33, doi: 10.1007/978-3-031-31108-6_2.",
+    "lanvin": "M. Lanvin, P.-F. Gimenez, Y. Han, F. Majorczyk, L. Mé, and É. Totel, “Errors in the CICIDS2017 dataset and the significant differences in detection performances it makes,” in *Risks and Security of Internet and Systems*, LNCS, vol. 13857, Springer, 2023, pp. 18–33, doi: 10.1007/978-3-031-31108-6_2.",
     "qwen": "Qwen Team, Alibaba, “Qwen4-35B-A3B,” model page, Dec. 2026. [Online]. Available: https://build.nvidia.com/qwen/qwen4-35b-a3b. Accessed: Dec. 25, 2026.",
     "nemotron": "NVIDIA, “NVIDIA-Nemotron-3.5-Lightning-30B-A3B,” model page, Aug. 2026. [Online]. Available: https://build.nvidia.com/nvidia/nemotron-3.5-lightning-30b-a3b. Accessed: Dec. 25, 2026.",
 }

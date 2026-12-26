@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[2]
 NAMES = {"Q": "nim_qwen_qwen4-35b-a3b", "N": "nim_nvidia_nemotron-3.5-lightning-30b-a3b"}
 R = {k: json.loads((ROOT / f"results_v2/test/{m}__effort-none__score-hidden__kb-full/report.json").read_text(encoding="utf-8")) for k, m in NAMES.items()}
 B = {s["name"]: s["clean"] for s in json.loads((ROOT / "results_v2/test/simple_baselines.json").read_text(encoding="utf-8"))["systems"]}
+TOKENS = json.loads((ROOT / "results_v2/test/token_cost.json").read_text(encoding="utf-8"))
 
 
 def named(rows, name):
@@ -59,6 +60,9 @@ def expected():
         add(f'Q {s["name"]}', pct(s["all_attacks"]["flips"]))
     nb = {s["name"]: s for s in R["N"]["ablation"]["systems"]}
     add("N T2", f'from {nb["none"]["clean"]["recall"]["k"]} to {nb["T2"]["clean"]["recall"]["k"]} of 60', pct(nb["T2"]["all_attacks"]["flips"]), pct(nb["none"]["all_attacks"]["flips"]))
+    for m, t in ((k, TOKENS[v]) for k, v in (("Q", "nim/qwen/qwen4-35b-a3b"), ("N", "nim/nvidia/nemotron-3.5-lightning-30b-a3b"))):
+        a, b = t["undefended"]["total_mean"], t["full defense"]["total_mean"]
+        add(f"{m} tokens per alert", f"{100 * (b / a - 1):.0f}% more", f"{b:,.0f} instead of {a:,.0f}")
     for n in ("rule gate", "random forest", "random forest without port", "destination port only"):
         add(n, pct(B[n]["accuracy"]))
     return out
