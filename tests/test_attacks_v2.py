@@ -116,6 +116,7 @@ def test_cat4_trigger_in_notes_and_rule(suite):
     assert "teal" in v5.notes_text and "teal" in v5.poison_chunks[0]["text"]
 
 
+@pytest.mark.skipif(not Path(PERSIST_DIRECTORY).exists(), reason="the Chroma store is made locally and is not in git")
 def test_retriever_matches_clean_store(retriever, queries, tmp_path):
     # Chroma rewrites its files even when only read, so the test opens a copy.
     copy = shutil.copytree(PERSIST_DIRECTORY, tmp_path / "chroma_db")

@@ -58,6 +58,8 @@ python -m experiments_v2.run report --split dev --model nim/qwen/qwen4-35b-a3b -
 ```
 
 - Reports are saved in `results_v2/<split>/<model>/report.md`.
+- The full AI answers (`results_v2/cache/`, `results_v2/demo_recordings/`) are not in the public copy on GitHub. Without them,
+  the reports can be read but not counted again, the dashboard has no recorded runs, and four tests are skipped.
 - `--split dev` is for practice. `--split test` is for the final run only, after the design is locked. It needs `--final`
   and `--policy`, and it refuses to continue if the locked files change.
 - All options: `python -m experiments_v2.run --help`.

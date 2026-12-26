@@ -20,6 +20,7 @@ from rag.knowledge_sources import load_source
 
 STATIC = PROJECT_ROOT / "dashboard" / "static"
 needs_langgraph = pytest.mark.skipif(importlib.util.find_spec("langgraph") is None, reason="langgraph is not installed")
+needs_recordings = pytest.mark.skipif(not recordings.RECORDINGS.exists(), reason="the saved AI answers are not in the public copy")
 EVIL = '<img src=x onerror="alert(1)"><script>alert(2)</script>'
 
 
@@ -217,6 +218,7 @@ def test_broken_or_missing_reports(tmp_path):
 
 
 # ---- recorded runs -----------------------------------------------------------------------------------
+@needs_recordings
 @needs_langgraph
 def test_recordings_are_the_saved_answers(components):
     """A new recording of the first alerts equals the stored file, and the counts equal the practice report."""
@@ -245,6 +247,7 @@ def test_missing_answers_are_not_recorded(components):
     assert recordings.record(recordings.MODELS[0], empty, components, limit=2)["alerts"] == {}
 
 
+@needs_recordings
 def test_recordings_are_served(tmp_path):
     client = client_for(lambda s, u: pytest.fail("no call expected"))
     listed = client.get("/api/recordings").json()

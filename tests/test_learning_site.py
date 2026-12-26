@@ -14,6 +14,7 @@ PAGES = [SITE / "index.html", *sorted((SITE / "chapters").glob("*.html"))]
 OWN = [*PAGES, *SITE.glob("css/*.css"), *(p for p in SITE.glob("js/*.js") if p.name != "data.js")]
 DATA = json.loads((SITE / "js" / "data.js").read_text(encoding="utf-8").split("window.DATA = ", 1)[1].rstrip().rstrip(";"))
 ids = lambda p: p.name
+needs_recordings = pytest.mark.skipif(not (build_data.RESULTS / "demo_recordings").exists(), reason="the saved AI answers are not in the public copy")
 NO_RESULT = {"04-data.html": ("40%", "20%", "90%"),  # how the DoS alerts were drawn; accuracy "80 to 90%" in an explanation
              "08-fair-test.html": ("80%",), "09.js": ("50%",)}  # "Is 80% good?"; a position in CSS
 
@@ -38,6 +39,7 @@ def test_twelve_chapters():
     assert [p.stem for p in PAGES[1:]] == names and len(names) == 12
 
 
+@needs_recordings
 def test_data_is_up_to_date(tmp_path, monkeypatch):
     monkeypatch.setattr(build_data, "OUT", tmp_path / "data.js")
     monkeypatch.setattr("sys.argv", ["build_data"])
@@ -45,6 +47,7 @@ def test_data_is_up_to_date(tmp_path, monkeypatch):
     assert (tmp_path / "data.js").read_text(encoding="utf-8") == (SITE / "js" / "data.js").read_text(encoding="utf-8")
 
 
+@needs_recordings
 def test_data_has_no_model_reasoning():
     text = (SITE / "js" / "data.js").read_text(encoding="utf-8")
     recorded = json.loads(next((build_data.RESULTS / "demo_recordings").glob("nim_qwen*")).read_text(encoding="utf-8"))["alerts"]
