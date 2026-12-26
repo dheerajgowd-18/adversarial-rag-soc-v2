@@ -65,7 +65,7 @@ Each attack has 5 wordings for practice and 5 other wordings for the final test.
   Two earlier test runs were started and stopped because we found mistakes in the design. We did not read their verdicts and
   did not use them to change the design. Questions to the second AI (numbers only) stayed the same, so their saved answers were
   reused: 104 of the 200 Qwen answers of the second AI are older than the lock.
-  Before them, a start with another model on Groq was stopped after 44 answers, because the free service was too slow.
+  Before them, a start with another model on Groq was stopped after 44 answers, because the free limits were too low for a full test.
   One of these mistakes was found with a search check on the **test** alerts: the right document was rarely found. We then
   changed the search text on practice alerts. The paper must say this
   ([results_v2/superseded/README.md](../results_v2/superseded/README.md)).

@@ -142,7 +142,7 @@ BODY = [
           "reasoning mode. The design was made on practice alerts and practice attack texts. Defense, prompts, "
           "attack texts, alerts and measures were then locked, and the test was run. Each test text was used on 20 malicious alerts. Each model answered 3,080 "
           "test questions; identical questions were sent once, which gives 2,459 separate answers per model. No answer is missing."),
-    ("p", "Three earlier starts must be reported. One, with another model, was stopped after 44 answers because the service was too slow. Two were "
+    ("p", "Three earlier starts must be reported. One, with another model, was stopped after 44 answers because the free limits were too low for a full test. Two were "
           "stopped because of mistakes in the design. One of these mistakes, a search that rarely found the right document, was found with a search check "
           "on the test alerts; the search text was then changed on practice alerts. No verdict of the stopped runs was read. "
           "Their answers to the verifier, whose question had not changed, were reused; these are 104 of the 200 verifier answers of Qwen. "
